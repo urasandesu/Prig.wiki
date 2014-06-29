@@ -110,8 +110,8 @@ namespace program1.MyLibrary
     ...(snip)...
 ```
 
-At first, Village - is [same as this](https://github.com/urasandesu/Prig/wiki/Calling-Original-Method) - is appeared again as the sample of a generic type. This test case confirms the internal state of the method `GetShortestRoute` that gets the shortest paths between the specified RicePaddy's list. It hijacks `Random.Next(int)`, so generated RicePaddy and FarmRoad will be always connected by a certain number and distance. The image becomes like the below: 
+At first, Village - is [same as this](https://github.com/urasandesu/Prig/wiki/Calling-Original-Method) - is appeared again as the sample of a generic type. This test case confirms the internal state of the method `GetShortestRoute` that gets the shortest paths between the specified RicePaddy's list. It hijacks `Random.Next(int)`, so generated RicePaddy and FarmRoad will be always connected by a certain number and distance. The image becomes like the below:  
 [[Images/Generics/01.Rice-paddies-and-farm-roads.png]]
 
-
+_unfinished ... 2014/06/29_
 
