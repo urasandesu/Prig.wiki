@@ -90,7 +90,7 @@ namespace program1.MyLibrary
         }
     ...(snip)...
 ```
-If you want to know how to initialize in the constructor of `struct`, : 
+If you want to know how to initialize in the constructor of `Nullable<int>`, : 
 ```cs
     ...(snip)...
         [Test]
