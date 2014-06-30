@@ -5,7 +5,7 @@
     * [Generics](https://github.com/urasandesu/Prig/wiki/Generics)
     * [Profilers Chain](https://github.com/urasandesu/Prig/wiki/Profilers-Chain)
   * COMBINATION OF OTHER FRAMEWORKS
-    * [Combination of Moq](https://github.com/urasandesu/Prig/wiki/Combination-of-Moq)
-    * [Combination of NSubstitute](https://github.com/urasandesu/Prig/wiki/Combination-of-NSubstitute)
-    * [Combination of Rhino Mocks](https://github.com/urasandesu/Prig/wiki/Combination-of-Rhino-Mocks)
-    * [Combination of FakeItEasy](https://github.com/urasandesu/Prig/wiki/Combination-of-FakeItEasy)
+    * [Using Moq](https://github.com/urasandesu/Prig/wiki/Using-Moq)
+    * [Using NSubstitute](https://github.com/urasandesu/Prig/wiki/Using-NSubstitute)
+    * [Using Rhino Mocks](https://github.com/urasandesu/Prig/wiki/Using-Rhino-Mocks)
+    * [Using FakeItEasy](https://github.com/urasandesu/Prig/wiki/Using-FakeItEasy)
