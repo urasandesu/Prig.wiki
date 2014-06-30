@@ -113,5 +113,15 @@ namespace program1.MyLibrary
 At first, Village - is [same as this](https://github.com/urasandesu/Prig/wiki/Calling-Original-Method) - is appeared again as the sample of a generic type. This test case confirms the internal state of the method `GetShortestRoute` that gets the shortest paths between the specified RicePaddy's list. It hijacks `Random.Next(int)`, so generated RicePaddy and FarmRoad will be always connected by a certain number and distance. The image becomes like the below:  
 [[Images/Generics/01.Rice-paddies-and-farm-roads.png]]
 
-_unfinished ... 2014/06/29_
+`GetShortestRoute` method gets the paths by Dijkstra's algorithm, so "The path to the nearest RicePaddy that has not been investigated yet in the group of RicePaddy that can reach from another RicePaddy" is added to local variable `handled` every time calculation. Therefore, if you hijack the generic type's method `List<T>.Add(T)` and the parameter is intended, you can confirm the internal state. `Assert.AreEqual(n, considerations[i].Identifier);` validates that. As shown by the above image(D is "Distance"), 
+
+1. **START** RicePaddy 2 => 0(D: 4), 2 => 1(D: 1), 2 => 3(D: 7) will be investigated, then go to RicePaddy 1.
+2. RicePaddy 1 => 0(D: 2), 1 => 2(investigated), 1 => 3(D: 6) will be investigated, then go to RicePaddy 0.
+3. RicePaddy 0 => 1(investigated), 0 => 2(investigated), 0 => 3(D: 3) will be investigated, then goto RicePaddy 3.
+4. RicePaddy 3 will be investigated, then all paths have been investigated. So, the calculation is finished. **END**
+
+the calculation will perform. Expected RicePaddy in `considerations` should be RicePaddy 2 => RicePaddy 1 => RicePaddy 0 => RicePaddy 3 as the test shows.
+
+
+_unfinished ... 2014/06/30_
 
