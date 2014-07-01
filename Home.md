@@ -24,7 +24,7 @@ The meaning of Profilers Chain is the feature that profilers are linked together
 
 
 # COMBINATION OF OTHER FRAMEWORKS
-Prig doesn't support the feature of traditional mocking framework, because I seem it can be done by just using them :) I will introduce combination examples of [Moq](https://github.com/Moq/moq4), [NSubstitute](https://github.com/nsubstitute/NSubstitute), [Rhino Mocks](https://github.com/ayende/rhino-mocks) and [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy).
+Prig doesn't support the feature of traditional mocking frameworks, because I seem it can be done by just using them :) I will introduce combination examples of [Moq](https://github.com/Moq/moq4), [NSubstitute](https://github.com/nsubstitute/NSubstitute), [Rhino Mocks](https://github.com/ayende/rhino-mocks) and [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy).
 
 
 ## Using Moq
