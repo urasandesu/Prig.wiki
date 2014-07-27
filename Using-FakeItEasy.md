@@ -44,7 +44,7 @@ namespace TraditionalMockingFrameworkSample
 
                 var mockNext = A.Fake<IndirectionFunc<Random, int>>();
                 A.CallTo(() => mockNext(A<Random>._)).Returns(10);
-                PRandom.Next.Body = mockNext;
+                PRandom.Next().Body = mockNext;
 
 
                 // Act

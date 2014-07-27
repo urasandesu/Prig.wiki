@@ -44,7 +44,7 @@ namespace TraditionalMockingFrameworkSample
 
                 var mockNext = MockRepository.GenerateStub<IndirectionFunc<Random, int>>();
                 mockNext.Stub(_ => _(Arg<Random>.Is.Anything)).Return(10);
-                PRandom.Next.Body = mockNext;
+                PRandom.Next().Body = mockNext;
 
 
                 // Act

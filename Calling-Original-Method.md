@@ -45,7 +45,7 @@ Automated test example is like below:
             {
                 // Arrange
                 var seeds = new HashSet<int>();
-                PRandom.Constructor.Body = (@this, seed) =>
+                PRandom.Constructor().Body = (@this, seed) =>
                 {
                     IndirectionsContext.ExecuteOriginal(() =>
                     {
@@ -100,8 +100,8 @@ If you want to know how to initialize in the constructor of `Nullable<int>`, :
             {
                 // Arrange
                 var actualValue = 0;
-                PRandom.Next.Body = @this => 9;
-                PNullable<int>.Constructor.Body = (ref Nullable<int> @this, int value) =>
+                PRandom.Next().Body = @this => 9;
+                PNullable<int>.Constructor().Body = (ref Nullable<int> @this, int value) =>
                 {
                     actualValue = value;
                     @this = IndirectionsContext.ExecuteOriginal(() => new Nullable<int>(value));

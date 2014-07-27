@@ -79,12 +79,12 @@ namespace program1.MyLibrary
                 // Arrange
                 var slot = 0;
                 var numAndDistances = new[] { 4, 2, 4, 3, 1, 6, 7 };
-                PRandom.Next_int.Body = (@this, maxValue) => numAndDistances[slot++];
+                PRandom.Next_int().Body = (@this, maxValue) => numAndDistances[slot++];
 
                 var vil = new Village();
 
                 var considerations = new List<RicePaddy>();
-                PList<RicePaddy>.Add.Body = (@this, item) => 
+                PList<RicePaddy>.Add().Body = (@this, item) => 
                 {
                     IndirectionsContext.ExecuteOriginal(() =>
                     {
