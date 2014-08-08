@@ -70,9 +70,9 @@ Automated test example is like below:
         }
 ...(snip)...
 ```
-Stubbing time hasn't been optimized yet, so you have to prepare JIT unlike in the case of the Fakes example(such as `new Random();`). In addition, calling method in a short span of time is difficult(such as `Thread.Sleep(TimeSpan.FromSeconds(1));`). However, the intent that is same as the Fakes example can be expressed in the above example.
+Stubbing operation hasn't been optimized yet, so you have to prepare JIT unlike in the case of the Fakes example(such as `new Random();`). In addition, calling method in a short span of time is difficult(such as `Thread.Sleep(TimeSpan.FromSeconds(1));`). However, the intent that is same as the Fakes example can be expressed in the above example.
 
-After you protect its behavior via automated testing, let's confirm test failure by comment out the parts of the test `Thread.Sleep(TimeSpan.FromSeconds(1));`. This will guarantee to correct the bug reliably! --- Oh, that reminds me. You will find immediately that the idea that uses `Environment.TickCount`(default constructor) can't pass the test. Actually, [this counter is much less accurate](http://stackoverflow.com/questions/243351/environment-tickcount-vs-datetime-now). It is a seemingly easy example, but it has pitfalls in fact ;)
+After you protect its behavior via automated testing, let's confirm test failure by comment out the parts of the test `Thread.Sleep(TimeSpan.FromSeconds(1));`. This will guarantee to correct the bug reliably! --- Oh, now I remember. You will find immediately that the idea that uses `Environment.TickCount`(default constructor) can't pass the test. Actually, [this counter is much less accurate](http://stackoverflow.com/questions/243351/environment-tickcount-vs-datetime-now). It is a seemingly easy example, but it has pitfalls in fact ;)
 
 Please use carefully against `struct`. The signature of the indirection delegate is changed to `ref` parameter, because we will get just a copied value if the signature is same as `class`. For example, let me say about the following code: 
 ```cs
@@ -121,6 +121,3 @@ If you want to know how to initialize in the constructor of `Nullable<int>`, :
 the test code is became as the above. You can initialize by replacing the first parameter. 
 
 By the way, I searched as much as possible whether MS Fakes supports this feature, [but it doesn't](http://social.msdn.microsoft.com/Forums/en-US/3be5abc6-1b21-4322-a1f6-9573d38c4885/can-we-use-fakes-to-test-automationelement-methods?forum=vsunittest)... Well, if it is really true, Microsoft maybe designed it like so, because the feature is not necessary very much.
-
-
-
