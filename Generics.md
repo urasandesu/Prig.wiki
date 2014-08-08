@@ -241,5 +241,5 @@ namespace Test.program1.MyLibraryTest
 }
 ```
 
-What? You feel with anxiety, because you don't know whether the code coverage will be satisfied yet? Hmm,... OK. To achieve it, I'll introduce the final feature, [Profilers Chain](https://github.com/urasandesu/Prig/wiki/Profilers-Chain)!
+What? You feel with anxiety yet, because you don't know whether the code coverage will be satisfied? Hmm,... OK. To achieve it, I'll introduce the final feature, [Profilers Chain](https://github.com/urasandesu/Prig/wiki/Profilers-Chain)!
 
