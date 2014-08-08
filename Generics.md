@@ -122,6 +122,124 @@ At first, Village - is [same as this](https://github.com/urasandesu/Prig/wiki/Ca
 
 the calculation will perform. Expected RicePaddy in `considerations` should be RicePaddy 2 => RicePaddy 1 => RicePaddy 0 => RicePaddy 3 as the test shows.
 
+Next, let's me explain against a generic method. The target is [here](https://github.com/urasandesu/Prig/blob/master/UntestableLibrary/ULConfigurationManager.cs) - Well, I seem it has fucking interface, because it coerces my class to be unsolicited tight coupling. In the first place, can someone tell me how did the class owner test it? Imagine that you will need to use it... :( 
 
-_unfinished ... 2014/06/30_
+I'm sorry, but I arranged the example:
+```cs
+using System;
+using UntestableLibrary;
+
+namespace program1.MyLibrary
+{
+    public static class LifeInfo
+    {
+        ...(snip)...
+        public static bool IsTodayHoliday()
+        {
+            var dayOfWeek = DateTime.Today.DayOfWeek;
+            var holiday = ULConfigurationManager.GetProperty<DayOfWeek>("Holiday", DayOfWeek.Sunday);
+            switch (holiday)
+            {
+                case DayOfWeek.Sunday:
+                    return dayOfWeek == DayOfWeek.Saturday || dayOfWeek == DayOfWeek.Sunday;
+                case DayOfWeek.Monday:
+                    return dayOfWeek == DayOfWeek.Sunday || dayOfWeek == DayOfWeek.Monday;
+                case DayOfWeek.Tuesday:
+                    return dayOfWeek == DayOfWeek.Monday || dayOfWeek == DayOfWeek.Tuesday;
+                case DayOfWeek.Wednesday:
+                    return dayOfWeek == DayOfWeek.Tuesday || dayOfWeek == DayOfWeek.Wednesday;
+                case DayOfWeek.Thursday:
+                    return dayOfWeek == DayOfWeek.Wednesday || dayOfWeek == DayOfWeek.Thursday;
+                case DayOfWeek.Friday:
+                    return dayOfWeek == DayOfWeek.Thursday || dayOfWeek == DayOfWeek.Friday;
+                case DayOfWeek.Saturday:
+                    return dayOfWeek == DayOfWeek.Friday || dayOfWeek == DayOfWeek.Saturday;
+                default:
+                    return dayOfWeek == DayOfWeek.Saturday || dayOfWeek == DayOfWeek.Sunday;
+            }
+        }
+    }
+}
+```
+
+Oh, nooooooo....  
+The specification is probably "a set day and the previous day are holiday". Unfortunately, it is expressed by switch and if statements honestly. In addition, the cyclomatic complexity is over 16, so it smells bad... If you meet the code like this in fact, you probably say "Can I refactor the code?" and begin to search its test code --- Get real. Do you really believe the developer who writes such code writes test code?
+
+Fortunately, when introducing Prig, it is just eligible sample. **"Let them write test code"**: 
+```cs
+using NUnit.Framework;
+using program1.MyLibrary;
+using System;
+using System.Collections;
+using System.Diagnostics;
+using System.Prig;
+using UntestableLibrary.Prig;
+using Urasandesu.Prig.Framework;
+
+namespace Test.program1.MyLibraryTest
+{
+    [TestFixture]
+    public class LifeInfoTest
+    {
+        ...(snip)...
+        [Test]
+        [TestCaseSource(typeof(IsTodayHolidayTestSource), "TestCases")]
+        public bool IsTodayHoliday_should_consider_a_set_day_and_the_previous_day_as_holiday(DateTime today, DayOfWeek holiday)
+        {
+            using (new IndirectionsContext())
+            {
+                // Arrange
+                PDateTime.TodayGet.Body = () => today;
+                PULConfigurationManager.GetProperty<DayOfWeek>.Body = (key, defaultValue) => holiday;
+
+                // Act, Assert
+                return LifeInfo.IsTodayHoliday();
+            }
+        }
+
+        class IsTodayHolidayTestSource
+        {
+            public static IEnumerable TestCases
+            {
+                get
+                {
+                    yield return new TestCaseData(new DateTime(2013, 11, 16), DayOfWeek.Sunday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 17), DayOfWeek.Sunday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 18), DayOfWeek.Sunday).Returns(false);
+
+                    yield return new TestCaseData(new DateTime(2013, 11, 17), DayOfWeek.Monday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 18), DayOfWeek.Monday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 19), DayOfWeek.Monday).Returns(false);
+
+                    yield return new TestCaseData(new DateTime(2013, 11, 18), DayOfWeek.Tuesday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 19), DayOfWeek.Tuesday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 20), DayOfWeek.Tuesday).Returns(false);
+
+                    yield return new TestCaseData(new DateTime(2013, 11, 19), DayOfWeek.Wednesday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 20), DayOfWeek.Wednesday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 21), DayOfWeek.Wednesday).Returns(false);
+
+                    yield return new TestCaseData(new DateTime(2013, 11, 20), DayOfWeek.Thursday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 21), DayOfWeek.Thursday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 22), DayOfWeek.Thursday).Returns(false);
+
+                    yield return new TestCaseData(new DateTime(2013, 11, 21), DayOfWeek.Friday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 22), DayOfWeek.Friday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 23), DayOfWeek.Friday).Returns(false);
+
+                    yield return new TestCaseData(new DateTime(2013, 11, 22), DayOfWeek.Saturday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 23), DayOfWeek.Saturday).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 24), DayOfWeek.Saturday).Returns(false);
+
+                    yield return new TestCaseData(new DateTime(2013, 11, 23), (DayOfWeek)99).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 24), (DayOfWeek)99).Returns(true);
+                    yield return new TestCaseData(new DateTime(2013, 11, 25), (DayOfWeek)99).Returns(false);
+                }
+            }
+        }
+    }
+}
+```
+
+What? You feel with anxiety, because you don't know whether the code coverage will be satisfied yet? Hmm,... OK. To achieve it, I'll introduce the final feature, [Profilers Chain](https://github.com/urasandesu/Prig/wiki/Profilers-Chain)!
 
