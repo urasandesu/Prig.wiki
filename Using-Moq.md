@@ -29,7 +29,7 @@ namespace TraditionalMockingFrameworkSample
 
             
             // Assert
-            mockHandler.Verify(_ => _(It.Is<object>(o => o == notifyingObject), It.Is<PropertyChangedEventArgs>(o => o.PropertyName == "ValueWithRandomAdded")), Times.Once());
+            mockHandler.Verify(_ => _(notifyingObject, It.Is<PropertyChangedEventArgs>(o => o.PropertyName == "ValueWithRandomAdded")), Times.Once());
         }
 
 
