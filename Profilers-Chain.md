@@ -56,9 +56,9 @@ CMD x86>
 
 It becomes as follows by organizing with [ReportGenerator](https://reportgenerator.codeplex.com/): 
 
-<a href="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-1.Coverage-Result-Summary.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-1.Coverage-Result-Summary.png" height="50%" width="50%" /></a>
+<a href="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-1.Coverage-Result-Summary.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-1.Coverage-Result-Summary.png" height="70%" width="70%" /></a>
 
-<a href="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-2.Coverage-Result-Detail.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-2.Coverage-Result-Detail.png" height="50%" width="50%" /></a>
+<a href="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-2.Coverage-Result-Detail.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-2.Coverage-Result-Detail.png" height="70%" width="70%" /></a>
 
 You was able to confirm to get C0/C1 coverage 100%! You can perform refactoring without any hesitations. You can modify it to the code that has easy maintainability whatever you want! Woo-Hoo!!! :D  
 By the way, I'm lamenting that this feature was excluded when [Microsoft Fakes](http://msdn.microsoft.com/en-us/library/hh549175.aspx) was equipped standardly in Visual Studio, because [it was equipped](http://www.ncover.com/forum/show_topic/1191) in the era of previous product [Moles](http://research.microsoft.com/en-us/projects/moles/). I can understand that Microsoft want to impound customers by own products, but... :[
