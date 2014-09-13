@@ -4,11 +4,11 @@ You may think that "Are there any situation that links profilers together?". In 
 
 Problem comes by a combination of them. By the design of Profiling API, the profilers that can attach to a process are chosen only one automatically. For example, if you use any mocking tools - my Prig, [Microsoft Fakes](http://msdn.microsoft.com/en-us/library/hh549175.aspx), [Typemock Isolator](http://www.typemock.com/isolator-product-page), [Telerik JustMock](http://www.telerik.com/products/mocking.aspx), and so on - which based on Profiling API in combination with any coverage measurement tools - [NCover](http://www.ncover.com/), [OpenCover](https://github.com/OpenCover/opencover), [JetBrains dotCover](http://www.jetbrains.com/dotcover/), and so on - which also based on Profiling API, you probably fall into the problem of "I can use Test Double, but I can't measure the code coverage :( " or "I can measure the code coverage, but I can't use Test Double :'( ".
 
-[[Images/Generics/02.Profilers-Chain-not-supported.png]]
+[[Images/Profilers-Chain/02.Profilers-Chain-not-supported.png]]
 
 For this reason, if you'll create something based on Profiling API, I recommended that you consider whether the feature which transparently calls I/F for the API if any tools using the API has already attached is necessary or not.
 
-[[Images/Generics/03.Profilers-Chain-supported.png]]
+[[Images/Profilers-Chain/03.Profilers-Chain-supported.png]]
 
 Of course Prig supports this feature because I promote Prig as open source alternative to [Microsoft Fakes](http://msdn.microsoft.com/en-us/library/hh549175.aspx) ;) Let me introduce an example to use Prig in combination with the OSS coverage measurement tool [OpenCover](https://github.com/OpenCover/opencover) against previous `IsTodayHoliday` example in [Generics](https://github.com/urasandesu/Prig/wiki/Generics). I can do-nothing about too many arguments, but you might understand a bit easier by making *.bat as [this article](http://www.codeproject.com/Articles/677691/Getting-code-coverage-from-your-NET-testing-using): 
 ```dos
@@ -56,9 +56,9 @@ CMD x86>
 
 It becomes as follows by organizing with [ReportGenerator](https://reportgenerator.codeplex.com/): 
 
-<a href="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-1.Coverage-Result-Summary.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-1.Coverage-Result-Summary.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig/wiki/Images/Profilers-Chain/04-1.Coverage-Result-Summary.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/Profilers-Chain/04-1.Coverage-Result-Summary.png" height="70%" width="70%" /></a>
 
-<a href="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-2.Coverage-Result-Detail.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/Generics/04-2.Coverage-Result-Detail.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig/wiki/Images/Profilers-Chain/04-2.Coverage-Result-Detail.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/Profilers-Chain/04-2.Coverage-Result-Detail.png" height="70%" width="70%" /></a>
 
 You was able to confirm to get C0/C1 coverage 100%! You can perform refactoring without any hesitations. You can modify it to the code that has easy maintainability whatever you want! Woo-Hoo!!! :D  
 By the way, I'm lamenting that this feature was excluded when [Microsoft Fakes](http://msdn.microsoft.com/en-us/library/hh549175.aspx) was equipped standardly in Visual Studio, because [it was equipped](http://www.ncover.com/forum/show_topic/1191) in the era of previous product [Moles](http://research.microsoft.com/en-us/projects/moles/). I can understand that Microsoft want to impound customers by own products, but... :[
