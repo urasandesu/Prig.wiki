@@ -90,7 +90,7 @@ About combination examples of FakeItEasy. For details, [please see this page!](h
 
 # MIGRATION
 ## Mocking Asynchronous Pattern by Microsoft Research Moles
-Let's migrate [the sample that mocks with Moles against the class that embraces "Event-based Asynchronous Pattern"](http://neue.cc/2011/03/10_309.html) to Prig. For more information, [please check this page!](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles)
+Let's migrate [the sample that mocks with Moles against the class that embraces "Event-based Asynchronous Pattern"](http://neue.cc/2011/03/10_309.html) to Prig(with Moq). For more information, [please check this page!](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles)
 
 
 ## Mocking HttpWebRequest by Microsoft Fakes

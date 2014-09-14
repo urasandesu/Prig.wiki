@@ -114,7 +114,7 @@ You want to abolish that the members are static, but it can't. Because the membe
 PM> Add-PrigAssembly -AssemblyFrom <full path to JobManager's assembly. e.g. "C:\Users\User\GofUntestable\GofUntestable\bin\Debug\GofUntestable.exe">
 ```
 
-you run the following command to copy the setting of `UpdateJobParameterFile` to clipboard. And you add it to the stub setting(e.g. `GofUntestable.prig`):
+you run the following command to copy the setting of `UpdateJobParameterFile` to clipboard. And you add it to the stub setting(e.g. `GofUntestable.v4.0.30319.v1.0.0.0.prig`):
 ```powershell
 PM> Find-IndirectionTarget ([full name to JobManager. e.g. GofUntestable.JobManager]) UpdateJobParameterFile | Get-IndirectionStubSetting | Clip
 ```
@@ -237,7 +237,7 @@ To prevent these issues, I think that an exception should be thrown when any met
 PM> Add-PrigAssembly -Assembly "mscorlib, Version=4.0.0.0"
 ```
 
-When you run the above command, you can make the indirection stub setting for `mscorlib`. Then, let's make the indirection stub for the public static members of `Environment`(paste the results of the following command to `mscorlib.prig`): 
+When you run the above command, you can make the indirection stub setting for `mscorlib`. Then, let's make the indirection stub for the public static members of `Environment`(paste the results of the following command to `mscorlib.v4.0.30319.v4.0.0.0.prig`): 
 ```powershell
 PM> [System.Environment].GetMembers([System.Reflection.BindingFlags]'Public, Static') | ? { $_ -is [System.Reflection.MethodInfo] } | Get-IndirectionStubSetting | Clip
 ```
