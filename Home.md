@@ -94,7 +94,7 @@ Let's migrate [the sample that mocks with Moles against the class that embraces 
 
 
 ## Mocking HttpWebRequest by Microsoft Fakes
-[This page](https://github.com/urasandesu/Prig/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes) introduces Fakes -> Prig migration, also I take the migration explanation that is listed in the section "Migrating from commercial and open source frameworks" of the article "[Better Unit Testing with Microsoft Fakes](http://vsartesttoolingguide.codeplex.com/releases)" for example. By the way, I believe that the way to leave Moq untouched is easier because Fakes has no features as a mock, Umm... :{
+[This page](https://github.com/urasandesu/Prig/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes) introduces Fakes -> Prig migration, also I take the migration explanation that is listed in the section "Migrating from commercial and open source frameworks" of the article "[Better Unit Testing with Microsoft Fakes](http://vsartesttoolingguide.codeplex.com/releases)" for example. By the way, I believe that the way to leave Moq untouched is easier because Fakes has no features as a [Mock Object](http://xunitpatterns.com/Mock%20Object.html), Umm... :{
 
 
 ## Final Mocking by Telerik JustMock
