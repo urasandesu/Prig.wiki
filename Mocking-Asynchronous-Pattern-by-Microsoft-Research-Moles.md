@@ -60,10 +60,6 @@ Then, paste the results to `System.v4.0.30319.v4.0.0.0.prig` as follows:
 <a href="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN~1/05.IndirectionSettingForWebClientAndMisc.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN~1/05.IndirectionSettingForWebClientAndMisc.png" height="70%" width="70%" /></a>
 
 
-NOTE: if you want to add the indirection stub against the class which the stub has been already created, you have to delete the result directory, because the stub rebuilds only a small part. The directories `mscorlib.v4.0.30319.v4.0.0.0.AMD64.Prig` and `System.v4.0.30319.v4.0.0.0.MSIL.Prig` which are located just below `MolesMigrationDemoTest` are that.
-
-[[Images/MOCKIN~1/06.IndirectionSettingAutoGen.png]]
-
 Now, the build succeeded? If it is true, you can use the indirection stubs. You can migrate from the original example to the followings: 
 ```cs
 using MolesMigrationDemo;
