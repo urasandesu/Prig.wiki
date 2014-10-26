@@ -2,6 +2,10 @@ Welcome to the Prig wiki!
 
 # QUICK TOUR
 Please see [README.md](https://github.com/urasandesu/Prig/blob/master/README.md)!
+<br>
+<br>
+<br>
+<br>
 
 
 
@@ -22,8 +26,18 @@ How do I hijack a generic type or a generic method? For details, [please see thi
 
 
 
+## Non-public Method Replacement
+Do you like extension methods? It should not be abused, but sometimes it will achieve natural API on the design if it is the function that you want the library to support essentially as its layer. However, whether the library is opened against such extension depends on circumstances. Specifically, note a method that has internal class in its signature. [This page describes how solve it by Prig](https://github.com/urasandesu/Prig/wiki/Non-Public-Method-Replacement)!
+
+
+
+
 ## Profilers Chain
 The meaning of Profilers Chain is the feature that profilers are linked together and are run. You may think that "Are there any situation that links profilers together?". I believe it is yes. For details, [please see this page!](https://github.com/urasandesu/Prig/wiki/Profilers-Chain)
+<br>
+<br>
+<br>
+<br>
 
 
 
@@ -84,6 +98,10 @@ About combination examples of Rhino Mocks. For details, [please see this page!](
 
 ## Using FakeItEasy
 About combination examples of FakeItEasy. For details, [please see this page!](https://github.com/urasandesu/Prig/wiki/Using-FakeItEasy)
+<br>
+<br>
+<br>
+<br>
 
 
 
