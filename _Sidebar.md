@@ -4,6 +4,7 @@
     * [Calling Original Method](https://github.com/urasandesu/Prig/wiki/Calling-Original-Method)
     * [Default Behavior](https://github.com/urasandesu/Prig/wiki/Default-Behavior)
     * [Generics](https://github.com/urasandesu/Prig/wiki/Generics)
+    * [Non-public Method Replacement](https://github.com/urasandesu/Prig/wiki/Non-Public-Method-Replacement)
     * [Profilers Chain](https://github.com/urasandesu/Prig/wiki/Profilers-Chain)
   * COMBINATION OF OTHER FRAMEWORKS
     * [Using Moq](https://github.com/urasandesu/Prig/wiki/Using-Moq)
