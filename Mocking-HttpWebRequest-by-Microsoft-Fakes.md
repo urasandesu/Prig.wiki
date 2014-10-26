@@ -54,10 +54,6 @@ PM> $targets | pget | clip
 
 `? { !$_.IsAbstract }` is a filter to exclude the methods that have no implementation, and `$_.DeclaringType -eq $_.ReflectedType` is a filter to exclude the methods overriding base methods. I applied a very rough filter to explain, but I recommended that you make minimum settings by a strict filter. Making be replaceable extra methods on more than necessary isn't a good thing, because it has far-reaching ramifications. 
 
-**NOTE**: if you want to change the indirection stub setting against the class which the stub has been already created, you have to delete the result directory, because the stub rebuilds only a small part. The directory `System.v4.0.30319.v4.0.0.0.MSIL.Prig` which is located just below `FakesMigrationDemoTest` is that.
-
-[[Images/MOCKIN~2/01.IndirectionSettingDirectory.png]]
-
 If you got the build success against the pasted stub settings, I think that you can write a test like this: 
 ```cs
 using FakesMigrationDemo;
