@@ -116,7 +116,8 @@ PM> Add-PrigAssembly -AssemblyFrom <full path to JobManager's assembly. e.g. "C:
 
 you run the following command to copy the setting of `UpdateJobParameterFile` to clipboard. And you add it to the stub setting(e.g. `GofUntestable.v4.0.30319.v1.0.0.0.prig`):
 ```powershell
-PM> Find-IndirectionTarget ([full name to JobManager. e.g. GofUntestable.JobManager]) UpdateJobParameterFile | Get-IndirectionStubSetting | Clip
+PM> Add-Type -Path <full path to JobManager's assembly. e.g. "C:\Users\User\GofUntestable\GofUntestable\bin\Debug\GofUntestable.exe">
+PM> Find-IndirectionTarget ([<full name to JobManager. e.g. GofUntestable.JobManager>]) UpdateJobParameterFile | Get-IndirectionStubSetting | Clip
 ```
 
 ```xml
