@@ -27,7 +27,7 @@ How do I hijack a generic type or a generic method? For details, [please see thi
 
 
 ## Non-public Method Replacement
-Do you like extension methods? It should not be abused, but sometimes it will achieve natural API on the design if it is the function that you want the library to support essentially as its layer. However, whether the library is opened against such extension depends on circumstances. Specifically, note a method that has internal class in its signature. [This page describes how solve it by Prig](https://github.com/urasandesu/Prig/wiki/Non-Public-Method-Replacement)!
+Do you like extension methods? It should not be abused, but sometimes it can achieve natural API on the design if it is the function that you want the library to support essentially as its layer. However, whether the library is opened against such extension depends on circumstances. Specifically, note the case that a method having internal class in its signature pertains. [This page describes how solve it by Prig](https://github.com/urasandesu/Prig/wiki/Non-Public-Method-Replacement)!
 
 
 
