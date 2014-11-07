@@ -5,12 +5,8 @@
     * [Default Behavior](https://github.com/urasandesu/Prig/wiki/Default-Behavior)
     * [Generics](https://github.com/urasandesu/Prig/wiki/Generics)
     * [Non-public Method Replacement](https://github.com/urasandesu/Prig/wiki/Non-Public-Method-Replacement)
+    * [Combination with other frameworks](https://github.com/urasandesu/Prig/wiki/Combination-with-other-frameworks)
     * [Profilers Chain](https://github.com/urasandesu/Prig/wiki/Profilers-Chain)
-  * COMBINATION OF OTHER FRAMEWORKS
-    * [Using Moq](https://github.com/urasandesu/Prig/wiki/Using-Moq)
-    * [Using NSubstitute](https://github.com/urasandesu/Prig/wiki/Using-NSubstitute)
-    * [Using Rhino Mocks](https://github.com/urasandesu/Prig/wiki/Using-Rhino-Mocks)
-    * [Using FakeItEasy](https://github.com/urasandesu/Prig/wiki/Using-FakeItEasy)
   * MIGRATION
     * [Mocking Asynchronous Pattern by Microsoft Research Moles](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles)
     * [Mocking HttpWebRequest by Microsoft Fakes](https://github.com/urasandesu/Prig/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes)
