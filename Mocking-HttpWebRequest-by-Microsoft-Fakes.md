@@ -44,7 +44,7 @@ The classes that are called "Shim" of Fakes meet to "Indirection Stub" of Prig. 
 PM> padd -as "System, Version=4.0.0.0"
 ```
 
-After the indirection setting `System.v4.0.30319.v4.0.0.0.prig` is added, paste the results by running the following commands: 
+After the indirection setting `System.v4.0.30319.v4.0.0.0.prig` is added, paste the results made by running the following commands: 
 ```powershell
 PM> $targets = [System.Net.HttpWebRequest].GetMembers() | ? { $_ -is [System.Reflection.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType }
 PM> $targets += [System.Net.WebRequest].GetMembers() | ? { $_ -is [System.Reflection.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType }
