@@ -37,7 +37,7 @@ namespace FakesMigrationDemo
 }
 ```
 
-Personally, I can't approve the example, because it doesn't verify any inputs to the side-effect, and it doesn't contain its expected result in the test method name, and so on. Be that as it may, let's migrate it to Prig tentatively just as built successfully. Furthermore, project's assembly references is same as the migration sample of Moles. See also [its document](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles).
+Personally, I can't approve the example, because it doesn't verify any inputs to the side-effect, and it doesn't contain its expected result in the test method name, and so on. Be that as it may, let's migrate it to Prig tentatively just as built successfully. Also, project's assembly references is same as the migration sample of Moles. For details, please see [its document](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles).
 
 The classes that are called "Shim" of Fakes meet to "Indirection Stub" of Prig. [By the naming rule](http://msdn.microsoft.com/en-us/library/hh708916.aspx), we can understand that the sample's classes which are used as "Shim" are `HttpWebRequest`, `WebRequest` and `HttpWebResponse`. These all classes are belonging in the assembly `System`. So, add the indirection setting by the following commands: 
 ```powershell
