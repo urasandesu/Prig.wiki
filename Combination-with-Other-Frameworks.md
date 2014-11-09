@@ -1,6 +1,6 @@
 Prig doesn't support the feature of traditional mocking frameworks, because I believe it can be done by just using them if they are OSS library :)
 
-Let me say the test for the following class: 
+Let's think about the test for the following class: 
 ```cs
 using System;
 using System.ComponentModel;
@@ -211,4 +211,4 @@ namespace TraditionalMockingFrameworkSample
 ```
 
 
-The most important thing is just one, "**Be conscious making a mock for the DELEGATE**". I think all of those probably look like the same example. Please feel free to select it! ;)
+The most important thing is just one, "**Be conscious making a mock for the delegate**". I think all of those probably look like the same example. Please feel free to select it! ;)
