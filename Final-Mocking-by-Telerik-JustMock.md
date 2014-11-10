@@ -198,7 +198,7 @@ public void Prig_should_setup_a_call_to_a_final_method()
 }
 ```
 
-At the statement `fooProxy.EchoInt32().Body = (@this, arg1) => 10;`, Prig replaces a final method to the procedure that returns the constant value 10. I'm sure you are all right. Let's go next!
+At the statement `fooProxy.EchoInt32().Body = (@this, arg1) => 10;`, Prig replaces the final method to the procedure that returns the constant value 10. I'm sure you are all right. Let's go next!
 
 
 
@@ -226,7 +226,7 @@ public void Prig_should_setup_a_call_to_a_final_property()
 }
 ```
 
-At the statement `fooProxy.FooPropGet().Body = @this => "bar";`, Prig replaces a final property to the procedure that returns the constant value "bar". Let's keep on going :D
+At the statement `fooProxy.FooPropGet().Body = @this => "bar";`, Prig replaces the final property to the procedure that returns the constant value "bar". Let's keep on going :D
 
 
 
