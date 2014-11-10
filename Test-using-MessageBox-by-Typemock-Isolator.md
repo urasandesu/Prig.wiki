@@ -122,7 +122,7 @@ PS>
 
 ```
 
-Go back to Visual Studio, paste each indirection settings to `IsolatorMigrationDemo.v4.0.30319.v1.0.0.0.prig` and `System.Windows.Forms.v4.0.30319.v4.0.0.0.prig`. After the build is succeeded, let's migrate the examples!
+Go back to Visual Studio, paste each indirection settings to `IsolatorMigrationDemo.v4.0.30319.v1.0.0.0.prig` and `System.Windows.Forms.v4.0.30319.v4.0.0.0.prig`. If the build is succeeded, let's migrate the examples!
 
 
 
