@@ -1,6 +1,6 @@
 This is one of the series that implements the samples that are in the official documents of JustMock, part 2. Let's migrate [Sealed Mocking samples](http://www.telerik.com/help/justmock/advanced-usage-sealed-mocking.html) to Prig.
 
-In this sample, I employ the configuration that is added multiple projects to one solution because these are series(see also [Final Mocking](https://github.com/urasandesu/Prig/wiki/Final-Mocking-by-Telerik-JustMock), [Static Mocking](https://github.com/urasandesu/Prig/wiki/Static-Mocking-by-Telerik-JustMock)). Let me continue explanation with Package Manager Console and PowerShell in the same way as the previous example [Final Mocking](https://github.com/urasandesu/Prig/wiki/Final-Mocking-by-Telerik-JustMock). Each used commands were explained in the previous example, so see also it. 
+In this sample, I employ the configuration that is added multiple projects to one solution because these are series(see also [Final Mocking](https://github.com/urasandesu/Prig/wiki/Final-Mocking-by-Telerik-JustMock), [Static Mocking](https://github.com/urasandesu/Prig/wiki/Static-Mocking-by-Telerik-JustMock)). Let me continue explanation with Package Manager Console and PowerShell in the same way as the previous example [Final Mocking](https://github.com/urasandesu/Prig/wiki/Final-Mocking-by-Telerik-JustMock). Each used commands were explained in the previous example, so for more details, please see also it. 
 
 Now, let's make indirection stub settings: 
 ```powershell
@@ -41,7 +41,7 @@ PM>
 
 ```
 
-Ah... does anyone claim? "Oh, my god! I didn't set the target test project as `Default project: `!!!!"
+Ah... does anyone claim? "Oh, my god! I didn't set the target test project as `Default project: `! The setting was added to unintended place!!!!"
 
 Unfortunately, Prig doesn't support such command removing it. I'm sorry for bothering you, but you have to revert *.csproj manually. Like the following image, remove all tags `Reference`, `None`, `PreBuildEvent` that are matched to `\.prig"`: 
 
@@ -51,7 +51,7 @@ Unfortunately, Prig doesn't support such command removing it. I'm sorry for both
 
 <a href="https://github.com/urasandesu/Prig/wiki/Images/SEALED~1/03.RemoveIndStubSettingsFromCsproj.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/SEALED~1/03.RemoveIndStubSettingsFromCsproj.png" height="70%" width="70%" /></a>
 
-I recommend you perform the work under a revision control software like Git :P
+I strongly recommend you perform the work under a revision control software like Git :P
 
 
 Next step is to narrow target methods by PowerShell. Once you are used to it, you can the work all at once: 
@@ -115,7 +115,7 @@ PS>
 ```
 
 
-In this case, I try using the command `pfind`(`Find-IndirectionTarget`) that fades into the background [since the example Moles](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles). In fact, this command has already contained the rough filter that is applied by the standard Reflection API until the previous examples, so the step can be simplified like the above. Then, go back Visual Studio, paste to `SealedMockingMigration.v4.0.30319.v1.0.0.0.prig` as same as the previous. Is the build successful? Let's migrate actually!
+In this case, I try using the command `pfind`(`Find-IndirectionTarget`) that fades into the background [since the example Moles](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles). In fact, this command has already contained the rough filter that is applied by the standard Reflection API until the previous examples, so the step can be simplified like the above. Then, go back Visual Studio, paste to `SealedMockingMigration.v4.0.30319.v1.0.0.0.prig` as same as the previous. Is the build successful? OK. Let's migrate actually!
 
 
 ###Assert Final Method Call on a Sealed Class
@@ -140,7 +140,7 @@ public void Prig_should_assert_final_method_call_on_a_sealed_class()
 }
 ```
 
-When replacing only one instance, I think that using `P<original class name>` is easier than using `PProxy<original class name>`.
+When not replacing only one instance, I think that using `P<original class name>` is easier than using `PProxy<original class name>`.
 
 
 
