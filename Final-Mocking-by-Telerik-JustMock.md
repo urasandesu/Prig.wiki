@@ -161,7 +161,7 @@ PS>
 
 ```
 
-If the filtered results feel good, convert to the indirection stub settings, then copy to clipboard. In addition, if you want to release the assembly that are finished analysis, you can do it by exiting the nested prompt: 
+If the filtered results feel good, convert to the indirection stub settings, then copy to clipboard. Also, if you want to release the assembly that are finished analysis, you can do it by exiting the nested prompt: 
 ```powershell
 PS> ($asmInfo.GetTypes())[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflection.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType } | pget | clip
 PS> exit
