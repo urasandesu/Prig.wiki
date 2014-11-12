@@ -211,4 +211,5 @@ namespace TraditionalMockingFrameworkSample
 ```
 
 
-The most important thing is just one, "**Be conscious making a mock for the delegate**". I think all of those probably look like the same example. Please feel free to select it! ;)
+
+Huh? Do you say "I think all of those probably look like the same example."? Yes, that's right. The most important thing is just one, "**Be conscious making a mock for the delegate**". Please feel free to select it! ;)
