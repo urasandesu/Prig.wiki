@@ -32,8 +32,8 @@ Do you like extension methods? It should not be abused, but sometimes it can ach
 
 
 
-## Combination with Other Frameworks
-Prig doesn't support the feature of traditional mocking frameworks, because I believe it can be done by just using them if they are OSS library :) [This page](https://github.com/urasandesu/Prig/wiki/Combination-with-other-frameworks) describes combination with [Moq](https://github.com/Moq/moq4), [NSubstitute](https://github.com/nsubstitute/NSubstitute), [Rhino Mocks](https://github.com/ayende/rhino-mocks) and [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy).
+## Cooperation with Other Frameworks
+Prig doesn't support the feature of traditional mocking frameworks, because I believe it can be done by just using them if they are OSS library :) [This page](https://github.com/urasandesu/Prig/wiki/Cooperation-with-Other-Frameworks) describes combination with [Moq](https://github.com/Moq/moq4), [NSubstitute](https://github.com/nsubstitute/NSubstitute), [Rhino Mocks](https://github.com/ayende/rhino-mocks) and [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy).
 
 
 
