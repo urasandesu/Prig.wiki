@@ -5,7 +5,7 @@
     * [Default Behavior](https://github.com/urasandesu/Prig/wiki/Default-Behavior)
     * [Generics](https://github.com/urasandesu/Prig/wiki/Generics)
     * [Non-public Method Replacement](https://github.com/urasandesu/Prig/wiki/Non-Public-Method-Replacement)
-    * [Combination with Other Frameworks](https://github.com/urasandesu/Prig/wiki/Combination-with-other-frameworks)
+    * [Cooperation with Other Frameworks](https://github.com/urasandesu/Prig/wiki/Cooperation-with-Other-Frameworks)
     * [Profilers Chain](https://github.com/urasandesu/Prig/wiki/Profilers-Chain)
   * MIGRATION
     * [Mocking Asynchronous Pattern by Microsoft Research Moles](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles)
