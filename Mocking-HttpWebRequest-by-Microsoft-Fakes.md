@@ -111,10 +111,14 @@ By the way, about the article "Migrating from commercial and open source framewo
 **APPENDIX**: This example is corrected my personal unacceptable part by Moq:
 ```cs
 using FakesMigrationDemo;
+using FakesMigrationDemoTest.FakesMigrationDemoTestDetail;
 using Moq;
 using NUnit.Framework;
+using System;
+using System.Linq.Expressions;
 using System.Net;
 using System.Net.Prig;
+using System.Reflection;
 using Urasandesu.Prig.Framework;
 
 namespace FakesMigrationDemoTest
@@ -166,21 +170,11 @@ namespace FakesMigrationDemoTest
                 // And also, you can verify whether HttpWebRequest is set intendedly if you use Moq.
                 var requestProxy = new PProxyHttpWebRequest();
 
-                var contentTypeSetStringMock = new Mock<IndirectionAction<HttpWebRequest, string>>();
-                contentTypeSetStringMock.Setup(_ => _(requestProxy, "text/xml;charset=\"utf-8\""));
-                requestProxy.ContentTypeSetString().Body = contentTypeSetStringMock.Object;
-
-                var methodSetStringMock = new Mock<IndirectionAction<HttpWebRequest, string>>();
-                methodSetStringMock.Setup(_ => _(requestProxy, "GET"));
-                requestProxy.MethodSetString().Body = methodSetStringMock.Object;
-
-                var timeoutSetInt32Mock = new Mock<IndirectionAction<HttpWebRequest, int>>();
-                timeoutSetInt32Mock.Setup(_ => _(requestProxy, 1000));
-                requestProxy.TimeoutSetInt32().Body = timeoutSetInt32Mock.Object;
-
-                var credentialsSetICredentialsMock = new Mock<IndirectionAction<HttpWebRequest, ICredentials>>();
-                credentialsSetICredentialsMock.Setup(_ => _(requestProxy, CredentialCache.DefaultNetworkCredentials));
-                requestProxy.CredentialsSetICredentials().Body = credentialsSetICredentialsMock.Object;
+                var mocks = new MockRepository(MockBehavior.Default);
+                mocks.Create(requestProxy.ContentTypeSetString(), _ => _.Body).Setup(_ => _(requestProxy, "text/xml;charset=\"utf-8\""));
+                mocks.Create(requestProxy.MethodSetString(), _ => _.Body).Setup(_ => _(requestProxy, "GET"));
+                mocks.Create(requestProxy.TimeoutSetInt32(), _ => _.Body).Setup(_ => _(requestProxy, 1000));
+                mocks.Create(requestProxy.CredentialsSetICredentials(), _ => _.Body).Setup(_ => _(requestProxy, CredentialCache.DefaultNetworkCredentials));
 
                 var responseProxy = new PProxyHttpWebResponse();
                 responseProxy.StatusCodeGet().Body = @this => HttpStatusCode.OK;
@@ -198,10 +192,22 @@ namespace FakesMigrationDemoTest
 
                 // Assert
                 Assert.IsTrue(actual);
-                contentTypeSetStringMock.VerifyAll();
-                methodSetStringMock.VerifyAll();
-                timeoutSetInt32Mock.VerifyAll();
-                credentialsSetICredentialsMock.VerifyAll();
+                mocks.VerifyAll();
+            }
+        }
+    }
+
+    namespace FakesMigrationDemoTestDetail
+    {
+        // The type annotation that specifies to Moq tends to be intrusive because it is based on a delegate.
+        // If you make a extension method like the below for example, it is available that the compiler infers the type.
+        public static class MockRepositoryMixin
+        {
+            public static Mock<TMock> Create<TZZ, TMock>(this MockRepository repo, TZZ zz, Expression<Func<TZZ, TMock>> indirection) where TMock : class
+            {
+                var mock = repo.Create<TMock>();
+                ((PropertyInfo)((MemberExpression)indirection.Body).Member).SetValue(zz, mock.Object);
+                return mock;
             }
         }
     }
