@@ -11,123 +11,86 @@ Until now, it was no problem to perform the steps that make indirection stubs in
 
 **NOTE**: In the following explanation, note that the commands that start with `PM> ` are run in the Package Manager Console, but the commands that start with `PS> ` are run in the PowerShell.
 
-After building `FinalMockingMigration`, open the output directory and run the following commands. Don't forget to select the target test project as `Default project:` because there are a lot of the projects: 
+After building `FinalMockingMigration`, open the Prig setup session in the PowerShell by the following command: 
 ```powershell
-PM>  dir
-
-
-    Directory: C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo
-
-
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
-d----        2014/09/16      6:37            FinalMockingMigration
-d----        2014/09/16     20:30            FinalMockingMigrationTest
-d----        2014/09/16      6:35            packages
-d----        2014/09/16     20:32            SealedMockingMigration
-d----        2014/09/16     20:34            SealedMockingMigrationTest
-d----        2014/09/16     20:37            StaticMockingMigration
-d----        2014/09/16     20:40            StaticMockingMigrationTest
--a---        2014/09/16      6:31       3665 JustMockMigrationDemo.sln
-
-
-PM>  cd .\FinalMockingMigration\bin\Debug
-PM>  dir
-
-
-    Directory: C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\FinalMockingMigration\bin\Debug
-
-
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
--a---        2014/09/16      6:38       6144 FinalMockingMigration.exe
--a---        2014/09/16      6:30        189 FinalMockingMigration.exe.config
--a---        2014/09/16      6:38      13824 FinalMockingMigration.pdb
--a---        2014/09/17      6:31      23168 FinalMockingMigration.vshost.exe
--a---        2014/09/16      6:30        189 FinalMockingMigration.vshost.exe.config
--a---        2013/06/18     21:28        490 FinalMockingMigration.vshost.exe.manifest
-
-
-PM>  padd -af (dir .\FinalMockingMigration.exe).FullName
-PM>
+PM>  pstart
 
 ```
 
-For your information, `padd -af` is the alias of `Add-PrigAssembly -AssemblyFrom`. Note that you have to pass the full path to the argument of the command if adding the indirection stub settings of the assembly that doesn't belong to GAC. In the PowerShell, you can get the full file path by the command `(dir <target file>).FullName`. If `FinalMockingMigration.v4.0.30319.v1.0.0.0.prig` is added  to `FinalMockingMigrationTest`, it is success.
+For your information, `pstart` is the alias of `Start-PrigSetup`. If the command is succeeded, the following window will be shown: 
 
-OK, next, let's run PowerShell on the output directory of `FinalMockingMigration` and analyze an assembly. If you are using Windows 8, I think the keyboard combination `Alt, F, R` under showing the target directory in the explorer is very useful. Confirm the current location, then start nested prompt: 
+[[Images/FINAL-~1/03.PrigSetupSession.png]]
+
 ```powershell
-PS> $pwd
-
-Path
-----
-C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\FinalMockingMigration\bin\Debug
+Welcome to Prig setup session!!
 
 
-PS> powershell
-Windows PowerShell
-Copyright (C) 2013 Microsoft Corporation. All rights reserved.
+You can add the indirection settings from here. In this session, you can use `$ReferencedAssemblies` that contains all
+referenced assemblies information of current project. For example, if you want to get the indirection settings for all
+members of the type `Foo` that belongs to the referenced assembly `UntestableLibrary`, the following commands will achi
+eve it:
 
-PS>
+PS> $ReferencedAssemblies | select fullname
+
+FullName
+--------
+mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+MyLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+UntestableLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+
+
+PS> padd -ra $ReferencedAssemblies[-1]
+PS> $ReferencedAssemblies[-1].GetTypes() | ? { $_.Name -eq 'Foo' } | pfind | pget | clip
+PS> exit   # Then, paste the content on the clipboard to the stub setting file
+           # e.g. `UntestableLibrary.v4.0.30319.v1.0.0.0.prig`
+
+
+
+For more details, please see the command's help `padd`, `pfind` and `pget`.
+
+
+
+Current Project: FinalMockingMigrationTest
+WARNING: Change the Current Project from `Default Project: ` on the Package Manager Console if it isn't what you want.
+
+
+PS JustMockMigrationDemo>
 
 ```
 
-The various commands - `Find-IndirectionTarget`, `Get-IndirectionStubSetting` and so on - that are become to enable using in the Package Manager Console after installing Prig are located in the module `$(SolutionDir)\packages\Prig.<version>\tools\Urasandesu.Prig`. So, import it to PowerShell: 
+As shown by the introduction on the prompt, you can get the indirection setting and analyze target assembly more easily than the Package Manager Console.
+
+OK, at first, add the indirection setting for the assembly `FinalMockingMigration` by the following commands: 
+
 ```powershell
-PS> ipmo "C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\packages\Prig.0.0.0-alpha8\tools\Urasandesu.Prig"
-PS> gmo
+PS JustMockMigrationDemo> $ReferencedAssemblies | select fullname
 
-ModuleType Version    Name                                ExportedCommands
----------- -------    ----                                ----------------
-Manifest   3.1.0.0    Microsoft.PowerShell.Management     {Add-Computer, Add-Content, Checkpoint-Computer, Clear-Con...
-Manifest   3.1.0.0    Microsoft.PowerShell.Utility        {Add-Member, Add-Type, Clear-Variable, Compare-Object...}
-Script     0.0.0.0    Urasandesu.Prig                     {Add-PrigAssembly, ConvertTo-PrigAssemblyName, Find-Indire...
+FullName
+--------
+mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Moq, Version=4.2.1408.717, Culture=neutral, PublicKeyToken=69f491c39445e920
+nunit.framework, Version=2.6.3.13283, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77
+System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Data.DataSetExtensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Microsoft.CSharp, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+FinalMockingMigration, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 
 
-PS>
+PS JustMockMigrationDemo> padd -ra $ReferencedAssemblies[-1]
+PS JustMockMigrationDemo>
 
 ```
 
-You have to pass the full path to `System.Reflection.Assembly.LoadFrom(string)` if you want to load the assembly that doesn't belong to GAC. In the PowerShell, you can get... we have already done it a little while ago ;)
+`padd -ra` is the alias of `Add-PrigAssembly -ReferencedAssembly`. If `FinalMockingMigration.v4.0.30319.v1.0.0.0.prig` is added  to `FinalMockingMigrationTest`, it is success.
+
+Let's go on to the next step. When confirming its types by `GetTypes`, you can see that the top 3 are targets. So, apply [the filter that is same as previous](https://github.com/urasandesu/Prig/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes) against them: 
 ```powershell
-PS> dir
-
-
-    Directory: C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\FinalMockingMigration\bin\Debug
-
-
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
--a---        2014/09/16      6:38       6144 FinalMockingMigration.exe
--a---        2014/09/16      6:30        189 FinalMockingMigration.exe.config
--a---        2014/09/16      6:38      13824 FinalMockingMigration.pdb
--a---        2014/09/17      6:31      23168 FinalMockingMigration.vshost.exe
--a---        2014/09/16      6:30        189 FinalMockingMigration.vshost.exe.config
--a---        2013/06/18     21:28        490 FinalMockingMigration.vshost.exe.manifest
-
-
-PS> (dir .\FinalMockingMigration.exe).FullName
-C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\FinalMockingMigration\bin\Debug\FinalMockingMigration.exe
-
-```
-
-After loading the assembly, assign it to a variable. By the way, the best part of PowerShell is such flow that calling the executed command from history and running again with little editing, I think. If you try to do same thing in the Package Manager Console, you have to go way back the duplicative history interminably, you will encounter unintended erasure by autocomplete and so on. I'm sure that you will feel a lot of frustration :(
-```powershell
-PS> [System.Reflection.Assembly]::LoadFrom((dir .\FinalMockingMigration.exe).FullName)
-
-GAC    Version        Location
----    -------        --------
-False  v4.0.30319     C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\FinalMockingMigrati...
-
-
-PS> $asmInfo = [System.Reflection.Assembly]::LoadFrom((dir .\FinalMockingMigration.exe).FullName)
-PS>
-
-```
-
-When confirming its types by `GetTypes`, you can see that the top 3 are targets. Let's apply [the filter that is same as previous](https://github.com/urasandesu/Prig/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes) against them: 
-```powershell
-PS> $asmInfo.GetTypes()
+PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -137,7 +100,8 @@ True     False    FooGeneric                               System.Object
 False    False    Program                                  System.Object
 
 
-PS> ($asmInfo.GetTypes())[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflection.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType }
+PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes()[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflec
+tion.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType }
 
 Method
 ------
@@ -157,15 +121,15 @@ TRet Echo[T,TRet](T)
 Void .ctor()
 
 
-PS>
+PS JustMockMigrationDemo>
 
 ```
 
 If the filtered results feel good, convert to the indirection stub settings, then copy to clipboard. Also, if you want to release the assembly that are finished analysis, you can do it by exiting the nested prompt: 
 ```powershell
-PS> ($asmInfo.GetTypes())[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflection.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType } | pget | clip
-PS> exit
-PS>
+PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes()[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflec
+tion.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType } | pget | clip
+PS JustMockMigrationDemo> exit
 
 ```
 
@@ -295,7 +259,7 @@ public void Prig_should_assert_on_method_callbacks()
         var handler = default(Foo.EchoEventHandler);
 
         var fooProxy = new PProxyFoo();
-        fooProxy.AddOnEchoCallbackEchoEventHandler().Body = (@this, value) => handler += value;
+        fooProxy.AddOnEchoCallbackFooEchoEventHandler().Body = (@this, value) => handler += value;
         fooProxy.EchoInt32().Body = (@this, arg1) => { handler(true); return arg1; };
 
         var foo = (Foo)fooProxy;
@@ -316,7 +280,7 @@ public void Prig_should_assert_on_method_callbacks()
 
 The implementation flow is as the followings: 
 
-1. Like the statement `fooProxy.AddOnEchoCallbackEchoEventHandler().Body = (@this, value) => handler += value;`, hijack the subscript operator(`+=`) of the event you want to replace, and bind the passed handler(`value`) to the delegate for testing(`handler`).
+1. Like the statement `fooProxy.AddOnEchoCallbackFooEchoEventHandler().Body = (@this, value) => handler += value;`, hijack the subscript operator(`+=`) of the event you want to replace, and bind the passed handler(`value`) to the delegate for testing(`handler`).
 2. At the timing that you want to raise the original event, invoke the delegate that is bound at step 1(`handler`) instead of it.
 
 This will enable that you get the effect that is same as to fire the original event.
