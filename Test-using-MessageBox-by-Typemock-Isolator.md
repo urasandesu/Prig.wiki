@@ -2,75 +2,43 @@ Typemock introduces [the sample that replaces MessageBox to a mock in Isolator's
 
 First, you have to create the indirection settings. Open the Package Manager Console and change `Default project: ` to your test project. Then, execute the following commands: 
 ```powershell
-PM>  dir
-
-
-    Directory: C:\users\akira\documents\visual studio 2013\Projects\IsolatorMigrationDemo
-
-
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
-d----        2014/10/10      9:31            IsolatorMigrationDemo
-d----        2014/10/10      9:37            IsolatorMigrationDemoTest
-d----        2014/10/10      9:37            packages
--a---        2014/10/10      9:32       1561 IsolatorMigrationDemo.sln
-
-
-PM>  cd .\IsolatorMigrationDemo\bin\Debug
-PM>  dir
-
-
-    Directory: C:\users\akira\documents\visual studio 2013\Projects\IsolatorMigrationDemo\IsolatorMigrationDemo\bin\Debug
-
-
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
--a---        2014/10/10      9:31       7680 IsolatorMigrationDemo.exe
--a---        2014/10/10      9:30        189 IsolatorMigrationDemo.exe.config
--a---        2014/10/10      9:31      28160 IsolatorMigrationDemo.pdb
--a---        2014/10/10      9:30      23168 IsolatorMigrationDemo.vshost.exe
--a---        2014/10/10      9:30        189 IsolatorMigrationDemo.vshost.exe.config
--a---        2013/06/18     21:28        490 IsolatorMigrationDemo.vshost.exe.manifest
-
-
-PM>  padd -af (dir .\IsolatorMigrationDemo.exe).FullName
-PM>  padd -as "System.Windows.Forms, Version=4.0.0.0"
-PM>
+PM>  pstart -NoIntro
 
 ```
 
-Next, get the indirection settings for the method that is used in the sample of Isolator. Open PowerShell, and execute the following commands to get the information: 
 ```powershell
-PS> $pwd
-
-Path
-----
-C:\Users\Akira\Documents\Visual Studio 2013\Projects\IsolatorMigrationDemo\IsolatorMigrationDemo\bin\Debug
+Current Project: IsolatorMigrationDemoTest
+WARNING: Change the Current Project from `Default Project: ` on the Package Manager Console if it isn't what you want.
 
 
-PS> powershell
-Windows PowerShell
-Copyright (C) 2013 Microsoft Corporation. All rights reserved.
+PS IsolatorMigrationDemo> $ReferencedAssemblies | select fullname
 
-PS> ipmo "C:\Users\Akira\Documents\Visual Studio 2013\Projects\IsolatorMigrationDemo\packages\Prig.0.0.0-alpha9\tools\Urasandesu.Prig"
-PS> dir
-
-
-    Directory: C:\Users\Akira\Documents\Visual Studio 2013\Projects\IsolatorMigrationDemo\IsolatorMigrationDemo\bin\Debug
-
-
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
--a---        2014/10/10      9:31       7680 IsolatorMigrationDemo.exe
--a---        2014/10/10      9:30        189 IsolatorMigrationDemo.exe.config
--a---        2014/10/10      9:31      28160 IsolatorMigrationDemo.pdb
--a---        2014/10/10      9:30      23168 IsolatorMigrationDemo.vshost.exe
--a---        2014/10/10      9:30        189 IsolatorMigrationDemo.vshost.exe.config
--a---        2013/06/18     21:28        490 IsolatorMigrationDemo.vshost.exe.manifest
+FullName
+--------
+mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Moq, Version=4.2.1409.1722, Culture=neutral, PublicKeyToken=69f491c39445e920
+nunit.framework, Version=2.6.3.13283, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77
+System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Data.DataSetExtensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Microsoft.CSharp, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+IsolatorMigrationDemo, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 
 
-PS> $asmInfo = [System.Reflection.Assembly]::LoadFrom((dir .\IsolatorMigrationDemo.exe).FullName)
-PS> $asmInfo.GetTypes()
+PS IsolatorMigrationDemo> padd -ra $ReferencedAssemblies[-1]
+PS IsolatorMigrationDemo> padd -ra ($ReferencedAssemblies | ? { $_.FullName -match '\.Forms,' })
+PS IsolatorMigrationDemo>
+
+```
+
+Next, get the indirection settings for the method that is used in the sample of Isolator. Execute the following commands to get the information: 
+```powershell
+PS IsolatorMigrationDemo> $asmInfo = $ReferencedAssemblies[-1]
+PS IsolatorMigrationDemo> $asmInfo.GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -82,7 +50,7 @@ False    False    Resources                                System.Object
 False    False    Settings                                 System.Configuration.ApplicationSettingsBase
 
 
-PS> $asmInfo.GetTypes() | ? { $_.Name -match 'Class' }
+PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -match 'Class' }
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -90,7 +58,7 @@ True     False    SomeClass                                System.Object
 True     False    UserOfSomeClass                          System.Object
 
 
-PS> $asmInfo.GetTypes() | ? { $_.Name -match 'Class' } | pfind
+PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -match 'Class' } | pfind
 
 Method
 ------
@@ -100,25 +68,26 @@ Void DoSomething()
 Void .ctor()
 
 
-PS> $asmInfo.GetTypes() | ? { $_.Name -match 'Class' } | pfind | pget | clip    # About this results, paste to IsolatorMigrationDemo.v4.0.30319.v1.0.0.0.prig
-PS> $asmInfo = [System.Reflection.Assembly]::LoadWithPartialName("System.Windows.Forms")
-PS> $asmInfo.GetTypes() | ? { $_.Name -eq 'messagebox' }
+PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -match 'Class' } | pfind | pget | clip    # About this resul
+ts, paste to IsolatorMigrationDemo.v4.0.30319.v1.0.0.0.prig
+PS IsolatorMigrationDemo> $asmInfo = $ReferencedAssemblies | ? { $_.FullName -match '\.Forms,' }
+PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'messagebox' }
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
 True     False    MessageBox                               System.Object
 
 
-PS> $asmInfo.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(system\.string\)'
+PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(system\.string\)'
 
 Method
 ------
 System.Windows.Forms.DialogResult Show(System.String)
 
 
-PS> $asmInfo.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(system\.string\)' | pget | clip    # About this results, paste to System.Windows.Forms.v4.0.30319.v4.0.0.0.prig
-PS> exit
-PS>
+PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(system\.string\)' | pge
+t | clip    # About this results, paste to System.Windows.Forms.v4.0.30319.v4.0.0.0.prig
+PS IsolatorMigrationDemo> exit
 
 ```
 
