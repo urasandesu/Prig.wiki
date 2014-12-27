@@ -47,7 +47,7 @@ PS> exit   # Then, paste the content on the clipboard to the stub setting file
 
 
 
-For more details, please see the command's help `padd`, `pfind` and `pget`.
+See also the command's help `padd`, `pfind` and `pget`.
 
 
 
