@@ -4,40 +4,34 @@ In this sample, I employ the configuration that is added multiple projects to on
 
 Now, let's make indirection stub settings: 
 ```powershell
-PM>  dir
+PM>  pstart -NoIntro
+
+```
+
+```powershell
+Current Project: SealedMockingMigrationTest
+WARNING: Change the Current Project from `Default Project: ` on the Package Manager Console if it isn't what you want.
 
 
-    Directory: C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo
+PS JustMockMigrationDemo> $ReferencedAssemblies | select fullname
+
+FullName
+--------
+mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Moq, Version=4.2.1408.717, Culture=neutral, PublicKeyToken=69f491c39445e920
+nunit.framework, Version=2.6.3.13283, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77
+System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Data.DataSetExtensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Microsoft.CSharp, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+SealedMockingMigration, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 
 
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
-d----        2014/09/17     19:34            FinalMockingMigration
-d----        2014/09/23     16:55            FinalMockingMigrationTest
-d----        2014/09/25      6:13            packages
-d----        2014/09/16     20:32            SealedMockingMigration
-d----        2014/09/16     20:34            SealedMockingMigrationTest
-d----        2014/09/16     20:37            StaticMockingMigration
-d----        2014/09/21     11:35            StaticMockingMigrationTest
--a---        2014/09/16      6:31       3665 JustMockMigrationDemo.sln
-
-
-PM>  cd .\SealedMockingMigration\bin\Debug
-PM>  dir
-
-
-    Directory: C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\SealedMockingMigration\bin\Debug
-
-
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
--a---        2014/09/25      6:18       5120 SealedMockingMigration.exe
--a---        2014/09/16      6:31        189 SealedMockingMigration.exe.config
--a---        2014/09/25      6:18      13824 SealedMockingMigration.pdb
-
-
-PM>  padd -af (dir .\SealedMockingMigration.exe).FullName
-PM>
+PS JustMockMigrationDemo> padd -ra $ReferencedAssemblies[-1]
+PS JustMockMigrationDemo>
 
 ```
 
@@ -56,33 +50,7 @@ I strongly recommend you perform the work under a revision control software like
 
 Next step is to narrow target methods by PowerShell. Once you are used to it, you can the work all at once: 
 ```powershell
-PS> $pwd
-
-Path
-----
-C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\SealedMockingMigration\bin\Debug
-
-
-PS> powershell
-Windows PowerShell
-Copyright (C) 2013 Microsoft Corporation. All rights reserved.
-
-PS> ipmo "C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\packages\Prig.0.0.0-alpha9\tools\Urasandesu.Prig"
-PS> dir
-
-
-    Directory: C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\SealedMockingMigration\bin\Debug
-
-
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
--a---        2014/09/27      6:45       5120 SealedMockingMigration.exe
--a---        2014/09/16      6:31        189 SealedMockingMigration.exe.config
--a---        2014/09/27      6:45      17920 SealedMockingMigration.pdb
-
-
-PS> $asmInfo = [System.Reflection.Assembly]::LoadFrom((dir .\SealedMockingMigration.exe).FullName)
-PS> $asmInfo.GetTypes()
+PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -90,10 +58,9 @@ True     False    FooSealed                                System.Object
 True     False    FooSealedInternal                        System.Object
 True     False    IFoo
 True     False    Foo                                      System.Object
-False    False    Program                                  System.Object
 
 
-PS> $asmInfo.GetTypes() | pfind
+PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes() | pfind
 
 Method
 ------
@@ -104,13 +71,10 @@ Void .ctor()
 Void Execute()
 Void SealedMockingMigration.IFoo.Execute(Int32)
 Void .ctor()
-Void Main(System.String[])
-Void .ctor()
 
 
-PS> $asmInfo.GetTypes() | pfind | pget | clip
-PS> exit
-PS>
+PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes() | pfind | pget | clip
+PS JustMockMigrationDemo> exit
 
 ```
 
