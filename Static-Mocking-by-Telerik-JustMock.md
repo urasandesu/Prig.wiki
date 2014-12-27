@@ -4,73 +4,42 @@ In this sample, as same as the previous, I employ the configuration that is adde
 
 OK, let's make indirection stub settings. Open the Package Manager Console and **CHANGE `Default project: ` TO YOUR TEST PROJECT**: 
 ```powershell
-PM>  dir
+PM>  pstart -NoIntro
+
+```
+```powershell
+Current Project: StaticMockingMigrationTest
+WARNING: Change the Current Project from `Default Project: ` on the Package Manager Console if it isn't what you want.
 
 
-    Directory: C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo
+PS JustMockMigrationDemo> $ReferencedAssemblies | select fullname
+
+FullName
+--------
+mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Moq, Version=4.2.1408.717, Culture=neutral, PublicKeyToken=69f491c39445e920
+nunit.framework, Version=2.6.3.13283, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77
+System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Data.DataSetExtensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Microsoft.CSharp, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+StaticMockingMigration, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 
 
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
-d----        2014/09/17     19:34            FinalMockingMigration
-d----        2014/09/23     16:55            FinalMockingMigrationTest
-d----        2014/09/28      8:46            packages
-d----        2014/09/27      6:45            SealedMockingMigration
-d----        2014/09/27      7:06            SealedMockingMigrationTest
-d----        2014/09/16     20:37            StaticMockingMigration
-d----        2014/09/21     11:35            StaticMockingMigrationTest
--a---        2014/09/16      6:31       3665 JustMockMigrationDemo.sln
-
-
-PM>  cd .\StaticMockingMigration\bin\Debug
-PM>  dir
-
-
-    Directory: C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\StaticMockingMigration\bin\Debug
-
-
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
--a---        2014/09/25      6:18       5120 StaticMockingMigration.exe
--a---        2014/09/16      6:31        189 StaticMockingMigration.exe.config
--a---        2014/09/25      6:18      15872 StaticMockingMigration.pdb
-
-
-PM>  padd -af (dir .\StaticMockingMigration.exe).FullName
-PM>  padd -as "System.Web, Version=4.0.0.0"
-PM>  
+PS JustMockMigrationDemo> padd -ra $ReferencedAssemblies[-1]
+PS JustMockMigrationDemo> padd -ra ($ReferencedAssemblies | ? { $_.FullName -match 'System.Web' })
+PS JustMockMigrationDemo>
 
 ```
 
-Next, analyze your assembly. Open the PowerShell, and get the information by the following commands: 
+Next, analyze your assembly. You can get the information by the following commands: 
 ```powershell
-PS> $pwd
-
-Path
-----
-C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\StaticMockingMigration\bin\Debug
-
-
-PS> powershell
-Windows PowerShell
-Copyright (C) 2013 Microsoft Corporation. All rights reserved.
-
-PS> ipmo "C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\packages\Prig.0.0.0-alpha9\tools\Urasandesu.Prig"
-PS> dir
-
-
-    Directory: C:\Users\Akira\Documents\Visual Studio 2013\Projects\JustMockMigrationDemo\StaticMockingMigration\bin\Debug
-
-
-Mode                LastWriteTime     Length Name
-----                -------------     ------ ----
--a---        2014/09/28     11:51       5632 StaticMockingMigration.exe
--a---        2014/09/16      6:31        189 StaticMockingMigration.exe.config
--a---        2014/09/28     11:51      17920 StaticMockingMigration.pdb
-
-
-PS> $asmInfo = [System.Reflection.Assembly]::LoadFrom((dir .\StaticMockingMigration.exe).FullName)
-PS> $asmInfo.GetTypes()
+PS JustMockMigrationDemo> $asmInfo = $ReferencedAssemblies[-1]
+PS JustMockMigrationDemo> $asmInfo.GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -79,10 +48,9 @@ False    False    FooInternal                              System.Object
 True     False    FooStatic                                System.Object
 True     False    Bar                                      System.Object
 True     False    BarExtensions                            System.Object
-False    False    Program                                  System.Object
 
 
-PS> $asmInfo.GetTypes() | pfind
+PS JustMockMigrationDemo> $asmInfo.GetTypes() | pfind
 
 Method
 ------
@@ -98,29 +66,28 @@ Void Do()
 Void Execute()
 Void .ctor()
 Int32 Echo(StaticMockingMigration.Bar, Int32)
-Void Main(System.String[])
-Void .ctor()
 
 
-PS> $asmInfo.GetTypes() | pfind | pget | clip    # About this results, paste to StaticMockingMigration.v4.0.30319.v1.0.0.0.prig
-PS> $asmInfo = [System.Reflection.Assembly]::LoadWithPartialName("System.Web")
-PS> $asmInfo.GetTypes() | ? { $_.Name -eq 'httpcontext' }
+PS JustMockMigrationDemo> $asmInfo.GetTypes() | pfind | pget | clip    # About this results, paste to StaticMockingMigra
+tion.v4.0.30319.v1.0.0.0.prig
+PS JustMockMigrationDemo> $asmInfo = ($ReferencedAssemblies | ? { $_.FullName -match 'System.Web' })
+PS JustMockMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'httpcontext' }
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
 True     False    HttpContext                              System.Object
 
 
-PS> $asmInfo.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b'
+PS JustMockMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b'
 
 Method
 ------
 System.Web.HttpContext get_Current()
 
 
-PS> $asmInfo.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b' | pget | clip    # About this results, paste to System.Web.v4.0.30319.v4.0.0.0.prig
-PS> exit
-PS>
+PS JustMockMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b' | pget | clip
+    # About this results, paste to System.Web.v4.0.30319.v4.0.0.0.prig
+PS JustMockMigrationDemo> exit
 
 ```
 
