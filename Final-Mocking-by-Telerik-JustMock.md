@@ -42,8 +42,7 @@ UntestableLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 
 PS> padd -ra $ReferencedAssemblies[-1]
 PS> $ReferencedAssemblies[-1].GetTypes() | ? { $_.Name -eq 'Foo' } | pfind | pget | clip
-PS> exit   # Then, paste the content on the clipboard to the stub setting file
-           # e.g. `UntestableLibrary.v4.0.30319.v1.0.0.0.prig`
+PS> exit   # Then, paste the content on the clipboard to the stub setting file(e.g. `UntestableLibrary.v4.0.30319.v1.0.0.0.prig`).
 
 
 
