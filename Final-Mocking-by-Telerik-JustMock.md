@@ -30,7 +30,7 @@ referenced assemblies information of current project. For example, if you want t
 members of the type `Foo` that belongs to the referenced assembly `UntestableLibrary`, the following commands will achi
 eve it:
 
-PS> $ReferencedAssemblies | select fullname
+PS> $ReferencedAssemblies
 
 FullName
 --------
@@ -64,7 +64,7 @@ As shown by the introduction on the prompt, you can get the indirection setting 
 OK, at first, add the indirection setting for the assembly `FinalMockingMigration` by the following commands: 
 
 ```powershell
-PS JustMockMigrationDemo> $ReferencedAssemblies | select fullname
+PS JustMockMigrationDemo> $ReferencedAssemblies
 
 FullName
 --------

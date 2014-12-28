@@ -13,7 +13,7 @@ Current Project: SealedMockingMigrationTest
 WARNING: Change the Current Project from `Default Project: ` on the Package Manager Console if it isn't what you want.
 
 
-PS JustMockMigrationDemo> $ReferencedAssemblies | select fullname
+PS JustMockMigrationDemo> $ReferencedAssemblies
 
 FullName
 --------
