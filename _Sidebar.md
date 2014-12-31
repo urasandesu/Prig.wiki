@@ -7,6 +7,7 @@
     * [Non-public Method Replacement](https://github.com/urasandesu/Prig/wiki/Non-Public-Method-Replacement)
     * [Cooperation with Other Frameworks](https://github.com/urasandesu/Prig/wiki/Cooperation-with-Other-Frameworks)
     * [Profilers Chain](https://github.com/urasandesu/Prig/wiki/Profilers-Chain)
+  * [COMMAND LINE REFERENCE](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference)
   * MIGRATION
     * [Mocking Asynchronous Pattern by Microsoft Research Moles](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles)
     * [Mocking HttpWebRequest by Microsoft Fakes](https://github.com/urasandesu/Prig/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes)
