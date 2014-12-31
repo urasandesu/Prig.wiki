@@ -48,6 +48,16 @@ The meaning of Profilers Chain is the feature that profilers are linked together
 
 
 
+# COMMAND LINE REFERENCE
+[This is the command line reference](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference) to manage Prig. Please feel free to check them because they are no more than 5 commands :)
+<br>
+<br>
+<br>
+<br>
+
+
+
+
 # MIGRATION
 ## Mocking Asynchronous Pattern by Microsoft Research Moles
 Let's migrate [the sample that mocks with Moles against the class that embraces "Event-based Asynchronous Pattern"](http://neue.cc/2011/03/10_309.html) to Prig(with Moq). For more information, [please check this page!](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles)
