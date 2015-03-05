@@ -39,11 +39,11 @@ Ah... does anyone claim? "Oh, my god! I didn't set the target test project as `D
 
 Unfortunately, Prig doesn't support such command removing it. I'm sorry for bothering you, but you have to revert *.csproj manually. Like the following image, remove all tags `Reference`, `None`, `PreBuildEvent` that are matched to `\.prig"`: 
 
-<a href="https://github.com/urasandesu/Prig/wiki/Images/SEALED~1/01.SearchIndStubSettingsInCsproj.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/SEALED~1/01.SearchIndStubSettingsInCsproj.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig/wiki/Images/SEALED_tilde_1/01.SearchIndStubSettingsInCsproj.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/SEALED_tilde_1/01.SearchIndStubSettingsInCsproj.png" height="70%" width="70%" /></a>
 
-<a href="https://github.com/urasandesu/Prig/wiki/Images/SEALED~1/02.ResultsOfIndStubSettingsInCsproj.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/SEALED~1/02.ResultsOfIndStubSettingsInCsproj.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig/wiki/Images/SEALED_tilde_1/02.ResultsOfIndStubSettingsInCsproj.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/SEALED_tilde_1/02.ResultsOfIndStubSettingsInCsproj.png" height="70%" width="70%" /></a>
 
-<a href="https://github.com/urasandesu/Prig/wiki/Images/SEALED~1/03.RemoveIndStubSettingsFromCsproj.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/SEALED~1/03.RemoveIndStubSettingsFromCsproj.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig/wiki/Images/SEALED_tilde_1/03.RemoveIndStubSettingsFromCsproj.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/SEALED_tilde_1/03.RemoveIndStubSettingsFromCsproj.png" height="70%" width="70%" /></a>
 
 I strongly recommend you perform the work under a revision control software like Git :P
 

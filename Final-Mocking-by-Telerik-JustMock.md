@@ -2,9 +2,9 @@ This is one of the series that implements the samples that are in the official d
 
 In this sample, I employ the configuration that is added multiple projects to one solution because these are series(see also [Sealed Mocking](https://github.com/urasandesu/Prig/wiki/Sealed-Mocking-by-Telerik-JustMock), [Static Mocking](https://github.com/urasandesu/Prig/wiki/Static-Mocking-by-Telerik-JustMock)): 
 
-[[Images/FINAL-~1/01.SolutionConfiguration.png]]
+[[Images/FINAL-_tilde_1/01.SolutionConfiguration.png]]
 
-[[Images/FINAL-~1/02.DirectoryStructure.png]]
+[[Images/FINAL-_tilde_1/02.DirectoryStructure.png]]
 
 Now, I notice that this sample is different from previous samples([Moles](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles), [Fakes](https://github.com/urasandesu/Prig/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes)), because the targets which are called indirectly are contained in the assembly which doesn't belong to GAC. 
 Until now, it was no problem to perform the steps that make indirection stubs in the Package Manager Console. But now, I recommend that you also become to be able to use PowerShell. The Package Manager Console doesn't support nested prompt by its design. Therefore, there is the problem that it can never release the assemblies if it loaded the assemblies to analyze indirection targets once. In the first place, the features that are used mundanely - such as autocompletion, commands history and so on - are less functionality than PowerShell's. I think it is efficient that you will use the Package Manager Console when adding indirection stub settings or run tests and you will use PowerShell when analyzing a assembly.
@@ -19,7 +19,7 @@ PM>  pstart
 
 For your information, `pstart` is the alias of `Start-PrigSetup`. If the command is succeeded, the following window will be shown: 
 
-[[Images/FINAL-~1/03.PrigSetupSession.png]]
+[[Images/FINAL-_tilde_1/03.PrigSetupSession.png]]
 
 ```powershell
 Welcome to Prig setup session!!

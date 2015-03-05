@@ -2,7 +2,7 @@ Let's migrate [the sample that mocks with Moles against the class that embraces 
 
 Let's create a class `ULWebClient` which have the method `ShowGoogle` in the project `MolesMigrationDemo`, and create its test project `MolesMigrationDemoTest`: 
 
-[[Images/MOCKIN~1/01.MolesMigrationDemo.png]]
+[[Images/MOCKIN_tilde_1/01.MolesMigrationDemo.png]]
 
 ```cs
 using System;
@@ -27,7 +27,7 @@ namespace MolesMigrationDemo
 
 Add the assembly reference NUnit to `MolesMigrationDemoTest`, then install Prig in accordance with [README.md](https://github.com/urasandesu/Prig/blob/master/README.md). Oh, don't forget adding [Moq](https://www.nuget.org/packages/moq/): 
 
-[[Images/MOCKIN~1/02.InstalledPrig.png]]
+[[Images/MOCKIN_tilde_1/02.InstalledPrig.png]]
 
 Run the following commands and create indirection stub settings, because we have to enable mocking `Console` which belongs in the `mscorlib` and `WebClient`, `DownloadStringCompletedEventArgs` which belong in the `System`: 
 ```powershell
@@ -37,7 +37,7 @@ PM> padd -as "System, Version=4.0.0.0"
 
 `padd -as` is the alias for `Add-PrigAssembly -Assembly`. By running this commands, `mscorlib.v4.0.30319.v4.0.0.0.prig` and `System.v4.0.30319.v4.0.0.0.prig` are added to the test project: 
 
-[[Images/MOCKIN~1/03.Add-PrigAssembly.png]]
+[[Images/MOCKIN_tilde_1/03.Add-PrigAssembly.png]]
 
 Next, run the following commands. It means that copying the indirection setting for `Console` to the clipboard. So, paste it to `mscorlib.v4.0.30319.v4.0.0.0.prig`: 
 ```powershell
@@ -46,7 +46,7 @@ PM> pfind ([System.Console]) 'WriteLine\(System.String\)' | pget | clip
 
 For your information, let me explain each alias, `pfind` is `Find-IndirectionTarget` and `pget` is `Get-IndirectionStubSetting`. It goes like this: 
 
-<a href="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN~1/04.IndirectionSettingForConsole.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN~1/04.IndirectionSettingForConsole.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN_tilde_1/04.IndirectionSettingForConsole.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN_tilde_1/04.IndirectionSettingForConsole.png" height="70%" width="70%" /></a>
 
 Similarly, create the settings for `WebClient` and `DownloadStringCompletedEventArgs`. `Get-IndirectionStubSetting` can make stub settings it think the best if you just pass an array of `MethodBase`, so it is no problem using the results that are taken from standard Reflection API and are filtered by PowerShell: 
 ```powershell
@@ -57,7 +57,7 @@ PM> $targets | pget | clip
 
 Then, paste the results to `System.v4.0.30319.v4.0.0.0.prig` as follows: 
 
-<a href="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN~1/05.IndirectionSettingForWebClientAndMisc.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN~1/05.IndirectionSettingForWebClientAndMisc.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN_tilde_1/05.IndirectionSettingForWebClientAndMisc.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN_tilde_1/05.IndirectionSettingForWebClientAndMisc.png" height="70%" width="70%" /></a>
 
 
 Now, the build succeeded? If it is true, you can use the indirection stubs. You can migrate from the original example to the followings: 
