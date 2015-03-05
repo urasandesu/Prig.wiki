@@ -25,7 +25,7 @@ namespace MolesMigrationDemo
 }
 ```
 
-Add the assembly reference NUnit to `MolesMigrationDemoTest`, then install Prig in accordance with [README.md](https://github.com/urasandesu/Prig/blob/master/README.md). Oh, don't forget adding [Moq](https://www.nuget.org/packages/moq/): 
+Add the assembly reference NUnit to `MolesMigrationDemoTest`, then install Prig in accordance with [README.md](https://github.com/urasandesu/Prig.V2Docs/blob/master/README.md). Oh, don't forget adding [Moq](https://www.nuget.org/packages/moq/): 
 
 [[Images/MOCKIN_tilde_1/02.InstalledPrig.png]]
 
@@ -46,7 +46,7 @@ PM> pfind ([System.Console]) 'WriteLine\(System.String\)' | pget | clip
 
 For your information, let me explain each alias, `pfind` is `Find-IndirectionTarget` and `pget` is `Get-IndirectionStubSetting`. It goes like this: 
 
-<a href="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN_tilde_1/04.IndirectionSettingForConsole.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN_tilde_1/04.IndirectionSettingForConsole.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/MOCKIN_tilde_1/04.IndirectionSettingForConsole.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/MOCKIN_tilde_1/04.IndirectionSettingForConsole.png" height="70%" width="70%" /></a>
 
 Similarly, create the settings for `WebClient` and `DownloadStringCompletedEventArgs`. `Get-IndirectionStubSetting` can make stub settings it think the best if you just pass an array of `MethodBase`, so it is no problem using the results that are taken from standard Reflection API and are filtered by PowerShell: 
 ```powershell
@@ -57,7 +57,7 @@ PM> $targets | pget | clip
 
 Then, paste the results to `System.v4.0.30319.v4.0.0.0.prig` as follows: 
 
-<a href="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN_tilde_1/05.IndirectionSettingForWebClientAndMisc.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/MOCKIN_tilde_1/05.IndirectionSettingForWebClientAndMisc.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/MOCKIN_tilde_1/05.IndirectionSettingForWebClientAndMisc.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/MOCKIN_tilde_1/05.IndirectionSettingForWebClientAndMisc.png" height="70%" width="70%" /></a>
 
 
 Now, the build succeeded? If it is true, you can use the indirection stubs. You can migrate from the original example to the followings: 

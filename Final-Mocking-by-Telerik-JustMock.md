@@ -1,12 +1,12 @@
 This is one of the series that implements the samples that are in the official documents of JustMock. Let's migrate [Final Mocking samples](http://www.telerik.com/help/justmock/advanced-usage-final-mocking.html) to Prig.
 
-In this sample, I employ the configuration that is added multiple projects to one solution because these are series(see also [Sealed Mocking](https://github.com/urasandesu/Prig/wiki/Sealed-Mocking-by-Telerik-JustMock), [Static Mocking](https://github.com/urasandesu/Prig/wiki/Static-Mocking-by-Telerik-JustMock)): 
+In this sample, I employ the configuration that is added multiple projects to one solution because these are series(see also [Sealed Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Sealed-Mocking-by-Telerik-JustMock), [Static Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Static-Mocking-by-Telerik-JustMock)): 
 
 [[Images/FINAL-_tilde_1/01.SolutionConfiguration.png]]
 
 [[Images/FINAL-_tilde_1/02.DirectoryStructure.png]]
 
-Now, I notice that this sample is different from previous samples([Moles](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles), [Fakes](https://github.com/urasandesu/Prig/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes)), because the targets which are called indirectly are contained in the assembly which doesn't belong to GAC. 
+Now, I notice that this sample is different from previous samples([Moles](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles), [Fakes](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes)), because the targets which are called indirectly are contained in the assembly which doesn't belong to GAC. 
 Until now, it was no problem to perform the steps that make indirection stubs in the Package Manager Console. But now, I recommend that you also become to be able to use PowerShell. The Package Manager Console doesn't support nested prompt by its design. Therefore, there is the problem that it can never release the assemblies if it loaded the assemblies to analyze indirection targets once. In the first place, the features that are used mundanely - such as autocompletion, commands history and so on - are less functionality than PowerShell's. I think it is efficient that you will use the Package Manager Console when adding indirection stub settings or run tests and you will use PowerShell when analyzing a assembly.
 
 **NOTE**: In the following explanation, note that the commands that start with `PM> ` are run in the Package Manager Console, but the commands that start with `PS> ` are run in the PowerShell.
@@ -87,7 +87,7 @@ PS JustMockMigrationDemo>
 
 `padd -ra` is the alias of `Add-PrigAssembly -ReferencedAssembly`. If `FinalMockingMigration.v4.0.30319.v1.0.0.0.prig` is added  to `FinalMockingMigrationTest`, it is success.
 
-Let's go on to the next step. When confirming its types by `GetTypes`, you can see that the top 3 are targets. So, apply [the filter that is same as previous](https://github.com/urasandesu/Prig/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes) against them: 
+Let's go on to the next step. When confirming its types by `GetTypes`, you can see that the top 3 are targets. So, apply [the filter that is same as previous](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes) against them: 
 ```powershell
 PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes()
 
@@ -136,7 +136,7 @@ Go back to Visual Studio, and paste the indirection stub settings to `FinalMocki
 
 
 ###Assert Final Method Setup
-As described in [the sample for Fakes](https://github.com/urasandesu/Prig/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes), I recommend that you use Prig together with another mocking framework like [Moq](https://github.com/Moq/moq4), because Prig has no feature as [a Mock Object](http://xunitpatterns.com/Mock%20Object.html). However, most JustMock's samples are just introduced the behavior as [a Test Stub](http://xunitpatterns.com/Test%20Stub.html), so I also make Prig's samples consistent with it.
+As described in [the sample for Fakes](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes), I recommend that you use Prig together with another mocking framework like [Moq](https://github.com/Moq/moq4), because Prig has no feature as [a Mock Object](http://xunitpatterns.com/Mock%20Object.html). However, most JustMock's samples are just introduced the behavior as [a Test Stub](http://xunitpatterns.com/Test%20Stub.html), so I also make Prig's samples consistent with it.
 
 At first, let's replace the return value of a final method: 
 ```cs
@@ -247,7 +247,7 @@ There is no significant problem? Let's go next.
 
 
 ###Assert Method Callbacks
-This example explains replacing such callback as an event. Although I introduced in [the example for Moles](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles), it requests a little technique to implement.
+This example explains replacing such callback as an event. Although I introduced in [the example for Moles](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles), it requests a little technique to implement.
 ```cs
 [Test]
 public void Prig_should_assert_on_method_callbacks()
@@ -313,4 +313,4 @@ public void Prig_should_assert_on_generic_types_and_method()
 }
 ```
 
-You know, very easy! See also [the main feature's explanation](https://github.com/urasandesu/Prig/wiki/Generics).
+You know, very easy! See also [the main feature's explanation](https://github.com/urasandesu/Prig.V2Docs/wiki/Generics).

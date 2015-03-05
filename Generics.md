@@ -110,7 +110,7 @@ namespace program1.MyLibrary
     ...(snip)...
 ```
 
-At first, Village - is [same as this](https://github.com/urasandesu/Prig/wiki/Calling-Original-Method) - is appeared again as the sample of a generic type. This test case confirms the internal state of the method `GetShortestRoute` that gets the shortest paths between the specified RicePaddy's list. It hijacks `Random.Next(int)`, so generated RicePaddy and FarmRoad will be always connected by a certain number and distance. The image becomes like the below:  
+At first, Village - is [same as this](https://github.com/urasandesu/Prig.V2Docs/wiki/Calling-Original-Method) - is appeared again as the sample of a generic type. This test case confirms the internal state of the method `GetShortestRoute` that gets the shortest paths between the specified RicePaddy's list. It hijacks `Random.Next(int)`, so generated RicePaddy and FarmRoad will be always connected by a certain number and distance. The image becomes like the below:  
 [[Images/Generics/01.Rice-paddies-and-farm-roads.png]]
 
 `GetShortestRoute` method gets the paths by Dijkstra's algorithm, so "The path to the nearest RicePaddy that has not been investigated yet in the group of RicePaddy that can reach from another RicePaddy" is added to local variable `handled` every time calculation. Therefore, if you hijack the generic type's method `List<T>.Add(T)` and the parameter is intended, you can confirm the internal state. `Assert.AreEqual(n, considerations[i].Identifier);` validates that. As shown by the above image(D is "Distance"), 
@@ -122,7 +122,7 @@ At first, Village - is [same as this](https://github.com/urasandesu/Prig/wiki/Ca
 
 the calculation will perform. Expected RicePaddy in `considerations` should be RicePaddy 2 => RicePaddy 1 => RicePaddy 0 => RicePaddy 3 as the test shows.
 
-Next, let's me explain against a generic method. The target is [here](https://github.com/urasandesu/Prig/blob/master/UntestableLibrary/ULConfigurationManager.cs) - Well, I seem it has fucking interface, because it coerces my class to be unsolicited tight coupling. In the first place, can someone tell me how did the class owner test it? Imagine that you will need to use it... :( 
+Next, let's me explain against a generic method. The target is [here](https://github.com/urasandesu/Prig.V2Docs/blob/master/UntestableLibrary/ULConfigurationManager.cs) - Well, I seem it has fucking interface, because it coerces my class to be unsolicited tight coupling. In the first place, can someone tell me how did the class owner test it? Imagine that you will need to use it... :( 
 
 I'm sorry, but I arranged the example:
 ```cs
@@ -241,5 +241,5 @@ namespace Test.program1.MyLibraryTest
 }
 ```
 
-What? You feel with anxiety yet, because you don't know whether the code coverage will be satisfied? Hmm,... OK. To achieve it, I'll introduce the final feature, [Profilers Chain](https://github.com/urasandesu/Prig/wiki/Profilers-Chain)!
+What? You feel with anxiety yet, because you don't know whether the code coverage will be satisfied? Hmm,... OK. To achieve it, I'll introduce the final feature, [Profilers Chain](https://github.com/urasandesu/Prig.V2Docs/wiki/Profilers-Chain)!
 
