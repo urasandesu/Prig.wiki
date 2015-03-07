@@ -1,3 +1,5 @@
+_2015/03/07 unfinished_
+
 This is one of the series that implements the samples that are in the official documents of JustMock, part 3. Let's migrate [Static Mocking samples](http://www.telerik.com/help/justmock/advanced-usage-static-mocking.html) to Prig.
 
 In this sample, as same as the previous, I employ the configuration that is added multiple projects to one solution because these are series(see also [Final Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Final-Mocking-by-Telerik-JustMock), [Sealed Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Sealed-Mocking-by-Telerik-JustMock)). Let me continue explanation with Package Manager Console and PowerShell in the same way as the previous example [Sealed Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Sealed-Mocking-by-Telerik-JustMock). Each used command was explained in the previous example, so for more details, please see also it. 
