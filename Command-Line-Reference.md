@@ -2,7 +2,6 @@
 * [Add-PrigAssembly(padd)](#padd)
 * [Find-IndirectionTarget(pfind)](#pfind)
 * [Get-IndirectionStubSetting(pget)](#pget)
-* [Invoke-Prig(prig)](#prig)
 * [Start-PrigSetup(pstart)](#pstart)
 <br>
 <br>
@@ -17,11 +16,11 @@ Creates the stub settings file for the specified assembly on the Package Manager
 
 ## SYNTAX
 ```powershell
-Add-PrigAssembly -Assembly <String> [<CommonParameters>]
+Add-PrigAssembly -Assembly <String> [-Project <Object>] [<CommonParameters>]
 
-Add-PrigAssembly -AssemblyFrom <String> [<CommonParameters>]
+Add-PrigAssembly -AssemblyFrom <String> [-Project <Object>] [<CommonParameters>]
 
-Add-PrigAssembly -ReferencedAssembly <Assembly> [<CommonParameters>]
+Add-PrigAssembly -ReferencedAssembly <Assembly> [-Project <Object>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -59,6 +58,17 @@ You can use this parameter only in the Prig setup session. If you specify this p
 You can also refer to the ReferencedAssembly parameter by its built-in alias, "ra".
 ```
 Required?                    true
+Position?                    named
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+ 
+### -Project &lt;Object&gt;
+A `EnvDTE.DTE` object that adds Prig assembly.
+This API supports the Prig infrastructure and is not intended to be used directly from your code.
+```
+Required?                    false
 Position?                    named
 Default value
 Accept pipeline input?       false
@@ -328,112 +338,13 @@ This is the example that is used in combination with `Find-IndirectionTarget`. S
 
 
 
-# <a name="prig"> Invoke-Prig
-## SYNOPSIS
-Executes `prig.exe` on the Package Manager Console.
-
-## SYNTAX
-```powershell
-Invoke-Prig [[-Mode] <String>] [-Help] [-Process <String>] [-Arguments <String>] [<CommonParameters>]
-
-Invoke-Prig [[-Mode] <String>] [-Help] [-Assembly <String>] [<CommonParameters>]
-
-Invoke-Prig [[-Mode] <String>] [-Help] [-AssemblyFrom <String>] [<CommonParameters>]
-```
-
-## DESCRIPTION
-This command is the wrapper to execute `prig.exe`.
-
-In NuGet, the path to the directory `tools` is automatically appended to $env:Path according to the explanation of the document [Creating And Publishing A Package](http://docs.nuget.org/docs/creating-packages/creating-and-publishing-a-package).
-However, it is enabled only at the installed time. If you restart the Visual Studio, the effect will be lost. Due to resolve the issue, it becomes the mechanism which detects the directory `tools` and executes the process `prig.exe` that is in it.
-
-The function of this command is same as `prig.exe`. For more details, see the help of `prig.exe` that is shown by the command `Invoke-Prig -Help`.
-
-## PARAMETERS
-### -Mode &lt;String&gt;
-This is same as the subcommand of `prig.exe`. For more details, see also `Invoke-Prig -Help`.
-```
-Required?                    false
-Position?                    1
-Default value
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
- 
-### -Help &lt;SwitchParameter&gt;
-This is same as the help of `prig.exe`. For more details, see also `Invoke-Prig -Help`.
-```
-Required?                    false
-Position?                    named
-Default value                False
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
- 
-### -Process &lt;String&gt;
-This is same as the parameter `-process` which is passed to `run` subcommand in `prig.exe`. For more details, see also `Invoke-Prig run -Help`.
-```
-Required?                    false
-Position?                    named
-Default value
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
- 
-### -Arguments &lt;String&gt;
-This is same as the parameter `-arguments` which is passed to `run` subcommand in `prig.exe`. For more details, see also `Invoke-Prig run -Help`.
-```
-Required?                    false
-Position?                    named
-Default value
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
- 
-### -Assembly &lt;String&gt;
-This is same as the parameter `-assembly` which is passed to `dasm` subcommand in `prig.exe`. For more details, see also `Invoke-Prig dasm -Help`.
-```
-Required?                    false
-Position?                    named
-Default value
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
- 
-### -AssemblyFrom &lt;String&gt;
-This is same as the parameter `-assemblyfrom` which is passed to `dasm` subcommand in `prig.exe`. For more details, see also `Invoke-Prig dasm -Help`.
-```
-Required?                    false
-Position?                    named
-Default value
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
-
-## INPUTS
-System.String, System.Management.Automation.SwitchParameter
-
-## OUTPUTS
-None
-
-## NOTES
-You can also refer to the Invoke-Prig command by its built-in alias, "prig".
-
-## EXAMPLES
-<br>
-<br>
-<br>
-
-
-
-
 # <a name="pstart"> Start-PrigSetup
 ## SYNOPSIS
 Starts the Prig setup session.
 
 ## SYNTAX
 ```powershell
-Start-PrigSetup [-NoIntro] [<CommonParameters>]
+Start-PrigSetup [-NoIntro] [[-AdditionalInclude] <String>] [[-EditorialInclude] <String>] [[-Project] <Object>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -446,6 +357,39 @@ Omits the introduction help that is displayed when startup the session.
 Required?                    false
 Position?                    named
 Default value                False
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+ 
+### -AdditionalInclude &lt;String&gt;
+A referenced assembly name that is used as additional `Include`.
+This API supports the Prig infrastructure and is not intended to be used directly from your code.
+```
+Required?                    false
+Position?                    1
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+ 
+### -EditorialInclude &lt;String&gt;
+A referenced assembly name that is used as editorial `Include`.
+This API supports the Prig infrastructure and is not intended to be used directly from your code.
+```
+Required?                    false
+Position?                    2
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+ 
+### -Project &lt;Object&gt;
+A `EnvDTE.DTE` object that adds Prig assembly.
+This API supports the Prig infrastructure and is not intended to be used directly from your code.
+```
+Required?                    false
+Position?                    3
+Default value
 Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
