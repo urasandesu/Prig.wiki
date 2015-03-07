@@ -1,5 +1,3 @@
-_2015/03/07 unfinished_
-
 This is one of the series that implements the samples that are in the official documents of JustMock. Let's migrate [Final Mocking samples](http://www.telerik.com/help/justmock/advanced-usage-final-mocking.html) to Prig.
 
 In this sample, I employ the configuration that is added multiple projects to one solution because these are series(see also [Sealed Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Sealed-Mocking-by-Telerik-JustMock), [Static Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Static-Mocking-by-Telerik-JustMock)): 
@@ -13,15 +11,17 @@ Until now, it was no problem to perform the steps that make indirection stubs in
 
 **NOTE**: In the following explanation, note that the commands that start with `PM> ` are run in the Package Manager Console, but the commands that start with `PS> ` are run in the PowerShell.
 
-After building `FinalMockingMigration`, open the Prig setup session in the PowerShell by the following command: 
-```powershell
-PM>  pstart
+After building `FinalMockingMigration`, select the context menu `Add Prig Assembly` to add the indirection setting: 
 
-```
+[[Images/FINAL-_tilde_1/03.AddPrigAssembly.png]]
 
-For your information, `pstart` is the alias of `Start-PrigSetup`. If the command is succeeded, the following window will be shown: 
+Then, right click `FinalMockingMigration.v4.0.30319.v1.0.0.0.prig` and select the context menu `Edit Prig Indirection Settings`: 
 
-[[Images/FINAL-_tilde_1/03.PrigSetupSession.png]]
+[[Images/FINAL-_tilde_1/04.EditPrigIndirectionSettings.png]]
+
+If the operation is succeeded, the following window will be shown: 
+
+[[Images/FINAL-_tilde_1/05.PrigSetupSession.png]]
 
 ```powershell
 Welcome to Prig setup session!!
@@ -56,42 +56,25 @@ Current Project: FinalMockingMigrationTest
 WARNING: Change the Current Project from `Default Project: ` on the Package Manager Console if it isn't what you want.
 
 
+-EditorialInclude parameter is specified. You can also use the global variable $TargetReferencedAssembly in addition to
+ $ReferencedAssemblies. Currently $TargetReferencedAssembly is:
+
+FullName
+--------
+FinalMockingMigration, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+
+
+
+
 PS JustMockMigrationDemo>
 
 ```
 
 As shown by the introduction on the prompt, you can get the indirection setting and analyze target assembly more easily than the Package Manager Console.
 
-OK, at first, add the indirection setting for the assembly `FinalMockingMigration` by the following commands: 
-
+OK, let's analyze the assembly immediately. When confirming `$TargetReferencedAssembly`'s types by `GetTypes`, you can see that the top 3 are targets. So, apply [the filter that is same as previous](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes) against them: 
 ```powershell
-PS JustMockMigrationDemo> $ReferencedAssemblies
-
-FullName
---------
-mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-Moq, Version=4.2.1408.717, Culture=neutral, PublicKeyToken=69f491c39445e920
-nunit.framework, Version=2.6.3.13283, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77
-System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Data.DataSetExtensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-Microsoft.CSharp, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
-System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-FinalMockingMigration, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-
-
-PS JustMockMigrationDemo> padd -ra $ReferencedAssemblies[-1]
-PS JustMockMigrationDemo>
-
-```
-
-`padd -ra` is the alias of `Add-PrigAssembly -ReferencedAssembly`. If `FinalMockingMigration.v4.0.30319.v1.0.0.0.prig` is added  to `FinalMockingMigrationTest`, it is success.
-
-Let's go on to the next step. When confirming its types by `GetTypes`, you can see that the top 3 are targets. So, apply [the filter that is same as previous](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes) against them: 
-```powershell
-PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes()
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -101,8 +84,7 @@ True     False    FooGeneric                               System.Object
 False    False    Program                                  System.Object
 
 
-PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes()[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflec
-tion.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType }
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes()[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflection.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType }
 
 Method
 ------
@@ -128,8 +110,7 @@ PS JustMockMigrationDemo>
 
 If the filtered results feel good, convert to the indirection stub settings, then copy to clipboard. Also, if you want to release the assembly that are finished analysis, you can do it by exiting the nested prompt: 
 ```powershell
-PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes()[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflec
-tion.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType } | pget | clip
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes()[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflection.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType } | pget | clip
 PS JustMockMigrationDemo> exit
 
 ```
