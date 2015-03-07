@@ -29,13 +29,13 @@ Add the assembly reference NUnit to `MolesMigrationDemoTest`, then install Prig 
 
 [[Images/MOCKIN_tilde_1/02.InstalledPrig.png]]
 
-Run the following commands and create indirection stub settings, because we have to enable mocking `Console` which belongs in the `mscorlib` and `WebClient`, `DownloadStringCompletedEventArgs` which belong in the `System`: 
-```powershell
-PM> padd -as "mscorlib, Version=4.0.0.0"
-PM> padd -as "System, Version=4.0.0.0"
-```
+Select in order the context menus `Add Prig Assembly for mscorlib`(to enable mocking `Console`) and `Add Prig Assembly`(`WebClient`, `DownloadStringCompletedEventArgs`) in the following image: 
 
-`padd -as` is the alias for `Add-PrigAssembly -Assembly`. By running this commands, `mscorlib.v4.0.30319.v4.0.0.0.prig` and `System.v4.0.30319.v4.0.0.0.prig` are added to the test project: 
+[[Images/MOCKIN_tilde_1/02-0.AddPrigAssemblyForMSCorLib.png]]
+
+[[Images/MOCKIN_tilde_1/02-1.AddPrigAssembly.png]]
+
+By selecting these context menus, `mscorlib.v4.0.30319.v4.0.0.0.prig` and `System.v4.0.30319.v4.0.0.0.prig` are added to the test project: 
 
 [[Images/MOCKIN_tilde_1/03.Add-PrigAssembly.png]]
 
