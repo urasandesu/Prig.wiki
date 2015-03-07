@@ -1,3 +1,5 @@
+_2015/03/07 unfinished_
+
 This is one of the series that implements the samples that are in the official documents of JustMock. Let's migrate [Final Mocking samples](http://www.telerik.com/help/justmock/advanced-usage-final-mocking.html) to Prig.
 
 In this sample, I employ the configuration that is added multiple projects to one solution because these are series(see also [Sealed Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Sealed-Mocking-by-Telerik-JustMock), [Static Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Static-Mocking-by-Telerik-JustMock)): 
