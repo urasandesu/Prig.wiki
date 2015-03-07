@@ -18,10 +18,10 @@ Of course Prig supports this feature because I promote Prig as open source alter
 Then, let's run it: 
 ```dos
 CMD x86>cd
-C:\Prig\Test.program1\bin\Release(.NET 3.5)\x86
+C:\Prig\Test.program1\bin\Debug(.NET 3.5)\x86
 
-CMD x86>"C:\Users\User\AppData\Local\Apps\OpenCover\OpenCover.Console.exe" -target:runtests.bat -filter:+[program1]*
-Executing: C:\Prig\Test.program1\bin\Release(.NET 3.5)\x86\runtests.bat
+CMD x86>"%LOCALAPPDATA%\Apps\OpenCover\OpenCover.Console.exe" -target:runtests.bat -filter:+[program1]*
+Executing: C:\Prig\Test.program1\bin\Debug(.NET 3.5)\x86\runtests.bat
 
 CMD x86>"..\..\..\..\Release\x86\prig.exe" run -process "C:\Program Files (x86)\NUnit 2.6.3\bin\nunit-console-x86.exe" -arguments "Test.program1.dll /domain=None"
 NUnit-Console version 2.6.3.13283
@@ -32,23 +32,23 @@ All Rights Reserved.
 
 Runtime Environment -
    OS Version: Microsoft Windows NT 6.2.9200.0
-  CLR Version: 2.0.50727.8000 ( Net 3.5 )
+  CLR Version: 2.0.50727.8009 ( Net 3.5 )
 
 ProcessModel: Default    DomainUsage: None
 Execution Runtime: net-3.5
-...........................................................
-Tests run: 59, Errors: 0, Failures: 0, Inconclusive: 0, Time: 4.43196026064129 seconds
+.........................................................................................
+Tests run: 89, Errors: 0, Failures: 0, Inconclusive: 0, Time: 5.13760782104557 seconds
   Not run: 0, Invalid: 0, Ignored: 0, Skipped: 0
 
 Committing...
-Visited Classes 6 of 7 (85.71)
-Visited Methods 12 of 18 (66.67)
-Visited Points 83 of 106 (78.30)
-Visited Branches 64 of 84 (76.19)
+Visited Classes 12 of 13 (92.31)
+Visited Methods 26 of 32 (81.25)
+Visited Points 141 of 180 (78.33)
+Visited Branches 86 of 104 (82.69)
 
 ==== Alternative Results (includes all methods including those without corresponding source) ====
-Alternative Visited Classes 6 of 7 (85.71)
-Alternative Visited Methods 26 of 34 (76.47)
+Alternative Visited Classes 12 of 13 (92.31)
+Alternative Visited Methods 45 of 53 (84.91)
 
 CMD x86>
 
