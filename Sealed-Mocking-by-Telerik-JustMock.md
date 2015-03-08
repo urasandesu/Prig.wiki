@@ -1,58 +1,30 @@
-_2015/03/07 unfinished_
-
 This is one of the series that implements the samples that are in the official documents of JustMock, part 2. Let's migrate [Sealed Mocking samples](http://www.telerik.com/help/justmock/advanced-usage-sealed-mocking.html) to Prig.
 
 In this sample, I employ the configuration that is added multiple projects to one solution because these are series(see also [Final Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Final-Mocking-by-Telerik-JustMock), [Static Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Static-Mocking-by-Telerik-JustMock)). Let me continue explanation with Package Manager Console and PowerShell in the same way as the previous example [Final Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Final-Mocking-by-Telerik-JustMock). Each used commands were explained in the previous example, so for more details, please see also it. 
 
 Now, let's make indirection stub settings: 
-```powershell
-PM>  pstart -NoIntro
 
-```
+[[Images/SEALED_tilde_1/01.AddPrigAssembly.png]]
 
-```powershell
-Current Project: SealedMockingMigrationTest
-WARNING: Change the Current Project from `Default Project: ` on the Package Manager Console if it isn't what you want.
-
-
-PS JustMockMigrationDemo> $ReferencedAssemblies
-
-FullName
---------
-mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-Moq, Version=4.2.1408.717, Culture=neutral, PublicKeyToken=69f491c39445e920
-nunit.framework, Version=2.6.3.13283, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77
-System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Data.DataSetExtensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-Microsoft.CSharp, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
-System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-SealedMockingMigration, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-
-
-PS JustMockMigrationDemo> padd -ra $ReferencedAssemblies[-1]
-PS JustMockMigrationDemo>
-
-```
-
-Ah... does anyone claim? "Oh, my god! I didn't set the target test project as `Default project: `! The setting was added to unintended place!!!!"
+Ah... does anyone claim? "Oh, my god! I mistakenly selected target assembly!! The setting was added to unintended place!!!!"
 
 Unfortunately, Prig doesn't support such command removing it. I'm sorry for bothering you, but you have to revert *.csproj manually. Like the following image, remove all tags `Reference`, `None`, `PreBuildEvent` that are matched to `\.prig"`: 
 
-<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/01.SearchIndStubSettingsInCsproj.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/01.SearchIndStubSettingsInCsproj.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/02.SearchIndStubSettingsInCsproj.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/02.SearchIndStubSettingsInCsproj.png" height="70%" width="70%" /></a>
 
-<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/02.ResultsOfIndStubSettingsInCsproj.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/02.ResultsOfIndStubSettingsInCsproj.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/03.ResultsOfIndStubSettingsInCsproj.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/03.ResultsOfIndStubSettingsInCsproj.png" height="70%" width="70%" /></a>
 
-<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/03.RemoveIndStubSettingsFromCsproj.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/03.RemoveIndStubSettingsFromCsproj.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/04.RemoveIndStubSettingsFromCsproj.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/04.RemoveIndStubSettingsFromCsproj.png" height="70%" width="70%" /></a>
 
 I strongly recommend you perform the work under a revision control software like Git :P
 
 
-Next step is to narrow target methods by PowerShell. Once you are used to it, you can the work all at once: 
+Next step is to narrow target methods by PowerShell. I think you are used to it once, you can the work all at once: 
+
+[[Images/SEALED_tilde_1/05.EditPrigIndirectionSettings.png]]
+
 ```powershell
-PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes()
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -60,9 +32,10 @@ True     False    FooSealed                                System.Object
 True     False    FooSealedInternal                        System.Object
 True     False    IFoo
 True     False    Foo                                      System.Object
+False    False    Program                                  System.Object
 
 
-PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes() | pfind
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | pfind
 
 Method
 ------
@@ -73,9 +46,11 @@ Void .ctor()
 Void Execute()
 Void SealedMockingMigration.IFoo.Execute(Int32)
 Void .ctor()
+Void Main(System.String[])
+Void .ctor()
 
 
-PS JustMockMigrationDemo> $ReferencedAssemblies[-1].GetTypes() | pfind | pget | clip
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | pfind | pget | clip
 PS JustMockMigrationDemo> exit
 
 ```
