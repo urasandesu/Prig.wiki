@@ -2,45 +2,14 @@ _2015/03/07 unfinished_
 
 Typemock introduces [the sample that replaces MessageBox to a mock in Isolator's Quick Start](http://www.typemock.com/quick-start-page-core/). Also, you can migrate it to Prig(with [Moq](https://github.com/Moq/moq4)).
 
-First, you have to create the indirection settings. Open the Package Manager Console and change `Default project: ` to your test project. Then, execute the following commands: 
+First, you have to create the indirection settings. Perform the operation while referring the following image. This is the operation for `IsolatorMigrationDemo`...
+
+[[Images/TEST-U_tilde_1/01.AddPrigAssembly.png]]
+
+[[Images/TEST-U_tilde_1/02.EditPrigIndirectionSettings.png]]
+
 ```powershell
-PM>  pstart -NoIntro
-
-```
-
-```powershell
-Current Project: IsolatorMigrationDemoTest
-WARNING: Change the Current Project from `Default Project: ` on the Package Manager Console if it isn't what you want.
-
-
-PS IsolatorMigrationDemo> $ReferencedAssemblies
-
-FullName
---------
-mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-Moq, Version=4.2.1409.1722, Culture=neutral, PublicKeyToken=69f491c39445e920
-nunit.framework, Version=2.6.3.13283, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77
-System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Data.DataSetExtensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-Microsoft.CSharp, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
-System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-IsolatorMigrationDemo, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-
-
-PS IsolatorMigrationDemo> padd -ra $ReferencedAssemblies[-1]
-PS IsolatorMigrationDemo> padd -ra ($ReferencedAssemblies | ? { $_.FullName -match '\.Forms,' })
-PS IsolatorMigrationDemo>
-
-```
-
-Next, get the indirection settings for the method that is used in the sample of Isolator. Execute the following commands to get the information: 
-```powershell
-PS IsolatorMigrationDemo> $asmInfo = $ReferencedAssemblies[-1]
-PS IsolatorMigrationDemo> $asmInfo.GetTypes()
+PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -52,7 +21,7 @@ False    False    Resources                                System.Object
 False    False    Settings                                 System.Configuration.ApplicationSettingsBase
 
 
-PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -match 'Class' }
+PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -match 'Class' }
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -60,7 +29,7 @@ True     False    SomeClass                                System.Object
 True     False    UserOfSomeClass                          System.Object
 
 
-PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -match 'Class' } | pfind
+PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -match 'Class' } | pfind
 
 Method
 ------
@@ -70,26 +39,35 @@ Void DoSomething()
 Void .ctor()
 
 
-PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -match 'Class' } | pfind | pget | clip    # About this resul
-ts, paste to IsolatorMigrationDemo.v4.0.30319.v1.0.0.0.prig
-PS IsolatorMigrationDemo> $asmInfo = $ReferencedAssemblies | ? { $_.FullName -match '\.Forms,' }
-PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'messagebox' }
+PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -match 'Class' } | pfind | pget | clip    # Paste to IsolatorMigrationDemo.v4.0.30319.v1.0.0.0.prig
+PS TypemockIsolatorQuickStart1> exit
+
+```
+
+and this is the operation for `System.Windows.Forms`: 
+
+[[Images/TEST-U_tilde_1/03.AddPrigAssembly.png]]
+
+[[Images/TEST-U_tilde_1/04.EditPrigIndirectionSettings.png]]
+
+```powershell
+PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'messagebox' }
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
 True     False    MessageBox                               System.Object
 
 
-PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(system\.string\)'
+PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(
+system\.string\)'
 
 Method
 ------
 System.Windows.Forms.DialogResult Show(System.String)
 
 
-PS IsolatorMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(system\.string\)' | pge
-t | clip    # About this results, paste to System.Windows.Forms.v4.0.30319.v4.0.0.0.prig
-PS IsolatorMigrationDemo> exit
+PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(system\.string\)' | pget | clip    # Paste to System.Windows.Forms.v4.0.30319.v4.0.0.0.prig
+PS TypemockIsolatorQuickStart1> exit
 
 ```
 
