@@ -1,5 +1,3 @@
-_2015/03/07 unfinished_
-
 Typemock introduces [the sample that replaces MessageBox to a mock in Isolator's Quick Start](http://www.typemock.com/quick-start-page-core/). Also, you can migrate it to Prig(with [Moq](https://github.com/Moq/moq4)).
 
 First, you have to create the indirection settings. Perform the operation while referring the following image. This is the operation for `IsolatorMigrationDemo`...
