@@ -1,47 +1,15 @@
-_2015/03/07 unfinished_
-
 This is one of the series that implements the samples that are in the official documents of JustMock, part 3. Let's migrate [Static Mocking samples](http://www.telerik.com/help/justmock/advanced-usage-static-mocking.html) to Prig.
 
 In this sample, as same as the previous, I employ the configuration that is added multiple projects to one solution because these are series(see also [Final Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Final-Mocking-by-Telerik-JustMock), [Sealed Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Sealed-Mocking-by-Telerik-JustMock)). Let me continue explanation with Package Manager Console and PowerShell in the same way as the previous example [Sealed Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Sealed-Mocking-by-Telerik-JustMock). Each used command was explained in the previous example, so for more details, please see also it. 
 
-OK, let's make indirection stub settings. Open the Package Manager Console and **CHANGE `Default project: ` TO YOUR TEST PROJECT**: 
+OK, let's make indirection stub settings: 
+
+[[Images/STATIC_tilde_1/01.AddPrigAssembly.png]]
+
+[[Images/STATIC_tilde_1/02.EditPrigIndirectionSettings.png]]
+
 ```powershell
-PM>  pstart -NoIntro
-
-```
-```powershell
-Current Project: StaticMockingMigrationTest
-WARNING: Change the Current Project from `Default Project: ` on the Package Manager Console if it isn't what you want.
-
-
-PS JustMockMigrationDemo> $ReferencedAssemblies
-
-FullName
---------
-mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-Moq, Version=4.2.1408.717, Culture=neutral, PublicKeyToken=69f491c39445e920
-nunit.framework, Version=2.6.3.13283, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77
-System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
-System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Data.DataSetExtensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-Microsoft.CSharp, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
-System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-StaticMockingMigration, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-
-
-PS JustMockMigrationDemo> padd -ra $ReferencedAssemblies[-1]
-PS JustMockMigrationDemo> padd -ra ($ReferencedAssemblies | ? { $_.FullName -match 'System.Web' })
-PS JustMockMigrationDemo>
-
-```
-
-Next, analyze your assembly. You can get the information by the following commands: 
-```powershell
-PS JustMockMigrationDemo> $asmInfo = $ReferencedAssemblies[-1]
-PS JustMockMigrationDemo> $asmInfo.GetTypes()
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -50,9 +18,10 @@ False    False    FooInternal                              System.Object
 True     False    FooStatic                                System.Object
 True     False    Bar                                      System.Object
 True     False    BarExtensions                            System.Object
+False    False    Program                                  System.Object
 
 
-PS JustMockMigrationDemo> $asmInfo.GetTypes() | pfind
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | pfind
 
 Method
 ------
@@ -68,27 +37,35 @@ Void Do()
 Void Execute()
 Void .ctor()
 Int32 Echo(StaticMockingMigration.Bar, Int32)
+Void Main(System.String[])
+Void .ctor()
 
 
-PS JustMockMigrationDemo> $asmInfo.GetTypes() | pfind | pget | clip    # About this results, paste to StaticMockingMigra
-tion.v4.0.30319.v1.0.0.0.prig
-PS JustMockMigrationDemo> $asmInfo = ($ReferencedAssemblies | ? { $_.FullName -match 'System.Web' })
-PS JustMockMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'httpcontext' }
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | pfind | pget | clip    # Paste to StaticMockingMigration.v4.0.30319.v1.0.0.0.prig
+PS JustMockMigrationDemo> exit
+
+```
+
+[[Images/STATIC_tilde_1/03.AddPrigAssembly.png]]
+
+[[Images/STATIC_tilde_1/04.EditPrigIndirectionSettings.png]]
+
+```powershell
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'httpcontext' }
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
 True     False    HttpContext                              System.Object
 
 
-PS JustMockMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b'
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b'
 
 Method
 ------
 System.Web.HttpContext get_Current()
 
 
-PS JustMockMigrationDemo> $asmInfo.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b' | pget | clip
-    # About this results, paste to System.Web.v4.0.30319.v4.0.0.0.prig
+PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b' | pget | clip    # Paste to System.Web.v4.0.30319.v4.0.0.0.prig
 PS JustMockMigrationDemo> exit
 
 ```
