@@ -242,10 +242,8 @@ To prevent these issues, I think that an exception should be thrown when any met
 
 When you run the above command, you can make the indirection stub setting for `mscorlib`. Then, let's make the indirection stub for the public static members of `Environment`(paste the results of the following command to `mscorlib.v4.0.30319.v4.0.0.0.prig`): 
 ```powershell
-PM> [System.Environment].GetMembers([System.Reflection.BindingFlags]'Public, Static') | ? { $_ -is [System.Reflection.MethodInfo] } | ? { $_.Name -notmatch '(get_ProcessorCount)|(get_OSVersion)' } | Get-IndirectionStubSetting | Clip
+PM> [System.Environment].GetMembers([System.Reflection.BindingFlags]'Public, Static') | ? { $_ -is [System.Reflection.MethodInfo] } | Get-IndirectionStubSetting | Clip
 ```
-
-**NOTE**: This command excludes the property `ProcessorCount` and `OSVersion` because they are reserved by Visual Studio Test Adaptor.
 
 Now, you can modify the default behavior against the public static members of `Environment` at one time. Add the following Arrange to the test code: 
 ```cs
