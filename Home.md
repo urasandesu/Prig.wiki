@@ -3,7 +3,7 @@ Welcome to the Prig wiki!
 # QUICK TOUR
 Please see [README.md](https://github.com/urasandesu/Prig.V2Docs/blob/master/README.md)!
 
- [[Source Code](https://github.com/urasandesu/Prig.Samples.V2/tree/master/01.QuickTour)]
+[[Source Code](https://github.com/urasandesu/Prig.Samples.V2/tree/master/01.QuickTour)]
 <br>
 <br>
 
