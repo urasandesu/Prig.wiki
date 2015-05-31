@@ -8,23 +8,18 @@ Now, let's make indirection stub settings:
 
 Ah... does anyone claim? "Oh, my god! I mistakenly selected target assembly!! The setting was added to unintended place!!!!"
 
-Unfortunately, Prig doesn't support such command removing it. I'm sorry for bothering you, but you have to revert *.csproj manually. Like the following image, remove all tags `Reference`, `None`, `PreBuildEvent` that are matched to `\.prig"`: 
+Please calm down. Prig supports removing such assembly :relieved:  
+For example, let's suppose you have added the indirection settings for Moq mistakenly. In this case, just right click the indirection settings file and select `Remove Prig Assembly` menu: 
 
-<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/02.SearchIndStubSettingsInCsproj.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/02.SearchIndStubSettingsInCsproj.png" height="70%" width="70%" /></a>
-
-<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/03.ResultsOfIndStubSettingsInCsproj.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/03.ResultsOfIndStubSettingsInCsproj.png" height="70%" width="70%" /></a>
-
-<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/04.RemoveIndStubSettingsFromCsproj.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/SEALED_tilde_1/04.RemoveIndStubSettingsFromCsproj.png" height="70%" width="70%" /></a>
-
-I strongly recommend you perform the work under a revision control software like Git :P
+[[Images/SEALED_tilde_1/02.RemovePrigAssembly.png]]
 
 
-Next step is to narrow target methods by PowerShell. I think you are used to it once, you can the work all at once: 
+This time, did you succeed? OK :ok_hand: Next step is to narrow target methods by PowerShell. I think you are used to it once, you can the work all at once: 
 
 [[Images/SEALED_tilde_1/05.EditPrigIndirectionSettings.png]]
 
 ```powershell
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes()
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -35,7 +30,7 @@ True     False    Foo                                      System.Object
 False    False    Program                                  System.Object
 
 
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | pfind
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes() | pfind
 
 Method
 ------
@@ -50,8 +45,8 @@ Void Main(System.String[])
 Void .ctor()
 
 
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | pfind | pget | clip
-PS JustMockMigrationDemo> exit
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes() | pfind | pget | clip
+PS 10.JustMockMigration> exit
 
 ```
 
@@ -185,3 +180,5 @@ public void Prig_should_assert_call_on_void_through_an_explict_implemented_inter
 ```
 
 When replacing an explicit implemented interface, if you just note that the indirection stub has special name, then it is all right. The nomal name is just `<indirection stub name for the method>`, but this name is `<namespace>` + `<indirection stub name for the interface>` + `<indirection stub name for the method>`.
+
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/10.JustMockMigration).
