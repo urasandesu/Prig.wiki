@@ -7,19 +7,7 @@ First, you have to create the indirection settings. Perform the operation while 
 [[Images/TEST-U_tilde_1/02.EditPrigIndirectionSettings.png]]
 
 ```powershell
-PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes()
-
-IsPublic IsSerial Name                                     BaseType
--------- -------- ----                                     --------
-True     False    Form1                                    System.Windows.Forms.Form
-False    False    Program                                  System.Object
-True     False    SomeClass                                System.Object
-True     False    UserOfSomeClass                          System.Object
-False    False    Resources                                System.Object
-False    False    Settings                                 System.Configuration.ApplicationSettingsBase
-
-
-PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -match 'Class' }
+PS 11.IsolatorMigration> $TargetReferencedAssembly.GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -27,7 +15,15 @@ True     False    SomeClass                                System.Object
 True     False    UserOfSomeClass                          System.Object
 
 
-PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -match 'Class' } | pfind
+PS 11.IsolatorMigration> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -match 'Class' }
+
+IsPublic IsSerial Name                                     BaseType
+-------- -------- ----                                     --------
+True     False    SomeClass                                System.Object
+True     False    UserOfSomeClass                          System.Object
+
+
+PS 11.IsolatorMigration> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -match 'Class' } | pfind
 
 Method
 ------
@@ -37,8 +33,8 @@ Void DoSomething()
 Void .ctor()
 
 
-PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -match 'Class' } | pfind | pget | clip    # Paste to IsolatorMigrationDemo.v4.0.30319.v1.0.0.0.prig
-PS TypemockIsolatorQuickStart1> exit
+PS 11.IsolatorMigration> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -match 'Class' } | pfind | pget | clip    #Paste to IsolatorMigration.v4.0.30319.v1.0.0.0.prig
+PS 11.IsolatorMigration> exit
 
 ```
 
@@ -49,14 +45,14 @@ and this is the operation for `System.Windows.Forms`:
 [[Images/TEST-U_tilde_1/04.EditPrigIndirectionSettings.png]]
 
 ```powershell
-PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'messagebox' }
+PS 11.IsolatorMigration> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'messagebox' }
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
 True     False    MessageBox                               System.Object
 
 
-PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(
+PS 11.IsolatorMigration> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(
 system\.string\)'
 
 Method
@@ -64,12 +60,12 @@ Method
 System.Windows.Forms.DialogResult Show(System.String)
 
 
-PS TypemockIsolatorQuickStart1> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(system\.string\)' | pget | clip    # Paste to System.Windows.Forms.v4.0.30319.v4.0.0.0.prig
-PS TypemockIsolatorQuickStart1> exit
+PS 11.IsolatorMigration> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'messagebox' } | pfind -m 'show\(system\.string\)' | pget | clip    # Paste to System.Windows.Forms.v4.0.30319.v4.0.0.0.prig
+PS 11.IsolatorMigration> exit
 
 ```
 
-Go back to Visual Studio, paste each indirection settings to `IsolatorMigrationDemo.v4.0.30319.v1.0.0.0.prig` and `System.Windows.Forms.v4.0.30319.v4.0.0.0.prig`. If the build is succeeded, let's migrate the examples!
+Go back to Visual Studio, paste each indirection settings to `IsolatorMigration.v4.0.30319.v1.0.0.0.prig` and `System.Windows.Forms.v4.0.30319.v4.0.0.0.prig`. If the build is succeeded, let's migrate the examples!
 
 
 
@@ -126,7 +122,7 @@ public void UserOfSomeClassDoSomething_should_show_MessageBox_if_an_exception_is
 }
 ```
 
-If there are no special conditions, `Isolate.WhenCalled(..).WillThrow` can be replaced by assigning the function that is set as throwing an exception directly to the indirection stub of Prig(in this case, `PSomeClass.MyMethod().Body`). I described earlier about `Isolate.WhenCalled(..).WillReturn` and `Isolate.Verify.WasCalledWithExactArguments`, so... Uh, this is everything!
+If there are no special conditions, `Isolate.WhenCalled(..).WillThrow` can be replaced by assigning the function that is set as throwing an exception directly to the indirection stub of Prig(in this case, `PSomeClass.MyMethod().Body`). I described earlier about `Isolate.WhenCalled(..).WillReturn` and `Isolate.Verify.WasCalledWithExactArguments`, so... Uh, this is everything! :sweat_smile:
 
-For your information, if the target is complex enough to write the test code though it has any MessageBox processing, I personally think there's a high possibility the design will be failure. It will be allowed against existing codes and legacy codes, but I hope that you don't use the power of darkness like this library against new product codes :)
+For your information, if the target is complex enough to write the test code though it has any MessageBox processing, I personally think there's a high possibility the design will be failure. It will be allowed against existing codes and legacy codes, but I hope that you don't use the power of darkness like this library against new product codes :smiling_imp:
 
