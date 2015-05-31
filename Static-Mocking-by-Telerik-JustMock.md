@@ -9,7 +9,7 @@ OK, let's make indirection stub settings:
 [[Images/STATIC_tilde_1/02.EditPrigIndirectionSettings.png]]
 
 ```powershell
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes()
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -18,10 +18,9 @@ False    False    FooInternal                              System.Object
 True     False    FooStatic                                System.Object
 True     False    Bar                                      System.Object
 True     False    BarExtensions                            System.Object
-False    False    Program                                  System.Object
 
 
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | pfind
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes() | pfind
 
 Method
 ------
@@ -37,12 +36,10 @@ Void Do()
 Void Execute()
 Void .ctor()
 Int32 Echo(StaticMockingMigration.Bar, Int32)
-Void Main(System.String[])
-Void .ctor()
 
 
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | pfind | pget | clip    # Paste to StaticMockingMigration.v4.0.30319.v1.0.0.0.prig
-PS JustMockMigrationDemo> exit
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes() | pfind | pget | clip    # Paste to StaticMockingMigration.v4.0.30319.v1.0.0.0.prig
+PS 10.JustMockMigration> exit
 
 ```
 
@@ -51,22 +48,22 @@ PS JustMockMigrationDemo> exit
 [[Images/STATIC_tilde_1/04.EditPrigIndirectionSettings.png]]
 
 ```powershell
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'httpcontext' }
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'httpcontext' }
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
 True     False    HttpContext                              System.Object
 
 
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b'
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b'
 
 Method
 ------
 System.Web.HttpContext get_Current()
 
 
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b' | pget | clip    # Paste to System.Web.v4.0.30319.v4.0.0.0.prig
-PS JustMockMigrationDemo> exit
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes() | ? { $_.Name -eq 'httpcontext' } | pfind -m 'get_current\b' | pget | clip    # Paste to System.Web.v4.0.30319.v4.0.0.0.prig
+PS 10.JustMockMigration> exit
 
 ```
 
@@ -273,3 +270,5 @@ public void Prig_should_fake_extension_method()
     }
 }
 ```
+
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/10.JustMockMigration).
