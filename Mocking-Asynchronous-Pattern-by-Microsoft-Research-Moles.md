@@ -8,7 +8,7 @@ Let's create a class `ULWebClient` which have the method `ShowGoogle` in the pro
 using System;
 using System.Net;
 
-namespace MolesMigrationDemo
+namespace MolesMigration
 {
     public class ULWebClient
     {
@@ -62,15 +62,16 @@ Then, paste the results to `System.v4.0.30319.v4.0.0.0.prig` as follows:
 
 Now, the build succeeded? If it is true, you can use the indirection stubs. You can migrate from the original example to the followings: 
 ```cs
-using MolesMigrationDemo;
+using MolesMigration;
 using Moq;
 using NUnit.Framework;
 using System.Net;
 using System.Net.Prig;
 using System.Prig;
+using Urasandesu.Prig.Delegates;
 using Urasandesu.Prig.Framework;
 
-namespace MolesMigrationDemoTest
+namespace MolesMigrationTest
 {
     [TestFixture]
     public class ULWebClientTest
@@ -111,3 +112,5 @@ namespace MolesMigrationDemoTest
     }
 }
 ```
+
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/08.MolesMigration).
