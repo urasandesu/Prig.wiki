@@ -1,13 +1,12 @@
-Depending on a test case, you may think that "I want to call original method, and verify only the passed value", or "I want to just call indirectly at nth time". The feature for achieving it is `IndirectionsContext.ExecuteOriginal`. It is same as MS Fakes feature `ShimsContext.ExecuteWithoutShims`.
+Depending on a test case, you may think that "I want to call original method, because I want to verify only the passed value." or "I want to just call indirectly at nth time". The feature for achieving it is `IndirectionsContext.ExecuteOriginal`. It is same as MS Fakes feature `ShimsContext.ExecuteWithoutShims`.
 
-The example "I want to call original method..." is listed in the section "Validating (private) Implementation Details" of the article "[Better Unit Testing with Microsoft Fakes](http://vsartesttoolingguide.codeplex.com/releases)". Unfortunately I think it is too difficult, so let I explain it in a smaller example: 
+The example "I want to call original method..." is listed in the section "Validating (private) Implementation Details" of the article "[Better Unit Testing with Microsoft Fakes](http://vsartesttoolingguide.codeplex.com/releases)". Unfortunately, I think it is too difficult. So, let I explain it in a smaller example: 
 ```cs
 using System;
-using System.Linq;
 using System.Collections.Generic;
-using UntestableLibrary;
+using System.Linq;
 
-namespace program1.MyLibrary
+namespace CallingOriginal
 {
     public class Village
     {
@@ -30,10 +29,10 @@ namespace program1.MyLibrary
         }
 ...(snip)...
 ```
-Village object generates RicePaddy objects less than 100 and FarmRoad objects that link them randomly in the constructor. In addition, the distance between RicePaddy objects is set to FarmRoad object.  
-...Hmm, is it little strange? When viewed on initializing Random object, the default constructor is not used, but the constructor that Seed is passed is used purposely, then `DateTime.Now.Second` is passed to it. This will easily get same Seed, so many Village objects will be generated, but they will have same value!
+`Village` object generates `RicePaddy` objects less than 100 and `FarmRoad` objects that link them randomly in the constructor. In addition, the distance between `RicePaddy` objects is set to `FarmRoad` object.  
+...Hmm, is it little strange? When viewed on initializing `Random` object, the default constructor is not used, but the constructor that `Seed` is passed is used purposely, then `DateTime.Now.Second` is passed to it. This will easily get same `Seed`, so many `Village` objects will be generated, but they will have same value!
 
-Well, I believe that the reviewer doesn't reject even if you correct extemporaneously the program of this scale. However, the correction that protects existing behavior of the code against unintended changes via automated testing is more reliable, isn't it? --- the difficulty in the article of Fakes is perhaps purpose to bring effect into view, I think :)
+Well, I believe that the reviewer doesn't reject even if you correct extemporaneously the program of this scale. However, the correction that protects existing behavior of the code against unintended changes via automated testing is more reliable, isn't it? --- the difficulty in the article of Fakes is perhaps purpose to bring effect into view, I think :stuck_out_tongue_winking_eye:
 
 Automated test example is like below: 
 ```cs
@@ -45,7 +44,7 @@ Automated test example is like below:
             {
                 // Arrange
                 var seeds = new HashSet<int>();
-                PRandom.Constructor().Body = (@this, seed) =>
+                PRandom.ConstructorInt32().Body = (@this, seed) =>
                 {
                     IndirectionsContext.ExecuteOriginal(() =>
                     {
@@ -63,7 +62,7 @@ Automated test example is like below:
                 Thread.Sleep(TimeSpan.FromSeconds(1));
                 var vil2 = new Village();
 
-                
+
                 // Assert
                 Assert.AreEqual(2, seeds.Count);
             }
@@ -72,13 +71,13 @@ Automated test example is like below:
 ```
 Stubbing operation hasn't been optimized yet, so you have to prepare JIT unlike in the case of the Fakes example(such as `new Random();`). In addition, calling method in a short span of time is difficult(such as `Thread.Sleep(TimeSpan.FromSeconds(1));`). However, the intent that is same as the Fakes example can be expressed in the above example.
 
-After you protect its behavior via automated testing, let's confirm test failure by comment out the parts of the test `Thread.Sleep(TimeSpan.FromSeconds(1));`. This will guarantee to correct the bug reliably! --- Oh, now I remember. You will find immediately that the idea that uses `Environment.TickCount`(default constructor) can't pass the test. Actually, [this counter is much less accurate](http://stackoverflow.com/questions/243351/environment-tickcount-vs-datetime-now). It is a seemingly easy example, but it has pitfalls in fact ;)
+After you protect its behavior via automated testing, let's confirm test failure by comment out the parts of the test `Thread.Sleep(TimeSpan.FromSeconds(1));`. This will guarantee to correct the bug reliably! --- Oh, now I remember. You will find immediately that the idea that uses `Environment.TickCount`(default constructor) can't pass the test. Actually, [this counter is much less accurate](http://stackoverflow.com/questions/243351/environment-tickcount-vs-datetime-now). It is a seemingly easy example, but it has pitfalls in fact :astonished:
 
 Please use carefully against `struct`. The signature of the indirection delegate is changed to `ref` parameter, because we will get just a copied value if the signature is same as `class`. For example, let me say about the following code: 
 ```cs
 using System;
 
-namespace program1.MyLibrary
+namespace CallingOriginal
 {
     public class RicePaddy
     {
@@ -101,17 +100,17 @@ If you want to know how to initialize in the constructor of `Nullable<int>`, :
                 // Arrange
                 var actualValue = 0;
                 PRandom.Next().Body = @this => 9;
-                PNullable<int>.Constructor().Body = (ref Nullable<int> @this, int value) =>
+                PNullable<int>.ConstructorT().Body = (ref Nullable<int> @this, int value) =>
                 {
                     actualValue = value;
                     @this = IndirectionsContext.ExecuteOriginal(() => new Nullable<int>(value));
                 };
 
-                
+
                 // Act
                 var paddy = new RicePaddy(1, new Random());
 
-                
+
                 // Assert
                 Assert.AreEqual(9000, actualValue);
             }
@@ -121,3 +120,5 @@ If you want to know how to initialize in the constructor of `Nullable<int>`, :
 the test code is became as the above. You can initialize by replacing the first parameter. 
 
 By the way, I searched as much as possible whether MS Fakes supports this feature, [but it doesn't](http://social.msdn.microsoft.com/Forums/en-US/3be5abc6-1b21-4322-a1f6-9573d38c4885/can-we-use-fakes-to-test-automationelement-methods?forum=vsunittest)... Well, if it is really true, Microsoft maybe designed it like so, because the feature is not necessary very much.
+
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/02.CallingOriginal).
