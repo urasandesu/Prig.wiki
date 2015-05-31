@@ -1,6 +1,6 @@
-When you protect existing behavior via automated testing, tentatively you sometimes want to just check whether the method is called or not. For example, I think there is the scene as follows: "I want to detect the invocation of any methods of the class `Environment`, because I want to know that whether the target method accesses the information of current environment or platform." To achieve it, Prig supports the feature to modify the default behavior of their indirections.
+When you protect existing behavior via automated testing, tentatively, you may sometimes want to just check whether the method is called or not. For example, I think there is the scene as follows: "I want to detect the invocation of any methods of the class `Environment`, because I want to know that whether the target method accesses the information of current environment, platform and so on." To achieve it, Prig supports the feature to modify the default behavior.
 
-For example, imagine that there is a specification change against the following "good old-fashioned" code -- Of course, it has no test code :(
+For example, imagine that there is a specification change against the following "good old-fashioned" code -- Of course, it has no test code :fearful:
 ```cs
 public struct CommunicationContext
 {
@@ -115,31 +115,37 @@ You want to abolish that the members are static, but it can't. Because the membe
 
 you run the following command to copy the setting of `UpdateJobParameterFile` to clipboard. And you add it to the stub setting(e.g. `DefaultBehaviorSample.v4.0.30319.v1.0.0.0.prig`):
 ```powershell
-PM> Add-Type -Path <full path to JobManager's assembly. e.g. "C:\Users\User\DefaultBehaviorSample\DefaultBehaviorSample\bin\Debug\DefaultBehaviorSample.dll">
-PM> Find-IndirectionTarget ([<full name to JobManager. e.g. DefaultBehaviorSample.JobManager>]) UpdateJobParameterFile | Get-IndirectionStubSetting | Clip
+PM> Add-Type -Path <full path to JobManager's assembly. e.g. "C:\Users\User\Prig.Samples.V2\03.DefaultBehavior\DefaultBehavior\bin\Debug\DefaultBehavior.dll">
+PM> Find-IndirectionTarget ([<full name to JobManager. e.g. DefaultBehavior.JobManager>]) UpdateJobParameterFile | Get-IndirectionStubSetting | Clip
 ```
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
+  
   <configSections>
     <section name="prig" type="Urasandesu.Prig.Framework.PilotStubberConfiguration.PrigSection, Urasandesu.Prig.Framework" />
   </configSections>
+
   <prig>
+
     <stubs>
       <add name="UpdateJobParameterFileInt32Int32BooleanString" alias="UpdateJobParameterFileInt32Int32BooleanString">
         <RuntimeMethodInfo xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns:x="http://www.w3.org/2001/XMLSchema" z:Id="1" z:FactoryType="MemberInfoSerializationHolder" z:Type="System.Reflection.MemberInfoSerializationHolder" z:Assembly="0" xmlns:z="http://schemas.microsoft.com/2003/10/Serialization/" xmlns="http://schemas.datacontract.org/2004/07/System.Reflection">
           <Name z:Id="2" z:Type="System.String" z:Assembly="0" xmlns="">UpdateJobParameterFile</Name>
-          <AssemblyName z:Id="3" z:Type="System.String" z:Assembly="0" xmlns="">DefaultBehaviorSample, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</AssemblyName>
-          <ClassName z:Id="4" z:Type="System.String" z:Assembly="0" xmlns="">DefaultBehaviorSample.JobManager</ClassName>
+          <AssemblyName z:Id="3" z:Type="System.String" z:Assembly="0" xmlns="">DefaultBehavior, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</AssemblyName>
+          <ClassName z:Id="4" z:Type="System.String" z:Assembly="0" xmlns="">DefaultBehavior.JobManager</ClassName>
           <Signature z:Id="5" z:Type="System.String" z:Assembly="0" xmlns="">Void UpdateJobParameterFile(Int32, Int32, Boolean, System.String)</Signature>
           <Signature2 z:Id="6" z:Type="System.String" z:Assembly="0" xmlns="">System.Void UpdateJobParameterFile(System.Int32, System.Int32, System.Boolean, System.String)</Signature2>
           <MemberType z:Id="7" z:Type="System.Int32" z:Assembly="0" xmlns="">8</MemberType>
           <GenericArguments i:nil="true" xmlns="" />
         </RuntimeMethodInfo>
       </add>
+
     </stubs>
+    
   </prig>
+
 </configuration>
 ```
 
@@ -234,7 +240,7 @@ All that's left is that you change the product code to passing the test code! Yo
 
 [[Images/Default-Behavior/03.ThisIsAnAtrocity.png]]
 
-......Oh, my god. This is an atrocity. Do you notice an issue? This always goes to `goto fail;`, and the parameter file that is passed to a job will be generated! In addition, unfortunately, `JobManager` sets `err` as `code` to `UpdateJobParameterFile`, so the job will be always run in the worst case. It recalls the worst-ever issue [Behind iPhone's Critical Security Bug, a Single Bad 'Goto'](http://www.wired.com/2014/02/gotofail/).
+......Oh, my god :scream: This is an atrocity. Do you notice an issue? This always goes to `goto fail;`, and the parameter file that is passed to a job will be generated! In addition, unfortunately, `JobManager` sets `err` as `code` to `UpdateJobParameterFile`, so the job will be always run in the worst case. It recalls the worst-ever issue [Behind iPhone's Critical Security Bug, a Single Bad 'Goto'](http://www.wired.com/2014/02/gotofail/).
 
 To prevent these issues, I think that an exception should be thrown when any methods are called unintentionally. In this example, there are the procedure that writes the information of the environment that had a problem to log in the labeled `fail`. It seems that each property of `Environment` is retrieved. Therefore, throwing an exception is better when they are called. `Environment` is a class belonging in `mscorlib`, and the most members are static. In this case, you have no choice but to make its indirection stubs by using Prig. Right click `Reference` in the Solution Explorer and select `Add Prig Assembly for mscorlib`:  
 
@@ -273,3 +279,5 @@ Also you have to take a little effort to exclude some members of `Environment`, 
 [[Images/Default-Behavior/05.TestIsNoLongerPassed.png]]
 
 For your information, when you write test cases, this feature enables that you confirm the progress of mocking, and you use as the guard that protects from external access under the complex condition. Also, you can change the default behavior to be returning default value if `IndirectionBehaviors.DefaultValue` is set. In a legacy code, I think that there are many scenes that the methods with the signature like `void Foo()` are called many times at one method. However, if you set their behavior to be do-nothing except for the part of testing, you can probably narrow down the point of view more easily.
+
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/03.DefaultBehavior)
