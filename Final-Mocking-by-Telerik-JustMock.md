@@ -44,7 +44,8 @@ UntestableLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 
 PS> padd -ra $ReferencedAssemblies[-1]
 PS> $ReferencedAssemblies[-1].GetTypes() | ? { $_.Name -eq 'Foo' } | pfind | pget | clip
-PS> exit   # Then, paste the content on the clipboard to the stub setting file(e.g. `UntestableLibrary.v4.0.30319.v1.0.0.0.prig`).
+PS> exit   # Then, paste the content on the clipboard to the stub setting file(e.g. `UntestableLibrary.v4.0.30319.v1.0.
+0.0.prig`).
 
 
 
@@ -66,7 +67,7 @@ FinalMockingMigration, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 
 
 
-PS JustMockMigrationDemo>
+PS 10.JustMockMigration>
 
 ```
 
@@ -74,7 +75,7 @@ As shown by the introduction on the prompt, you can get the indirection setting 
 
 OK, let's analyze the assembly immediately. When confirming `$TargetReferencedAssembly`'s types by `GetTypes`, you can see that the top 3 are targets. So, apply [the filter that is same as previous](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes) against them: 
 ```powershell
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes()
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes()
 
 IsPublic IsSerial Name                                     BaseType
 -------- -------- ----                                     --------
@@ -84,7 +85,7 @@ True     False    FooGeneric                               System.Object
 False    False    Program                                  System.Object
 
 
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes()[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflection.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType }
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes()[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflection.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType }
 
 Method
 ------
@@ -104,14 +105,14 @@ TRet Echo[T,TRet](T)
 Void .ctor()
 
 
-PS JustMockMigrationDemo>
+PS 10.JustMockMigration>
 
 ```
 
 If the filtered results feel good, convert to the indirection stub settings, then copy to clipboard. Also, if you want to release the assembly that are finished analysis, you can do it by exiting the nested prompt: 
 ```powershell
-PS JustMockMigrationDemo> $TargetReferencedAssembly.GetTypes()[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflection.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType } | pget | clip
-PS JustMockMigrationDemo> exit
+PS 10.JustMockMigration> $TargetReferencedAssembly.GetTypes()[0..2] | % { $_.GetMembers() } | ? { $_ -is [System.Reflection.MethodBase] } | ? { !$_.IsAbstract } | ? { $_.DeclaringType -eq $_.ReflectedType } | pget | clip
+PS 10.JustMockMigration> exit
 
 ```
 
@@ -119,7 +120,7 @@ Go back to Visual Studio, and paste the indirection stub settings to `FinalMocki
 
 
 ###Assert Final Method Setup
-As described in [the sample for Fakes](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes), I recommend that you use Prig together with another mocking framework like [Moq](https://github.com/Moq/moq4), because Prig has no feature as [a Mock Object](http://xunitpatterns.com/Mock%20Object.html). However, most JustMock's samples are just introduced the behavior as [a Test Stub](http://xunitpatterns.com/Test%20Stub.html), so I also make Prig's samples consistent with it.
+As described in [the sample for Fakes](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes), I recommend that you use Prig together with another mocking framework like [Moq](https://github.com/Moq/moq4), because Prig has no feature as [a Mock Object](http://xunitpatterns.com/Mock%20Object.html). However, almost JustMock's samples are just introduced the behavior as [a Test Stub](http://xunitpatterns.com/Test%20Stub.html), so I also make Prig's samples consistent with it.
 
 At first, let's replace the return value of a final method: 
 ```cs
@@ -297,3 +298,5 @@ public void Prig_should_assert_on_generic_types_and_method()
 ```
 
 You know, very easy! See also [the main feature's explanation](https://github.com/urasandesu/Prig.V2Docs/wiki/Generics).
+
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/10.JustMockMigration).
