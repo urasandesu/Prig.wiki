@@ -3,6 +3,7 @@
 * [Find-IndirectionTarget(pfind)](#pfind)
 * [Get-IndirectionStubSetting(pget)](#pget)
 * [Start-PrigSetup(pstart)](#pstart)
+* [Remove-PrigAssembly(premove)](#premove)
 <br>
 <br>
 <br>
@@ -26,6 +27,7 @@ Add-PrigAssembly -ReferencedAssembly <Assembly> [-Project <Object>] [<CommonPara
 ## DESCRIPTION
 This command adds the stub setting file that sets up the indirection settings for specified assembly to a project on the Package Manager Console or the Prig setup session.
 Target project is the value that is selected as `Default project: ` on the Package Manager Console. The stub setting file is named like `<assembly name>.<runtime version>.v<assembly version>.prig`. After the file is added, you will get the confirmation message that the project has been modified externally, so reload the project.
+Also, you can't add the setting file for same assembly. If you want to add it again, execute `Remove-PrigAssembly` command once to remove the setting file.
 
 ## PARAMETERS
 ### -Assembly &lt;String&gt;
@@ -82,10 +84,6 @@ System.String, System.Reflection.Assembly
 None
 
 ## NOTES
-If you added the stub setting files once, it can only remove manually. Let's say you mistake the project that should be selected as `Default project: `. In this case, you have to remove the tags `Reference`, `None`, `PreBuildEvent` that are matched the regular expression `\.prig"`.
-
-Also, you can't set up the stub settings for multiple assemblies to one file. If you set up such setting, you will get the build error.
-
 You can also refer to the Add-PrigAssembly command by its built-in alias, "PAdd".
 
 ## EXAMPLES
@@ -344,7 +342,7 @@ Starts the Prig setup session.
 
 ## SYNTAX
 ```powershell
-Start-PrigSetup [-NoIntro] [[-AdditionalInclude] <String>] [[-EditorialInclude] <String>] [[-Project] <Object>] [<CommonParameters>]
+Start-PrigSetup [-NoIntro] [[-AdditionalInclude] <String>] [[-EditorialInclude] <String>] [[-DeletionalInclude] <String>] [[-Project] <Object>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -383,12 +381,23 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
  
+### -DeletionalInclude &lt;String&gt;
+A referenced assembly name that is used as deletional `Include`.
+This API supports the Prig infrastructure and is not intended to be used directly from your code.
+```
+Required?                    false
+Position?                    3
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+ 
 ### -Project &lt;Object&gt;
 A `EnvDTE.DTE` object that adds Prig assembly.
 This API supports the Prig infrastructure and is not intended to be used directly from your code.
 ```
 Required?                    false
-Position?                    3
+Position?                    4
 Default value
 Accept pipeline input?       false
 Accept wildcard characters?  false
@@ -480,4 +489,64 @@ PS>
 
 ```
 In this example, start the Prig setup session without the introduction help when opened. Then, confirm the assemblies that are referenced from current project, choose `System.Configuration` from those assemblies, and add the indirection stub setting.
+<br>
+<br>
+<br>
+
+
+
+
+# <a name="premove"> Remove-PrigAssembly
+## SYNOPSIS
+Removes the stub settings file for the specified assembly on the Package Manager Console or the Prig setup session.
+
+## SYNTAX
+```powershell
+Remove-PrigAssembly [-PrigAssembly] <String> [[-Project] <Object>] [<CommonParameters>]
+```
+
+## DESCRIPTION
+This command removes the stub setting file that is added by `Add-PrigAssembly` from a project on the Package Manager Console or the Prig setup session.
+Target project is the value that is selected as `Default project: ` on the Package Manager Console. After the file is removed, you will get the confirmation message that the project has been modified externally, so reload the project.
+
+## PARAMETERS
+### -PrigAssembly &lt;String&gt;
+A Prig assembly name.
+If it can't recognize uniquely, the error "Ambiguous match found" will be occurred. So, you have to specify a more detailed Prig assembly name.
+You can also refer to the PrigAssembly parameter by its built-in alias, "pa".
+```
+Required?                    true
+Position?                    1
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+ 
+### -Project &lt;Object&gt;
+A `EnvDTE.DTE` object that removes Prig assembly.
+This API supports the Prig infrastructure and is not intended to be used directly from your code.
+```
+Required?                    false
+Position?                    2
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+
+## INPUTS
+System.String
+
+## OUTPUTS
+None
+
+## NOTES
+You can also refer to the Remove-PrigAssembly command by its built-in alias, "PRemove".
+
+## EXAMPLES
+### EXAMPLE 1
+```powershell
+C:\PS>Remove-PrigAssembly -PrigAssembly mscorlib
+
+```
+This command removes the stub setting file for the assembly `mscorlib` from the target project.
 
