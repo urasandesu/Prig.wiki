@@ -1,4 +1,4 @@
-Prig doesn't support the feature of traditional mocking frameworks, because I believe it can be done by just using them if they are OSS library :)
+Prig doesn't support the feature of traditional mocking frameworks, because I believe it can be done by just using them if they are OSS library :wink:
 
 Let's think about the test for the following class: 
 ```cs
@@ -6,7 +6,7 @@ using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace TraditionalMockingFrameworkSample
+namespace CooperationWithOther
 {
     public class NotifyingObject : INotifyPropertyChanged
     {
@@ -36,7 +36,7 @@ namespace TraditionalMockingFrameworkSample
 }
 ```
 
-I think you maybe want to test that "`ValueWithRandomAdded` should raise `PropertyChanged` event with its name." or "`ValueWithRandomAdded` should hold passed value + `Random.Next()`.". About the latter, I will introduce cooperation examples to test with using [Moq](https://github.com/Moq/moq4), [NSubstitute](https://github.com/nsubstitute/NSubstitute), [Rhino Mocks](https://github.com/ayende/rhino-mocks) and [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy).
+I think that you maybe want to test that "`ValueWithRandomAdded` should raise `PropertyChanged` event with its name." or "`ValueWithRandomAdded` should hold passed value + `Random.Next()`.". About the latter, I will introduce cooperation examples to test with using [Moq](https://github.com/Moq/moq4), [NSubstitute](https://github.com/nsubstitute/NSubstitute), [Rhino Mocks](https://github.com/ayende/rhino-mocks) and [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy).
 
 As of common preparation, add the indirection stub setting for `Random.Next()`. Install Prig, and `Add Prig Assembly for mscorlib` in each test project: 
 
@@ -53,14 +53,16 @@ Then, paste it to the stub settings file `mscorlib.v4.0.30319.v4.0.0.0.prig`. No
 ### Moq
 This is cooperation examples for [Moq](https://github.com/Moq/moq4).
 ```cs
+using CooperationWithOther;
 using Moq;
 using NUnit.Framework;
 using System;
 using System.ComponentModel;
 using System.Prig;
+using Urasandesu.Prig.Delegates;
 using Urasandesu.Prig.Framework;
 
-namespace TraditionalMockingFrameworkSample
+namespace CooperationWithOtherTest
 {
     [TestFixture]
     public class MoqTest
@@ -96,14 +98,16 @@ namespace TraditionalMockingFrameworkSample
 ### NSubstitute
 This is cooperation examples for [NSubstitute](https://github.com/nsubstitute/NSubstitute).
 ```cs
+using CooperationWithOther;
 using NSubstitute;
 using NUnit.Framework;
 using System;
 using System.ComponentModel;
 using System.Prig;
+using Urasandesu.Prig.Delegates;
 using Urasandesu.Prig.Framework;
 
-namespace TraditionalMockingFrameworkSample
+namespace CooperationWithOtherTest
 {
     [TestFixture]
     public class NSubstituteTest
@@ -139,14 +143,16 @@ namespace TraditionalMockingFrameworkSample
 ### Rhino Mocks
 This is cooperation examples for [Rhino Mocks](https://github.com/ayende/rhino-mocks).
 ```cs
+using CooperationWithOther;
 using NUnit.Framework;
 using Rhino.Mocks;
 using System;
 using System.ComponentModel;
 using System.Prig;
+using Urasandesu.Prig.Delegates;
 using Urasandesu.Prig.Framework;
 
-namespace TraditionalMockingFrameworkSample
+namespace CooperationWithOtherTest
 {
     [TestFixture]
     public class RhinoMocksTest
@@ -182,14 +188,16 @@ namespace TraditionalMockingFrameworkSample
 ### FakeItEasy
 This is cooperation examples for [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy).
 ```cs
+using CooperationWithOther;
 using FakeItEasy;
 using NUnit.Framework;
 using System;
 using System.ComponentModel;
 using System.Prig;
+using Urasandesu.Prig.Delegates;
 using Urasandesu.Prig.Framework;
 
-namespace TraditionalMockingFrameworkSample
+namespace CooperationWithOtherTest
 {
     [TestFixture]
     public class FakeItEasyTest
@@ -223,4 +231,6 @@ namespace TraditionalMockingFrameworkSample
 
 
 
-Huh? Do you say "I think all of those probably look like the same example."? Yes, that's right. The most important thing is just one, "**Be conscious making a mock for the delegate**". Please feel free to select it which has such feature! ;)
+Huh? Do you say "I think all of those probably look like the same example."? Yes, that's right. The most important thing is just one, "**Be conscious making a mock for the delegate**". Please feel free to select it which has such feature! :relaxed:
+
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/06.CooperationWithOther).
