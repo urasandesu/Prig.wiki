@@ -4,7 +4,7 @@ Testing target was like this(I modified it a little, because some warnings were 
 ```cs
 using System.Net;
 
-namespace FakesMigrationDemo
+namespace FakesMigration
 {
     public class WebServiceClient
     {
@@ -55,19 +55,19 @@ PM> $targets | pget | clip
 
 If you got the build success against the pasted stub settings, I think that you can write a test like this: 
 ```cs
-using FakesMigrationDemo;
+using FakesMigration;
 using NUnit.Framework;
 using System.Net;
 using System.Net.Prig;
 using Urasandesu.Prig.Framework;
 
-namespace FakesMigrationDemoTest
+namespace FakesMigrationTest
 {
     [TestFixture]
     public class WebServiceClientTest
     {
-        [Test] 
-        public void TestThatServiceReturnsAForbiddenStatuscode() 
+        [Test]
+        public void TestThatServiceReturnsAForbiddenStatuscode()
         {
             // Use new IndirectionsContext() instead of ShimsContext.Create().
             using (new IndirectionsContext())
@@ -97,20 +97,20 @@ namespace FakesMigrationDemoTest
 
 
                 // Assert 
-                Assert.AreEqual(expectedResult, actualresult); 
-            } 
+                Assert.AreEqual(expectedResult, actualresult);
+            }
         }
     }
 }
 ```
 
 
-By the way, about the article "Migrating from commercial and open source frameworks", I believe that the way to leave Moq untouched is easier because Fakes has no features as a [Mock Object](http://xunitpatterns.com/Mock%20Object.html), Umm... :{
+By the way, about the article "Migrating from commercial and open source frameworks", I believe that the way to leave Moq untouched is easier because Fakes has no features as a [Mock Object](http://xunitpatterns.com/Mock%20Object.html), Umm... :confused:
 
 **APPENDIX**: This example is corrected my personal unacceptable part by Moq:
 ```cs
-using FakesMigrationDemo;
-using FakesMigrationDemoTest.FakesMigrationDemoTestDetail;
+using FakesMigration;
+using FakesMigrationTest.FakesMigrationTestDetail;
 using Moq;
 using NUnit.Framework;
 using System;
@@ -118,9 +118,10 @@ using System.Linq.Expressions;
 using System.Net;
 using System.Net.Prig;
 using System.Reflection;
+using Urasandesu.Prig.Delegates;
 using Urasandesu.Prig.Framework;
 
-namespace FakesMigrationDemoTest
+namespace FakesMigrationTest
 {
     [TestFixture]
     public class WebServiceClientTest
@@ -196,7 +197,7 @@ namespace FakesMigrationDemoTest
         }
     }
 
-    namespace FakesMigrationDemoTestDetail
+    namespace FakesMigrationTestDetail
     {
         // The type annotation that specifies to Moq tends to be intrusive because it is based on a delegate.
         // If you make a extension method like the below for example, it is available that the compiler infers the type.
@@ -212,3 +213,5 @@ namespace FakesMigrationDemoTest
     }
 }
 ```
+
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/09.FakesMigration).
