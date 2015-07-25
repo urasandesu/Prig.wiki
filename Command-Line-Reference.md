@@ -146,7 +146,7 @@ Finds the targets to create the indirection setting on the Package Console Manag
 
 ## SYNTAX
 ```powershell
-Find-IndirectionTarget [-InputObject] <Object> [[-Method] <Object>] [<CommonParameters>]
+Find-IndirectionTarget [-InputObject] <Object> [[-Method] <Object>] [-PublicOnly] [-IgnoreMockable] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -180,6 +180,26 @@ You can use regular expression.
 Required?                    false
 Position?                    2
 Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+ 
+### -PublicOnly &lt;SwitchParameter&gt;
+Omits non-public members from the search results.
+```
+Required?                    false
+Position?                    named
+Default value                False
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+ 
+### -IgnoreMockable &lt;SwitchParameter&gt;
+Omits mockable members from the search results.
+```
+Required?                    false
+Position?                    named
+Default value                False
 Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
