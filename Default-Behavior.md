@@ -266,6 +266,8 @@ Now, you can modify the default behavior against the public static members of `E
                 ExcludeGeneric().
                 // Environment.CurrentManagedThreadId is used by Mock<T>.Setup<TResult>(Expression<Func<T, TResult>>).
                 Exclude(PEnvironment.CurrentManagedThreadIdGet()).
+                // Environment.OSVersion is used by Times.Once().
+                Exclude(PEnvironment.OSVersionGet()).
                 DefaultBehavior = IndirectionBehaviors.NotImplemented;
 
             var mockCtx = new Mock<CommunicationContext>();
@@ -274,7 +276,7 @@ Now, you can modify the default behavior against the public static members of `E
             ...(snip)...
 ```
 
-Also you have to take a little effort to exclude some members of `Environment`, because they are sometimes reserved depending on the mocking framework you use(In the [Moq](https://github.com/Moq/moq4) case, it is `Environment.CurrentManagedThreadId`). However, now you can watch that any methods are called unintentionally. In the above modification against `NotifyStartJob`, you can understand that the test is no longer passed. You will get real safe here!
+Also you have to take a little effort to exclude some members of `Environment`, because they are sometimes reserved depending on the mocking framework you use(In the [Moq](https://github.com/Moq/moq4) case, it is `Environment.CurrentManagedThreadId` and `Environment.OSVersion`). However, now you can watch that any methods are called unintentionally. In the above modification against `NotifyStartJob`, you can understand that the test is no longer passed. You will get real safe here!
 
 [[Images/Default-Behavior/05.TestIsNoLongerPassed.png]]
 
