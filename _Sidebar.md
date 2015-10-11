@@ -7,6 +7,8 @@
     * [Non-public Method Replacement](https://github.com/urasandesu/Prig.V2Docs/wiki/Non-Public-Method-Replacement) [[SRC](https://github.com/urasandesu/Prig.Samples.V2/tree/master/05.NonPublicReplacement)]
     * [Cooperation with Other Frameworks](https://github.com/urasandesu/Prig.V2Docs/wiki/Cooperation-with-Other-Frameworks) [[SRC](https://github.com/urasandesu/Prig.Samples.V2/tree/master/06.CooperationWithOther)]
     * [Profilers Chain](https://github.com/urasandesu/Prig.V2Docs/wiki/Profilers-Chain) [[SRC](https://github.com/urasandesu/Prig.Samples.V2/tree/master/07.ProfilersChain)]
+    * [Replace Three or More out/ref Parameter Method](https://github.com/urasandesu/Prig.V2Docs/wiki/Replace-Three-or-More-out-ref-Parameter-Method) [[SRC](https://github.com/urasandesu/Prig.Samples.V2/tree/master/12.ThreeOrMoreOutRef)]
+  * [CHEAT SHEET](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet)
   * [COMMAND LINE REFERENCE](https://github.com/urasandesu/Prig.V2Docs/wiki/Command-Line-Reference)
   * MIGRATION
     * [From Microsoft Research Moles](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles) [[SRC](https://github.com/urasandesu/Prig.Samples.V2/tree/master/08.MolesMigration)]
