@@ -52,6 +52,22 @@ Prig doesn't support the feature of traditional mocking frameworks, because I be
 The meaning of Profilers Chain is the feature that profilers are linked together and are run. You may think that "Are there any situation that links profilers together?". I believe it is yes. For details, please see [this page](https://github.com/urasandesu/Prig.V2Docs/wiki/Profilers-Chain)!
 
 [[Source Code](https://github.com/urasandesu/Prig.Samples.V2/tree/master/07.ProfilersChain)]
+
+
+
+
+## Replace Three or More out/ref Parameter Method
+As you know, out/ref parameters should avoid to use because there are some warnings to note as below: [CA1021: Avoid out parameters](https://msdn.microsoft.com/en-us/library/ms182131.aspx), [CA1045: Do not pass types by reference](https://msdn.microsoft.com/en-us/library/ms182146.aspx) and so on. Nevertheless, legacy code might not allow such rules. Prig supports [a certain amount of the signature pattern](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet) same as Microsoft Fakes; otherwise you have to prepare it. We make up how to do that into [this page](https://github.com/urasandesu/Prig.V2Docs/wiki/Replace-Three-or-More-out-ref-Parameter-Method).
+
+[[Source Code](https://github.com/urasandesu/Prig.Samples.V2/tree/master/12.ThreeOrMoreOutRef)]
+<br>
+<br>
+
+
+
+
+# CHEAT SHEET
+In this [page](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet), there are the method signatures that are supported by Prig and APIs that are explained in the above.
 <br>
 <br>
 
