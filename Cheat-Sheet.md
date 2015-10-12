@@ -133,7 +133,7 @@ In `mscorlib`'s [Prig Setup Session](#prig_setup_session), execute the following
 PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -eq 'datetime' } | pfind -m 'get_now' | pget | clip
 ```
 
-Paste the result to the stub settings file and build the project. Then, you can write like this: 
+Paste the result to the [Stub Settings File](#stub_settings_file) and build the project. Then, you can write like this: 
 ```cs
 PDateTime.NowGet().Body = () => new DateTime(2013, 12, 13, 11, 00, 00);
 ```
@@ -145,7 +145,7 @@ In `StaticMockingMigration`'s [Prig Setup Session](#prig_setup_session), execute
 PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -eq 'foo' } | pfind -m '\.cc' | pget | clip
 ```
 
-Paste the result to the stub settings file and build the project. Then, you can write like this: 
+Paste the result to the [Stub Settings File](#stub_settings_file) and build the project. Then, you can write like this: 
 ```cs
 PFoo.StaticConstructor().Body = () => { };
 ```
@@ -157,7 +157,7 @@ In `mscorlib`'s [Prig Setup Session](#prig_setup_session), execute the following
 PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -match 'interlock' } | pfind -m ' exchange\[T\]' | pget | clip
 ```
 
-Paste the result to the stub settings file and build the project. Then, you can write like this: 
+Paste the result to the [Stub Settings File](#stub_settings_file) and build the project. Then, you can write like this: 
 ```cs
 PInterlocked.ExchangeOfTTRefT<MyData>().Body = (ref MyData location1, MyData value) =>
 {
@@ -173,7 +173,7 @@ In `UntestableLibrary`'s [Prig Setup Session](#prig_setup_session), execute the 
 PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -match 'dict' } | pfind -m 'is' | pget | clip
 ```
 
-Paste the result to the stub settings file and build the project. Then, you can write like this: 
+Paste the result to the [Stub Settings File](#stub_settings_file) and build the project. Then, you can write like this: 
 ```cs
 PULDictionary<int, string>.IsCompatibleKeyObject().Body = key => key is string;
 ```
@@ -185,7 +185,7 @@ In `mscorlib`'s [Prig Setup Session](#prig_setup_session), execute the following
 PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -eq 'datetimeparse' } | pfind -m 'tryparse\(.*result' | pget | clip
 ```
 
-Paste the result to the stub settings file and build the project. Then, you can write like this: 
+Paste the result to the [Stub Settings File](#stub_settings_file) and build the project. Then, you can write like this: 
 ```cs
 var dateTimeResult = typeof(DateTime).Assembly.GetTypes().First(_ => _.Name == "DateTimeResult");
 var expected = Activator.CreateInstance(dateTimeResult);
@@ -201,7 +201,7 @@ In `mscorlib`'s [Prig Setup Session](#prig_setup_session), execute the following
 PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -eq 'exception' } | pfind -m 'internalt' | pget | clip
 ```
 
-Paste the result to the stub settings file and build the project. Then, you can write like this for all instance: 
+Paste the result to the [Stub Settings File](#stub_settings_file) and build the project. Then, you can write like this for all instance: 
 ```cs
 PException.InternalToString().Body = @this => "‚É‚á‚ñ‚Ï‚·[";
 ```
@@ -220,7 +220,7 @@ In `mscorlib`'s [Prig Setup Session](#prig_setup_session), execute the following
 PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -eq 'memorystream' } | pfind -m ' seek' | pget | clip
 ```
 
-Paste the result to the stub settings file and build the project. Then, you can write like this for all instance: 
+Paste the result to the [Stub Settings File](#stub_settings_file) and build the project. Then, you can write like this for all instance: 
 ```cs
 PMemoryStream.SeekInt64SeekOrigin().Body = (@this, offset, loc) => 42L;
 ```
@@ -239,7 +239,7 @@ In `mscorlib`'s [Prig Setup Session](#prig_setup_session), execute the following
 PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -eq 'list`1' } | pfind -m ' add\(' | pget | clip
 ```
 
-Paste the result to the stub settings file and build the project. Then, you can write like this for all instance: 
+Paste the result to the [Stub Settings File](#stub_settings_file) and build the project. Then, you can write like this for all instance: 
 ```cs
 var actual = default(int);
 PList<int>.AddT().Body = (@this, item) => actual = item;
@@ -259,7 +259,7 @@ In `mscorlib`'s [Prig Setup Session](#prig_setup_session), execute the following
 PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -eq 'nullable`1' } | pfind -m '\.ctor' | pget | clip
 ```
 
-Paste the result to the stub settings file and build the project. Then, you can write like this: 
+Paste the result to the [Stub Settings File](#stub_settings_file) and build the project. Then, you can write like this: 
 ```cs
 var actualValue = 0;
 PNullable<int>.ConstructorT().Body = (ref Nullable<int> @this, int value) =>
@@ -275,7 +275,7 @@ In `mscorlib`'s [Prig Setup Session](#prig_setup_session), execute the following
 PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -match 'japanesel' } | pfind -m 'get_cal' | pget | clip
 ```
 
-Paste the result to the stub settings file and build the project. Then, you can write like this for all instance: 
+Paste the result to the [Stub Settings File](#stub_settings_file) and build the project. Then, you can write like this for all instance: 
 ```cs
 var expected = default(Array);
 MakeCalEraInfoTestData(out expected);
