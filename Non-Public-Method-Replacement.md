@@ -143,7 +143,7 @@ In this kind of situation, we can remove the unneeded validation temporarily by 
 
 [[Images/NON-PU_tilde_1/02.AddPrigAssembly.png]]
 
-Execute the following commands, and copy the settings of `ULColumns` to the clipboard: 
+Execute the following commands, and copy the [Indirection Stub Setting](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub_setting) of `ULColumns` to the clipboard: 
 ```powershell
 PM> Add-Type -Path <full path to ULColumns's assembly. e.g. "C:\Users\User\Prig.Samples.V2\05.NonPublicReplacement\NonPublicReplacement\bin\Debug\NonPublicReplacement.dll">
 PM> Find-IndirectionTarget ([<full name to ULColumns. e.g. UntestableLibrary.ULColumns>]) ValidateState | Get-IndirectionStubSetting | Clip

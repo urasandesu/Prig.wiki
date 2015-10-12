@@ -1,4 +1,4 @@
-As you know, out/ref parameters should avoid to use because there are some warnings to note as below: [CA1021: Avoid out parameters](https://msdn.microsoft.com/en-us/library/ms182131.aspx), [CA1045: Do not pass types by reference](https://msdn.microsoft.com/en-us/library/ms182146.aspx) and so on. Nevertheless, legacy code might not allow such rules. Prig supports [a certain amount of the signature pattern](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet) same as Microsoft Fakes; otherwise you have to prepare it. We make up how to do that into [this page](https://github.com/urasandesu/Prig.V2Docs/wiki/Replace-Three-or-More-out-ref-Parameter-Method).
+As you know, out/ref parameters should avoid to use because there are some warnings to note as below: [CA1021: Avoid out parameters](https://msdn.microsoft.com/en-us/library/ms182131.aspx), [CA1045: Do not pass types by reference](https://msdn.microsoft.com/en-us/library/ms182146.aspx) and so on. Nevertheless, legacy code might not allow such rules. Prig supports [a certain amount of the signature pattern](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_delegate) same as Microsoft Fakes; otherwise you have to prepare it. We make up how to do that into this page.
 
 Now, let's think about the code that calls Windows API by P/Invoke; 
 ```cs
@@ -35,7 +35,7 @@ PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -eq 'foo' } | pfind -m 'g
 PS> exit
 ```
 
-Paste the result to the [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file), and build solution. Possibly, you think "OK, I can write test code with this!", start writing `PFoo.GetThreadTimesIntPtrInt64RefInt64RefInt64RefInt64Ref().Body = ...` without delay. Unfortunately, you can't build it. It is out of [default pattern](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet) that is provided by Prig because `GetThreadTimes` has three or more parameters in this case. You have to require a little labor against such method.
+Paste the result to the [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file), and build solution. Possibly, you think "OK, I can write test code with this!", start writing `PFoo.GetThreadTimesIntPtrInt64RefInt64RefInt64RefInt64Ref().Body = ...` without delay. Unfortunately, you can't build it. It is out of [default pattern](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_delegate) that is provided by Prig because `GetThreadTimes` has three or more parameters in this case. You have to require a little labor against such method.
 
 Create new class library project(e.g. `MyDelegates`), and add `Urasandesu.Prig.Framework` as referenced assembly(This assembly is in `C:\ProgramData\chocolatey\lib\Prig\lib`).  
 [[Images/REPLAC_tilde_1/02.AddAssemblyReference.png]]
@@ -192,6 +192,6 @@ public void Start_should_continue_bots_to_chat_using_the_recommendation_of_previ
 }
 ```
 
-By the way, the person who has seen the auto generated [Prig Type](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#prig_type_prig_type_introducer) code might think that "I can directly use the infrastructure classes that are in these code against the above, can I? For example, `Stub<OfPrigType>`, `Proxy<OfPrigProxyType>` and so on.". Naturally, you can do it for practical purposes, but you had better stop it. Because any errors as the unintended signature changes will never be detected.
+By the way, the person who has seen the auto generated [Prig Type](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#prig_type_prig_type_introducer) code might think that "I can directly use the infrastructure classes that are in these code against the above, can I? For example, `Stub<OfPrigType>`, `Proxy<OfPrigProxyType>` and so on.". Naturally, you can do it for practical purposes, but you had better stop it. Because any errors as the unintended signature changes will never be detected at the build time.
 
 Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/12.ThreeOrMoreOutRef).

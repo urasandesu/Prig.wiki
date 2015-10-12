@@ -38,7 +38,7 @@ namespace CooperationWithOther
 
 I think that you maybe want to test that "`ValueWithRandomAdded` should raise `PropertyChanged` event with its name." or "`ValueWithRandomAdded` should hold passed value + `Random.Next()`.". About the latter, I will introduce cooperation examples to test with using [Moq](https://github.com/Moq/moq4), [NSubstitute](https://github.com/nsubstitute/NSubstitute), [Rhino Mocks](https://github.com/ayende/rhino-mocks) and [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy).
 
-As of common preparation, add the [Indirection Stub Setting](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub_setting) for `Random.Next()`. Install Prig, and `Add Prig Assembly for mscorlib` in each test project: 
+As of common preparation, add the [Indirection Stub](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub) for `Random.Next()`. Install Prig, and `Add Prig Assembly for mscorlib` in each test project: 
 
 [[Images/COOPER_tilde_1/01.AddPrigAssemblyForMSCorLib.png]]
 
