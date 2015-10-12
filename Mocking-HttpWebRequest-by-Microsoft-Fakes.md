@@ -37,7 +37,7 @@ namespace FakesMigration
 }
 ```
 
-Personally, I can't approve the example, because it doesn't verify any inputs to the side-effect, and it doesn't contain its expected result in the test method name, and so on. Be that as it may, let's migrate it to Prig tentatively just as built successfully. Also, project's assembly references is same as the migration sample of Moles. For details, please see [its document](https://github.com/urasandesu/Prig.V2Docs/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles).
+Personally, I can't approve the example, because it doesn't verify any inputs to the side-effect, and it doesn't contain its expected result in the test method name, and so on. Be that as it may, let's migrate it to Prig tentatively just as built successfully. Also, project's assembly references is same as the migration sample of Moles. For details, please see [its document](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles).
 
 The classes that are called "Shim" of Fakes meet to "Indirection Stub" of Prig. [By the naming rule](http://msdn.microsoft.com/en-us/library/hh708916.aspx), we can understand that the sample's classes which are used as "Shim" are `HttpWebRequest`, `WebRequest` and `HttpWebResponse`. These all classes are belonging in the assembly `System`. So, add the indirection setting from the context menu like the following image: 
 
@@ -53,7 +53,7 @@ PM> $targets | pget | clip
 
 `? { !$_.IsAbstract }` is a filter to exclude the methods that have no implementation, and `$_.DeclaringType -eq $_.ReflectedType` is a filter to exclude the methods overriding base methods. I applied a very rough filter to explain, but I recommended that you make minimum settings by a strict filter. Making be replaceable extra methods on more than necessary isn't a good thing, because it has far-reaching ramifications. 
 
-If you got the build success against the pasted [Indirection Stub Setting](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub_setting), I think that you can write a test like this: 
+If you got the build success against the pasted [Indirection Stub Setting](https://github.com/urasandesu/Prig/wiki/Cheat-Sheet#indirection_stub_setting), I think that you can write a test like this: 
 ```cs
 using FakesMigration;
 using NUnit.Framework;
@@ -214,4 +214,4 @@ namespace FakesMigrationTest
 }
 ```
 
-Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/09.FakesMigration).
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples/tree/master/09.FakesMigration).

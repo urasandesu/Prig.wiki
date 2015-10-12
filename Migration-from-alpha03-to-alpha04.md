@@ -46,7 +46,7 @@ CMD C:\> choco uninstall prig -y -f
 
 
 ## Alpha04 Installation
-Execute the normal installation steps that are in [README](https://github.com/urasandesu/Prig.V2Docs/blob/master/README.md). If you executed the above steps, you can get the indirection settings that are same as used in alpha03.
+Execute the normal installation steps that are in [README](https://github.com/urasandesu/Prig/blob/master/README.md). If you executed the above steps, you can get the indirection settings that are same as used in alpha03.
 
-In addition, if you use [a delegate that IndirectionDelegate is applied like this example](https://github.com/urasandesu/Prig.Samples.V2/blob/7d9446e8f1c4b542b7055a5a6715cfbe0215b345/03.DefaultBehavior/DefaultBehaviorTest/JobManagerTest.cs#L35), add the namespace `Urasandesu.Prig.Delegates` like [this](https://github.com/urasandesu/Prig.Samples.V2/blob/master/03.DefaultBehavior/DefaultBehaviorTest/JobManagerTest.cs#L6).
+In addition, if you use [a delegate that IndirectionDelegate is applied like this example](https://github.com/urasandesu/Prig.Samples/blob/7d9446e8f1c4b542b7055a5a6715cfbe0215b345/03.DefaultBehavior/DefaultBehaviorTest/JobManagerTest.cs#L35), add the namespace `Urasandesu.Prig.Delegates` like [this](https://github.com/urasandesu/Prig.Samples/blob/master/03.DefaultBehavior/DefaultBehaviorTest/JobManagerTest.cs#L6).
 

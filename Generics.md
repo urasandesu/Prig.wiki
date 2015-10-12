@@ -123,7 +123,7 @@ the calculation will perform. Expected `RicePaddy` in `considerations` should be
 <br>
 <br>
 
-Next, let's me explain against a generic method. The target is [here](https://github.com/urasandesu/Prig.V2Docs/blob/master/UntestableLibrary/ULConfigurationManager.cs) - Well, I seem it has fucking interface, because it coerces my class to be unsolicited tight coupling. In the first place, can someone tell me how did the class owner test it? Imagine that you will need to use it... :-1: 
+Next, let's me explain against a generic method. The target is [here](https://github.com/urasandesu/Prig/blob/master/UntestableLibrary/ULConfigurationManager.cs) - Well, I seem it has fucking interface, because it coerces my class to be unsolicited tight coupling. In the first place, can someone tell me how did the class owner test it? Imagine that you will need to use it... :-1: 
 
 I'm sorry, but I arranged the example:
 ```cs
@@ -239,6 +239,6 @@ namespace GenericsTest
 }
 ```
 
-What? You feel with anxiety yet, because you don't know whether the code coverage will be satisfied? Hmm,... OK. To achieve it, I'll introduce the final feature, [Profilers Chain](https://github.com/urasandesu/Prig.V2Docs/wiki/Profilers-Chain)!
+What? You feel with anxiety yet, because you don't know whether the code coverage will be satisfied? Hmm,... OK. To achieve it, I'll introduce the final feature, [Profilers Chain](https://github.com/urasandesu/Prig/wiki/Profilers-Chain)!
 
-Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/04.Generics).
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples/tree/master/04.Generics).

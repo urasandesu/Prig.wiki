@@ -38,16 +38,16 @@ namespace CooperationWithOther
 
 I think that you maybe want to test that "`ValueWithRandomAdded` should raise `PropertyChanged` event with its name." or "`ValueWithRandomAdded` should hold passed value + `Random.Next()`.". About the latter, I will introduce cooperation examples to test with using [Moq](https://github.com/Moq/moq4), [NSubstitute](https://github.com/nsubstitute/NSubstitute), [Rhino Mocks](https://github.com/ayende/rhino-mocks) and [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy).
 
-As of common preparation, add the [Indirection Stub](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub) for `Random.Next()`. Install Prig, and `Add Prig Assembly for mscorlib` in each test project: 
+As of common preparation, add the [Indirection Stub](https://github.com/urasandesu/Prig/wiki/Cheat-Sheet#indirection_stub) for `Random.Next()`. Install Prig, and `Add Prig Assembly for mscorlib` in each test project: 
 
 [[Images/COOPER_tilde_1/01.AddPrigAssemblyForMSCorLib.png]]
 
-After the [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file) is added, execute the following commands to copy the [Indirection Stub Setting](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub_setting) for class `Random` to clipboard: 
+After the [Stub Settings File](https://github.com/urasandesu/Prig/wiki/Cheat-Sheet#stub_settings_file) is added, execute the following commands to copy the [Indirection Stub Setting](https://github.com/urasandesu/Prig/wiki/Cheat-Sheet#indirection_stub_setting) for class `Random` to clipboard: 
 ```powershell
 PM> [System.Random] | Find-IndirectionTarget | Get-IndirectionStubSetting | Clip
 ```
 
-Then, paste it to the [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file) `mscorlib.v4.0.30319.v4.0.0.0.prig`. Now, let's take a look at how to cooperate with each mocking framework!
+Then, paste it to the [Stub Settings File](https://github.com/urasandesu/Prig/wiki/Cheat-Sheet#stub_settings_file) `mscorlib.v4.0.30319.v4.0.0.0.prig`. Now, let's take a look at how to cooperate with each mocking framework!
 
 
 ### Moq
@@ -233,4 +233,4 @@ namespace CooperationWithOtherTest
 
 Huh? Do you say "I think all of those probably look like the same example."? Yes, that's right. The most important thing is just one, "**Be conscious making a mock for the delegate**". Please feel free to select it which has such feature! :relaxed:
 
-Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/06.CooperationWithOther).
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples/tree/master/06.CooperationWithOther).

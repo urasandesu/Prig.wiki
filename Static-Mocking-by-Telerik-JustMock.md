@@ -1,8 +1,8 @@
 This is one of the series that implements the samples that are in the official documents of JustMock, part 3. Let's migrate [Static Mocking samples](http://www.telerik.com/help/justmock/advanced-usage-static-mocking.html) to Prig.
 
-In this sample, as same as the previous, I employ the configuration that is added multiple projects to one solution because these are series(see also [Final Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Final-Mocking-by-Telerik-JustMock), [Sealed Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Sealed-Mocking-by-Telerik-JustMock)). Let me continue explanation with Package Manager Console and PowerShell in the same way as the previous example [Sealed Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Sealed-Mocking-by-Telerik-JustMock). Each used command was explained in the previous example, so for more details, please see also it. 
+In this sample, as same as the previous, I employ the configuration that is added multiple projects to one solution because these are series(see also [Final Mocking](https://github.com/urasandesu/Prig/wiki/Final-Mocking-by-Telerik-JustMock), [Sealed Mocking](https://github.com/urasandesu/Prig/wiki/Sealed-Mocking-by-Telerik-JustMock)). Let me continue explanation with Package Manager Console and PowerShell in the same way as the previous example [Sealed Mocking](https://github.com/urasandesu/Prig/wiki/Sealed-Mocking-by-Telerik-JustMock). Each used command was explained in the previous example, so for more details, please see also it. 
 
-OK, let's make [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file): 
+OK, let's make [Stub Settings File](https://github.com/urasandesu/Prig/wiki/Cheat-Sheet#stub_settings_file): 
 
 [[Images/STATIC_tilde_1/01.AddPrigAssembly.png]]
 
@@ -72,7 +72,7 @@ Go back Visual Studio, paste to each indirection setting `StaticMockingMigration
 
 
 ###Static Constructor Mocking
-The [Indirection Stub](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub) for a static constructor is named `StaticConstructor` literally: 
+The [Indirection Stub](https://github.com/urasandesu/Prig/wiki/Cheat-Sheet#indirection_stub) for a static constructor is named `StaticConstructor` literally: 
 ```cs
 [Test]
 public void Prig_should_arrange_static_function()
@@ -271,4 +271,4 @@ public void Prig_should_fake_extension_method()
 }
 ```
 
-Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/10.JustMockMigration).
+Complete source code is [here](https://github.com/urasandesu/Prig.Samples/tree/master/10.JustMockMigration).

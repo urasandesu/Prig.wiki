@@ -10,7 +10,7 @@ For this reason, if you'll create something based on Profiling API, I recommende
 
 [[Images/Profilers-Chain/03.Profilers-Chain-supported.png]]
 
-Of course Prig supports this feature because I promote Prig as open source alternative to [Microsoft Fakes](http://msdn.microsoft.com/en-us/library/hh549175.aspx) :smirk: Let me introduce an example to use Prig in combination with the OSS coverage measurement tool [OpenCover](https://github.com/OpenCover/opencover) against `IsTodayHoliday` example in [Generics](https://github.com/urasandesu/Prig.V2Docs/wiki/Generics).
+Of course Prig supports this feature because I promote Prig as open source alternative to [Microsoft Fakes](http://msdn.microsoft.com/en-us/library/hh549175.aspx) :smirk: Let me introduce an example to use Prig in combination with the OSS coverage measurement tool [OpenCover](https://github.com/OpenCover/opencover) against `IsTodayHoliday` example in [Generics](https://github.com/urasandesu/Prig/wiki/Generics).
 
 At first, install NUnit runner as a target package of Prig. Execute the follows command in the Package Manager Console: 
 ```powershell
@@ -40,9 +40,9 @@ $env:URASANDESU_PRIG_TARGET_PROCESS_NAME = "nunit-agent"
 Then, let's run it from the Package Manager Console: 
 ```powershell
 PM>  & .\runcoverages.ps1
-Executing: C:\Users\User\Prig.Samples.V2\07.ProfilersChain\runtests.bat
+Executing: C:\Users\User\Prig.Samples\07.ProfilersChain\runtests.bat
 
-C:\Users\User\Prig.Samples.V2\07.ProfilersChain>prig run -process ".\packages\nunit.Runners.2.6.4\tools\nunit-console.exe" -arguments ".\ProfilersChainTest\bin\Debug\ProfilersChainTest.dll /domain=None /framew
+C:\Users\User\Prig.Samples\07.ProfilersChain>prig run -process ".\packages\nunit.Runners.2.6.4\tools\nunit-console.exe" -arguments ".\ProfilersChainTest\bin\Debug\ProfilersChainTest.dll /domain=None /framew
 ork=v4.0" 
 NUnit-Console version 2.6.4.14350
 Copyright (C) 2002-2012 Charlie Poole.
@@ -69,7 +69,7 @@ Visited Branches 25 of 25 (100)
 ==== Alternative Results (includes all methods including those without corresponding source) ====
 Alternative Visited Classes 1 of 1 (100)
 Alternative Visited Methods 1 of 1 (100)
-Loading report 'C:\Users\User\Prig.Samples.V2\07.ProfilersChain\results.xml'
+Loading report 'C:\Users\User\Prig.Samples\07.ProfilersChain\results.xml'
  Preprocessing report
  Initiating parser for OpenCover
   Current Assembly: ProfilersChain
@@ -84,9 +84,9 @@ PM>
 
 The latest results are the below:
 
-<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/Profilers-Chain/04-1.Coverage-Result-Summary.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/Profilers-Chain/04-1.Coverage-Result-Summary.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig/wiki/Images/Profilers-Chain/04-1.Coverage-Result-Summary.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/Profilers-Chain/04-1.Coverage-Result-Summary.png" height="70%" width="70%" /></a>
 
-<a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/Profilers-Chain/04-2.Coverage-Result-Detail.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/Profilers-Chain/04-2.Coverage-Result-Detail.png" height="70%" width="70%" /></a>
+<a href="https://github.com/urasandesu/Prig/wiki/Images/Profilers-Chain/04-2.Coverage-Result-Detail.png"><img src="https://github.com/urasandesu/Prig/wiki/Images/Profilers-Chain/04-2.Coverage-Result-Detail.png" height="70%" width="70%" /></a>
 
 You was able to confirm to get C0/C1 coverage 100%! You can perform refactoring without any hesitations. You can modify it to the code that has easy maintainability whatever you want! Woo-Hoo!!! :dancers:
 

@@ -30,7 +30,7 @@ Prig Assembly is the assembly that indicates to enable target method you want to
 
 This assembly will be outputted into `$(TargetDir)` of the project that the assembly is added, and its naming convention is `<assembly name>.<runtime version>.v<assembly version>.dll`.
 
-To add a Prig Assembly, right click `Reference` of the project and select `Add Prig Assembly` menu, or execute `Add-PrigAssembly` in the Package Manager Console. See also [README.md](https://github.com/urasandesu/Prig.V2Docs/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig.V2Docs/wiki/Command-Line-Reference).
+To add a Prig Assembly, right click `Reference` of the project and select `Add Prig Assembly` menu, or execute `Add-PrigAssembly` in the Package Manager Console. See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference).
 
 
 
@@ -39,21 +39,21 @@ Stub Settings File is the XML file that lists the information of replaceable met
 
 This file will be outputted into `$(ProjectDir)` of the project that the file is added, and its naming convention is `<assembly name>.<runtime version>.v<assembly version>.prig`.
 
-This file is added with the same timing that the [Prig Assembly](#prig_assembly) is added. Also, you can start [Prig Setup Session](#prig_setup_session) with right clicking this file, and you can remove the [Prig Assembly](#prig_assembly) from here. See also [README.md](https://github.com/urasandesu/Prig.V2Docs/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig.V2Docs/wiki/Command-Line-Reference).
+This file is added with the same timing that the [Prig Assembly](#prig_assembly) is added. Also, you can start [Prig Setup Session](#prig_setup_session) with right clicking this file, and you can remove the [Prig Assembly](#prig_assembly) from here. See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference).
 
 
 
 ## <a name="prig_setup_session"> Prig Setup Session
 Prig Setup Session is the special PowerShell session to add [Prig Assembly](#prig_assembly), to analyze target assembly and so on. This session can start from right click [Stub Settings File](#stub_settings_file) and select `Edit Prig Indirection Settings`, or execute `Start-PrigSetup` command in the Package Manager Console.
 
-See also [README.md](https://github.com/urasandesu/Prig.V2Docs/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig.V2Docs/wiki/Command-Line-Reference).
+See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference).
 
 
 
 ## <a name="indirection_stub_setting"> Indirection Stub Setting
 Indirection Stub Setting is the each information to specify the replacement target method that will be written into the [Stub Settings File](#stub_settings_file). Specifically, it is the each `add` tag that is listed between `<stubs>...</stubs>` tag in [Stub Settings File](#stub_settings_file).
 
-See also [README.md](https://github.com/urasandesu/Prig.V2Docs/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig.V2Docs/wiki/Command-Line-Reference).
+See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference).
 
 
 
@@ -99,7 +99,7 @@ These delegates will be selected by the following different condition:
       The type of `ref this` is passed as the first parameter, and the others are same as the original method.  
       For example, if the method is `Nullable<T>..ctor`, `IndirectionRefThisAction<TRef1, T1>` will be selected, and it will be instantiated as `IndirectionRefThisAction<T?, T>`.
 
-Against the methods that don't apply to the above, you have to prepare Indirection Delegate yourself. For detail, please see [Replace Three or More out/ref Parameter Method](https://github.com/urasandesu/Prig.V2Docs/wiki/Replace-Three-or-More-out-ref-Parameter-Method).
+Against the methods that don't apply to the above, you have to prepare Indirection Delegate yourself. For detail, please see [Replace Three or More out/ref Parameter Method](https://github.com/urasandesu/Prig/wiki/Replace-Three-or-More-out-ref-Parameter-Method).
 
 
 
@@ -289,7 +289,7 @@ proxy.CalEraInfoGet().Body = args => expected;
 // and pass `proxy` to the API that you want to mock.
 ```
 
-See also [README.md](https://github.com/urasandesu/Prig.V2Docs/blob/master/README.md), [Generics](https://github.com/urasandesu/Prig.V2Docs/wiki/Generics) and [Non-public Method Replacement](https://github.com/urasandesu/Prig.V2Docs/wiki/Non-Public-Method-Replacement).
+See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md), [Generics](https://github.com/urasandesu/Prig/wiki/Generics) and [Non-public Method Replacement](https://github.com/urasandesu/Prig/wiki/Non-Public-Method-Replacement).
 
 
 
@@ -324,7 +324,7 @@ PNullable<int>.ConstructorT().Body = (ref Nullable<int> @this, int value) =>
 };
 ```
 
-See also [Calling Original Method](https://github.com/urasandesu/Prig.V2Docs/wiki/Calling-Original-Method).
+See also [Calling Original Method](https://github.com/urasandesu/Prig/wiki/Calling-Original-Method).
 
 
 
@@ -366,4 +366,4 @@ proxy.
 // and pass `proxy` to the API that you want to mock.
 ```
 
-See also [Default Behavior](https://github.com/urasandesu/Prig.V2Docs/wiki/Default-Behavior).
+See also [Default Behavior](https://github.com/urasandesu/Prig/wiki/Default-Behavior).
