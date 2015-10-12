@@ -48,7 +48,7 @@ For your information, let me explain each alias, `pfind` is `Find-IndirectionTar
 
 <a href="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/MOCKIN_tilde_1/04.IndirectionSettingForConsole.png"><img src="https://github.com/urasandesu/Prig.V2Docs/wiki/Images/MOCKIN_tilde_1/04.IndirectionSettingForConsole.png" height="70%" width="70%" /></a>
 
-Similarly, create the settings for `WebClient` and `DownloadStringCompletedEventArgs`. `Get-IndirectionStubSetting` can make stub settings it think the best if you just pass an array of `MethodBase`, so it is no problem using the results that are taken from standard Reflection API and are filtered by PowerShell: 
+Similarly, create the settings for `WebClient` and `DownloadStringCompletedEventArgs`. `Get-IndirectionStubSetting` can make the [Indirection Stub Setting](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub_setting) that it think the best if you just pass an array of `MethodBase`, so it is no problem using the results that are taken from standard Reflection API and are filtered by PowerShell: 
 ```powershell
 PM> $targets = [System.Net.WebClient].GetMembers([System.Reflection.BindingFlags]'Public, Instance') | ? { $_ -is [System.Reflection.MethodBase] } | ? { $_.ToString() -match 'DownloadString' }
 PM> $targets += [System.Net.DownloadStringCompletedEventArgs].GetMembers([System.Reflection.BindingFlags]'Public, Instance') | ? { $_ -is [System.Reflection.MethodBase] } | ? { $_.ToString() -match 'Result' }

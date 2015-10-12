@@ -53,7 +53,7 @@ PM> $targets | pget | clip
 
 `? { !$_.IsAbstract }` is a filter to exclude the methods that have no implementation, and `$_.DeclaringType -eq $_.ReflectedType` is a filter to exclude the methods overriding base methods. I applied a very rough filter to explain, but I recommended that you make minimum settings by a strict filter. Making be replaceable extra methods on more than necessary isn't a good thing, because it has far-reaching ramifications. 
 
-If you got the build success against the pasted stub settings, I think that you can write a test like this: 
+If you got the build success against the pasted [Indirection Stub Setting](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub_setting), I think that you can write a test like this: 
 ```cs
 using FakesMigration;
 using NUnit.Framework;

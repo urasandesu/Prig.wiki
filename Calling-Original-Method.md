@@ -73,7 +73,7 @@ Stubbing operation hasn't been optimized yet, so you have to prepare JIT unlike 
 
 After you protect its behavior via automated testing, let's confirm test failure by comment out the parts of the test `Thread.Sleep(TimeSpan.FromSeconds(1));`. This will guarantee to correct the bug reliably! --- Oh, now I remember. You will find immediately that the idea that uses `Environment.TickCount`(default constructor) can't pass the test. Actually, [this counter is much less accurate](http://stackoverflow.com/questions/243351/environment-tickcount-vs-datetime-now). It is a seemingly easy example, but it has pitfalls in fact :astonished:
 
-Please use carefully against `struct`. The signature of the indirection delegate is changed to `ref` parameter, because we will get just a copied value if the signature is same as `class`. For example, let me say about the following code: 
+Please use carefully against `struct`. The signature of the [Indirection Delegate](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_delegate) is changed to `ref` parameter, because we will get just a copied value if the signature is same as `class`. For example, let me say about the following code: 
 ```cs
 using System;
 

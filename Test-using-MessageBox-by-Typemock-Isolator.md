@@ -92,7 +92,7 @@ public void MessageBoxShow_should_be_callable_indirectly()
 }
 ```
 
-`Isolate.WhenCalled` can be replaced by assigning the Mock Object that is performed setup by `Moq.Mock<T>.Setup` to the indirection stub of Prig(in this case, `PMessageBox.ShowString().Body`). `Isolate.Verify.WasCalledWithExactArguments` is same function as `Moq.Mock<T>.Verify`. There is no problem. Let's go next!
+`Isolate.WhenCalled` can be replaced by assigning the Mock Object that is performed setup by `Moq.Mock<T>.Setup` to the [Indirection Stub](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub)(in this case, `PMessageBox.ShowString().Body`). `Isolate.Verify.WasCalledWithExactArguments` is same function as `Moq.Mock<T>.Verify`. There is no problem. Let's go next!
 
 
 
@@ -122,7 +122,7 @@ public void UserOfSomeClassDoSomething_should_show_MessageBox_if_an_exception_is
 }
 ```
 
-If there are no special conditions, `Isolate.WhenCalled(..).WillThrow` can be replaced by assigning the function that is set as throwing an exception directly to the indirection stub of Prig(in this case, `PSomeClass.MyMethod().Body`). I described earlier about `Isolate.WhenCalled(..).WillReturn` and `Isolate.Verify.WasCalledWithExactArguments`, so... Uh, this is everything! :sweat_smile:
+If there are no special conditions, `Isolate.WhenCalled(..).WillThrow` can be replaced by assigning the function that is set as throwing an exception directly to the [Indirection Stub](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub)(in this case, `PSomeClass.MyMethod().Body`). I described earlier about `Isolate.WhenCalled(..).WillReturn` and `Isolate.Verify.WasCalledWithExactArguments`, so... oh, this is everything! :sweat_smile:
 
 For your information, if the target is complex enough to write the test code though it has any MessageBox processing, I personally think there's a high possibility the design will be failure. It will be allowed against existing codes and legacy codes, but I hope that you don't use the power of darkness like this library against new product codes :smiling_imp:
 

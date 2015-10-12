@@ -109,11 +109,11 @@ public class CommunicationContext
 }
 ```
 
-You want to abolish that the members are static, but it can't. Because the members are referenced from many other members. As a last resort, you make indirection stubs by using Prig here. In the Solution Explorer, right click `JobManager`'s assembly reference and select `Add Prig Assembly` to add stub setting, then...:
+You want to abolish that the members are static, but it can't. Because the members are referenced from many other members. As a last resort, you make indirection stubs by using Prig here. In the Solution Explorer, right click `JobManager`'s assembly reference and select `Add Prig Assembly` to add the [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file), then...:
 
 [[Images/Default-Behavior/01.AddPrigAssembly.png]]
 
-you run the following command to copy the setting of `UpdateJobParameterFile` to clipboard. And you add it to the stub setting(e.g. `DefaultBehaviorSample.v4.0.30319.v1.0.0.0.prig`):
+you run the following command to copy the setting of `UpdateJobParameterFile` to clipboard. And you add it to the [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file)(e.g. `DefaultBehaviorSample.v4.0.30319.v1.0.0.0.prig`):
 ```powershell
 PM> Add-Type -Path <full path to JobManager's assembly. e.g. "C:\Users\User\Prig.Samples.V2\03.DefaultBehavior\DefaultBehavior\bin\Debug\DefaultBehavior.dll">
 PM> Find-IndirectionTarget ([<full name to JobManager. e.g. DefaultBehavior.JobManager>]) UpdateJobParameterFile | Get-IndirectionStubSetting | Clip
@@ -246,7 +246,7 @@ To prevent these issues, I think that an exception should be thrown when any met
 
 [[Images/Default-Behavior/04.AddPrigAssemblyForMSCorLib.png]]
 
-When you run the above command, you can make the indirection stub setting for `mscorlib`. Then, let's make the indirection stub for the public static members of `Environment`(paste the results of the following command to `mscorlib.v4.0.30319.v4.0.0.0.prig`): 
+When you run the above command, you can make the [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file) for `mscorlib`. Then, let's make the [Prig Type](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#prig_type_prig_type_introducer) for the public static members of `Environment`(paste the results of the following command to `mscorlib.v4.0.30319.v4.0.0.0.prig`): 
 ```powershell
 PM> [System.Environment].GetMembers([System.Reflection.BindingFlags]'Public, Static') | ? { $_ -is [System.Reflection.MethodInfo] } | Get-IndirectionStubSetting | Clip
 ```

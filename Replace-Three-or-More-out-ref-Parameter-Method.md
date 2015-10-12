@@ -26,16 +26,16 @@ public class Foo
 
 `FormatCurrentThreadTimes` method will return the formatted string from the output of `GetThreadTimes`. Well, I think that test code will be unneeded in such small code :sweat_smile: -- Of course, I hope that there are no people that have a trauma against the code constellated with a lot of P/Invoke.
 
-OK. At first, add a stub setting same as usual:  
+OK. At first, add a [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file) same as usual:  
 [[Images/REPLAC_tilde_1/01.AddStubSetting.png]]
 
-Right click the stub setting file, start Prig setup session. And, execute the following commands to get the indirection setting for the target method:  
+Right click the [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file), start [Prig Setup Session](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#prig_setup_session). And, execute the following commands to get the indirection setting for the target method:  
 ```powershell
 PS> $TargetReferencedAssembly.GetTypes() | ? { $_.name -eq 'foo' } | pfind -m 'getthreadtimes' | pget | clip
 PS> exit
 ```
 
-Paste the result to the stub setting file, and build solution. Possibly, you think "OK, I can write test code with this!", start writing `PFoo.GetThreadTimesIntPtrInt64RefInt64RefInt64RefInt64Ref().Body = ...` without delay. Unfortunately, you can't build it. It is out of [default pattern](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet) that is provided by Prig because `GetThreadTimes` has three or more parameters in this case. You have to require a little labor against such method.
+Paste the result to the [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file), and build solution. Possibly, you think "OK, I can write test code with this!", start writing `PFoo.GetThreadTimesIntPtrInt64RefInt64RefInt64RefInt64Ref().Body = ...` without delay. Unfortunately, you can't build it. It is out of [default pattern](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet) that is provided by Prig because `GetThreadTimes` has three or more parameters in this case. You have to require a little labor against such method.
 
 Create new class library project(e.g. `MyDelegates`), and add `Urasandesu.Prig.Framework` as referenced assembly(This assembly is in `C:\ProgramData\chocolatey\lib\Prig\lib`).  
 [[Images/REPLAC_tilde_1/02.AddAssemblyReference.png]]
@@ -141,7 +141,7 @@ public class ULChatBot
 }
 ```
 
-I think that there is some case requiring confirmation, but in this case, we desided to confirm "`Start` should continue bots to chat using the recommendation of previous bot as the input of next bot". As same as the above example, add stub setting file, get the indirection stub setting in Prig setup session, and build solution. The delegate that has same signature as target method is the below:
+I think that there is some case requiring confirmation, but in this case, we desided to confirm "`Start` should continue bots to chat using the recommendation of previous bot as the input of next bot". As same as the above example, add the [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file), get the [Indirection Stub Setting](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub_setting) in [Prig Setup Session](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#prig_setup_session) and paste them, then build solution. The delegate that has same signature as target method is the below:
 ```cs
 [IndirectionDelegate]
 public delegate TResult IndirectionInInOutRefOutFunc<in T1, in T2, TOut1, TRef1, TOut2, TResult>(T1 arg1, T2 arg2, out TOut1 out1, ref TRef1 ref1, out TOut2 out2);
@@ -192,6 +192,6 @@ public void Start_should_continue_bots_to_chat_using_the_recommendation_of_previ
 }
 ```
 
-By the way, the person who has seen the auto generated indirection stub code might think that "I can use the infrastructure class that is in the stub code directly against the above, can I? For example, `Stub<OfPrigType>`, `Proxy<OfPrigProxyType>` and so on.". Naturally, you can do it for practical purposes, but you had better stop it. Because any errors as the unintended signature changes will never be detected if you did it.
+By the way, the person who has seen the auto generated [Prig Type](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#prig_type_prig_type_introducer) code might think that "I can directly use the infrastructure classes that are in these code against the above, can I? For example, `Stub<OfPrigType>`, `Proxy<OfPrigProxyType>` and so on.". Naturally, you can do it for practical purposes, but you had better stop it. Because any errors as the unintended signature changes will never be detected.
 
 Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/12.ThreeOrMoreOutRef).

@@ -2,7 +2,7 @@ This is one of the series that implements the samples that are in the official d
 
 In this sample, I employ the configuration that is added multiple projects to one solution because these are series(see also [Final Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Final-Mocking-by-Telerik-JustMock), [Static Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Static-Mocking-by-Telerik-JustMock)). Let me continue explanation with Package Manager Console and PowerShell in the same way as the previous example [Final Mocking](https://github.com/urasandesu/Prig.V2Docs/wiki/Final-Mocking-by-Telerik-JustMock). Each used commands were explained in the previous example, so for more details, please see also it. 
 
-Now, let's make indirection stub settings: 
+Now, let's make [Stub Settings File](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#stub_settings_file): 
 
 [[Images/SEALED_tilde_1/01.AddPrigAssembly.png]]
 
@@ -179,6 +179,6 @@ public void Prig_should_assert_call_on_void_through_an_explict_implemented_inter
 }
 ```
 
-When replacing an explicit implemented interface, if you just note that the indirection stub has special name, then it is all right. The nomal name is just `<indirection stub name for the method>`, but this name is `<namespace>` + `<indirection stub name for the interface>` + `<indirection stub name for the method>`.
+When replacing an explicit implemented interface, you just note that [Indirection Stub](https://github.com/urasandesu/Prig.V2Docs/wiki/Cheat-Sheet#indirection_stub) has special name. The normal name is just `<Indirection Stub name for the method>`, but this name is `<namespace>` + `<Indirection Stub name for the interface>` + `<Indirection Stub name for the method>`.
 
 Complete source code is [here](https://github.com/urasandesu/Prig.Samples.V2/tree/master/10.JustMockMigration).

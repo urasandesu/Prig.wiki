@@ -11,6 +11,7 @@ In this page, there are the method signatures that are supported by Prig and API
   * [Indirection Stub Setting](#indirection_stub_setting)
   * [Indirection Delegate](#indirection_delegate)
   * [Prig Type/Prig Type Introducer](#prig_type_prig_type_introducer)
+  * [Indirection Stub](#indirection_stub)
 * Features
   * [Mocking Static Method](#mocking_static_method)
   * [Mocking Instance Method](#mocking_instance_method)
@@ -103,7 +104,7 @@ Against the methods that don't apply to the above, you have to prepare Indirecti
 
 
 ## <a name="prig_type_prig_type_introducer"> Prig Type/Prig Type Introducer
-Prig Type is a stub type to set the dummy method body as replacement target method, and Prig Type Introducer is the type that defines the identifier list to specify the target method. Both types will be defined into [Prig Assembly](#prig_assembly). Their naming convention is similar to Microsoft Fakes's, but there is also a little different:  
+Prig Type is a stub type to collect [Indirection Stub](#indirection_stub), and Prig Type Introducer is the type that defines the identifier list to specify the target method. Both types will be defined into [Prig Assembly](#prig_assembly). Their naming convention is similar to Microsoft Fakes's, but there is also a little different:  
 * The namespace that the Prig Types are located is the original namespace + `.Prig`.  
   For example, the Prig Types for the types under `System` are located at the namespace `System.Prig`.
 * The prefix of the Prig Type is `P`(no conditions) or `PProxy`(specified instance of a class).  
@@ -111,6 +112,13 @@ Prig Type is a stub type to set the dummy method body as replacement target meth
   The Prig Type for `System.Net.HttpWebRequest` is `System.Net.Prig.PHttpWebRequest`. Also, `System.Net.Prig.PProxyHttpWebRequest` is generated, because it is a class.
 * The prefix of the Prig Type Introducer is `OfP`(no conditions) or `OfPProxy`(specified instance of a class).  
   The difference between a class and a structure is same as Prig Type.
+
+See also [Code generation, compilation, and naming conventions in Microsoft Fakes](http://msdn.microsoft.com/en-us/library/hh708916.aspx).
+
+
+
+## <a name="indirection_stub"> Indirection Stub
+Indirection Stub is a dummy method body for replacement target method. This is defined into [Prig Type](#prig_type_prig_type_introducer). Its naming convention is same as Microsoft Fakes's.
 
 See also [Code generation, compilation, and naming conventions in Microsoft Fakes](http://msdn.microsoft.com/en-us/library/hh708916.aspx).
 
