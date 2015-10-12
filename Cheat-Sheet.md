@@ -44,7 +44,7 @@ This file is added with the same timing that the [Prig Assembly](#prig_assembly)
 
 
 ## <a name="prig_setup_session"> Prig Setup Session
-Prig Setup Session is the special PowerShell session to add [Prig Assembly](#prig_assembly), to analyze target assembly and so on.
+Prig Setup Session is the special PowerShell session to add [Prig Assembly](#prig_assembly), to analyze target assembly and so on. This session can start from right click [Stub Settings File](#stub_settings_file) and select `Edit Prig Indirection Settings`, or execute `Start-PrigSetup` command in the Package Manager Console.
 
 See also [README.md](https://github.com/urasandesu/Prig.V2Docs/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig.V2Docs/wiki/Command-Line-Reference).
 
