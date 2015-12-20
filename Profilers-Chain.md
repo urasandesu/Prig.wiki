@@ -22,6 +22,8 @@ I can do-nothing about the many arguments for [OpenCover](https://github.com/Ope
 prig run -process ".\packages\nunit.Runners.2.6.4\tools\nunit-console.exe" -arguments ".\ProfilersChainTest\bin\Debug\ProfilersChainTest.dll /domain=None /framework=v4.0"
 ```
 
+**NOTE:** To enable this feature, you have to register the OpenCover profiler using regsvr32 utility. For details, please see [their Wiki](https://github.com/OpenCover/opencover/wiki/Usage).
+
 Prig requires some environment variables to attach such nested program. In addition, we can't read the result of [OpenCover](https://github.com/OpenCover/opencover) directly, so we usually use [ReportGenerator](https://reportgenerator.codeplex.com/) and format it. Therefore, I recommend to gather the above steps to the script `runcoverages.ps1` as follows: 
 ```powershell
 # Set working directory for Prig.
