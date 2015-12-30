@@ -82,6 +82,14 @@ In this [page](https://github.com/urasandesu/Prig/wiki/Cheat-Sheet), there are t
 
 
 
+# COMMAND LINE REFERENCE
+To execute administrative operation -- enhance/reduce the scope of application of Prig, execute an external process under the Prig, confirm assembly summary using in Prig and so on --, you can use `prig.exe`. [Its command line reference is here](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference).
+<br>
+<br>
+
+
+
+
 # MIGRATION
 ## From Microsoft Research Moles
 Let's migrate [the sample that mocks with Moles against the class that embraces "Event-based Asynchronous Pattern"](http://neue.cc/2011/03/10_309.html) to Prig(with Moq). For more details, please check [this page](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles)!
