@@ -13,7 +13,7 @@
 
 
 # <a name="run"> RUNNER OPTIONS
-```dos
+```bat
 Specify options to start with Prig.
 
 ==== EXAMPLE 1 ====
@@ -44,7 +44,7 @@ This command executes the process designated by -process option with the program
 
 
 # <a name="dasm"> DISASSEMBLER OPTIONS
-```dos
+```bat
 Specify options to disassemble with Prig.
 
 ==== EXAMPLE 1 ====
@@ -81,7 +81,7 @@ This command disassembles the assembly designated by -assemblyfrom option.
 
 
 # <a name="install"> INSTALLER OPTIONS
-```dos
+```bat
 Specify options to install as a target package of Prig.
 
 ==== EXAMPLE 1 ====
@@ -114,7 +114,7 @@ h.
 
 
 # <a name="list"> LISTER OPTIONS
-```dos
+```bat
 Specify options to list the packages that Prig installed as targets.
 
 ==== EXAMPLE 1 ====
@@ -144,7 +144,7 @@ rgets. Packages are filtered by the name "NUnit".
 
 
 # <a name="update"> UPDATER OPTIONS
-```dos
+```bat
 Specify options to update a package.
 
 ==== EXAMPLE 1 ====
@@ -181,7 +181,7 @@ ntained in ThreeOrMoreRefOutDelegates.dll
 
 
 # <a name="uninstall"> UNINSTALLER OPTIONS
-```dos
+```bat
 Specify options to uninstall a package from Prig.
 
 ==== EXAMPLE 1 ====
