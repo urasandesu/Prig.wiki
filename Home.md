@@ -74,8 +74,8 @@ In this [page](https://github.com/urasandesu/Prig/wiki/Cheat-Sheet), there are t
 
 
 
-# COMMAND LINE REFERENCE
-[This is the command line reference](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference) to manage Prig. Please feel free to check them because they are no more than 5 commands :relaxed:
+# PACKAGE MANAGER CONSOLE POWERSHELL REFERENCE
+[This is the Package Manager Console Powershell reference](https://github.com/urasandesu/Prig/wiki/Package-Manager-Console-Powershell-Reference) to manage Prig. Please feel free to check them because they are no more than 5 commands :relaxed:
 <br>
 <br>
 

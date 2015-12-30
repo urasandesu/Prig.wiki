@@ -30,7 +30,7 @@ Prig Assembly is the assembly that indicates to enable target method you want to
 
 This assembly will be outputted into `$(TargetDir)` of the project that the assembly is added, and its naming convention is `<assembly name>.<runtime version>.v<assembly version>.dll`.
 
-To add a Prig Assembly, right click `Reference` of the project and select `Add Prig Assembly` menu, or execute `Add-PrigAssembly` in the Package Manager Console. See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference).
+To add a Prig Assembly, right click `Reference` of the project and select `Add Prig Assembly` menu, or execute `Add-PrigAssembly` in the Package Manager Console. See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Package Manager Console Powershell Reference](https://github.com/urasandesu/Prig/wiki/Package-Manager-Console-Powershell-Reference).
 
 
 
@@ -39,21 +39,21 @@ Stub Settings File is the XML file that lists the information of replaceable met
 
 This file will be outputted into `$(ProjectDir)` of the project that the file is added, and its naming convention is `<assembly name>.<runtime version>.v<assembly version>.prig`.
 
-This file is added with the same timing that the [Prig Assembly](#prig_assembly) is added. Also, you can start [Prig Setup Session](#prig_setup_session) with right clicking this file, and you can remove the [Prig Assembly](#prig_assembly) from here. See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference).
+This file is added with the same timing that the [Prig Assembly](#prig_assembly) is added. Also, you can start [Prig Setup Session](#prig_setup_session) with right clicking this file, and you can remove the [Prig Assembly](#prig_assembly) from here. See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Package Manager Console Powershell Reference](https://github.com/urasandesu/Prig/wiki/Package-Manager-Console-Powershell-Reference).
 
 
 
 ## <a name="prig_setup_session"> Prig Setup Session
 Prig Setup Session is the special PowerShell session to add [Prig Assembly](#prig_assembly), to analyze target assembly and so on. This session can start from right click [Stub Settings File](#stub_settings_file) and select `Edit Prig Indirection Settings`, or execute `Start-PrigSetup` command in the Package Manager Console.
 
-See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference).
+See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Package Manager Console Powershell Reference](https://github.com/urasandesu/Prig/wiki/Package-Manager-Console-Powershell-Reference).
 
 
 
 ## <a name="indirection_stub_setting"> Indirection Stub Setting
 Indirection Stub Setting is the each information to specify the replacement target method that will be written into the [Stub Settings File](#stub_settings_file). Specifically, it is the each `add` tag that is listed between `<stubs>...</stubs>` tag in [Stub Settings File](#stub_settings_file).
 
-See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Command Line Reference](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference).
+See also [README.md](https://github.com/urasandesu/Prig/blob/master/README.md) and [Package Manager Console Powershell Reference](https://github.com/urasandesu/Prig/wiki/Package-Manager-Console-Powershell-Reference).
 
 
 

@@ -9,7 +9,7 @@
     * [Profilers Chain](https://github.com/urasandesu/Prig/wiki/Profilers-Chain) [[SRC](https://github.com/urasandesu/Prig.Samples/tree/master/07.ProfilersChain)]
     * [Replace Three or More out/ref Parameter Method](https://github.com/urasandesu/Prig/wiki/Replace-Three-or-More-out-ref-Parameter-Method) [[SRC](https://github.com/urasandesu/Prig.Samples/tree/master/12.ThreeOrMoreOutRef)]
   * [CHEAT SHEET](https://github.com/urasandesu/Prig/wiki/Cheat-Sheet)
-  * [COMMAND LINE REFERENCE](https://github.com/urasandesu/Prig/wiki/Command-Line-Reference)
+  * [PACKAGE MANAGER CONSOLE POWERSHELL REFERENCE](https://github.com/urasandesu/Prig/wiki/Package-Manager-Console-Powershell-Reference)
   * MIGRATION
     * [From Microsoft Research Moles](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles) [[SRC](https://github.com/urasandesu/Prig.Samples/tree/master/08.MolesMigration)]
     * [From Microsoft Fakes](https://github.com/urasandesu/Prig/wiki/Mocking-HttpWebRequest-by-Microsoft-Fakes) [[SRC](https://github.com/urasandesu/Prig.Samples/tree/master/09.FakesMigration)]
