@@ -14,8 +14,6 @@
 
 # <a name="run"> RUNNER OPTIONS
 ```dos
-CMD C:\>prig run -h
-RUNNER OPTIONS
 Specify options to start with Prig.
 
 ==== EXAMPLE 1 ====
@@ -37,11 +35,6 @@ This command executes the process designated by -process option with the program
    -arguments arg       Program options for process. If the option is plural,
                         you shall separate each option with space and surround
                         with "(double quotes).
-
-
-
-
-CMD C:\>
 ```
 <br>
 <br>
@@ -52,8 +45,6 @@ CMD C:\>
 
 # <a name="dasm"> DISASSEMBLER OPTIONS
 ```dos
-CMD C:\>prig dasm -h
-DISASSEMBLER OPTIONS
 Specify options to disassemble with Prig.
 
 ==== EXAMPLE 1 ====
@@ -81,11 +72,6 @@ This command disassembles the assembly designated by -assemblyfrom option.
    -assemblyfrom arg    Assembly Path to disassemble. If its path contains any
                         spaces, you shall surround with "(double quotes).
                         Either this option or 'assembly' is mandatory.
-
-
-
-
-CMD C:\>
 ```
 <br>
 <br>
@@ -96,8 +82,6 @@ CMD C:\>
 
 # <a name="install"> INSTALLER OPTIONS
 ```dos
-CMD C:\>prig install -h
-INSTALLER OPTIONS
 Specify options to install as a target package of Prig.
 
 ==== EXAMPLE 1 ====
@@ -121,11 +105,6 @@ h.
    -source arg          Package location to install. If its path contains any
                         spaces, you shall surround with "(double quotes).
                         This option is mandatory.
-
-
-
-
-CMD C:\>
 ```
 <br>
 <br>
@@ -136,8 +115,6 @@ CMD C:\>
 
 # <a name="list"> LISTER OPTIONS
 ```dos
-CMD C:\>prig list -h
-LISTER OPTIONS
 Specify options to list the packages that Prig installed as targets.
 
 ==== EXAMPLE 1 ====
@@ -158,11 +135,6 @@ rgets. Packages are filtered by the name "NUnit".
 
    -localonly           Indicates the search location is local only. In current
                         version, this option is ignored if specified.
-
-
-
-
-CMD C:\>
 ```
 <br>
 <br>
@@ -173,8 +145,6 @@ CMD C:\>
 
 # <a name="update"> UPDATER OPTIONS
 ```dos
-CMD C:\>prig update -h
-UPDATER OPTIONS
 Specify options to update a package.
 
 ==== EXAMPLE 1 ====
@@ -202,11 +172,6 @@ ntained in ThreeOrMoreRefOutDelegates.dll
                         to use multiple assemblies, specify them by semicolon
                         delimited format.
                         NOTE: You have to specify at least one configuration.
-
-
-
-
-CMD C:\>
 ```
 <br>
 <br>
@@ -217,8 +182,6 @@ CMD C:\>
 
 # <a name="uninstall"> UNINSTALLER OPTIONS
 ```dos
-CMD C:\>prig uninstall -h
-UNINSTALLER OPTIONS
 Specify options to uninstall a package from Prig.
 
 ==== EXAMPLE 1 ====
@@ -235,9 +198,4 @@ This command uninstalls NUnit from Prig.
                         is insensitive. `All` indicates uninstalling all
                         packages.
                         This option is mandatory.
-
-
-
-
-CMD C:\>
 ```
