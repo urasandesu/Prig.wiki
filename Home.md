@@ -90,6 +90,14 @@ To execute administrative operation -- enhance/reduce the scope of application o
 
 
 
+# APPVEYOR SUPPORT
+[AppVeyor](https://www.appveyor.com/) is a CI service that you can use free for OSS. Now, you can also run the unit test with Prig there! The way to install and test is [here](https://github.com/urasandesu/Prig/wiki/AppVeyor-Support).
+<br>
+<br>
+
+
+
+
 # MIGRATION
 ## From Microsoft Research Moles
 Let's migrate [the sample that mocks with Moles against the class that embraces "Event-based Asynchronous Pattern"](http://neue.cc/2011/03/10_309.html) to Prig(with Moq). For more details, please check [this page](https://github.com/urasandesu/Prig/wiki/Mocking-Asynchronous-Pattern-by-Microsoft-Research-Moles)!
