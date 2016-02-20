@@ -22,8 +22,6 @@ I can do-nothing about the many arguments for [OpenCover](https://github.com/Ope
 prig run -process ".\packages\nunit.Runners.2.6.4\tools\nunit-console.exe" -arguments ".\ProfilersChainTest\bin\Debug\ProfilersChainTest.dll /domain=None /framework=v4.0"
 ```
 
-**NOTE:** To enable this feature, you have to register the OpenCover profiler using regsvr32 utility. For details, please see [their Wiki](https://github.com/OpenCover/opencover/wiki/Usage).
-
 Prig requires some environment variables to attach such nested program. In addition, we can't read the result of [OpenCover](https://github.com/OpenCover/opencover) directly, so we usually use [ReportGenerator](https://reportgenerator.codeplex.com/) and format it. Therefore, I recommend to gather the above steps to the script `runcoverages.ps1` as follows: 
 ```powershell
 # Set working directory for Prig.
@@ -33,10 +31,10 @@ $env:URASANDESU_PRIG_CURRENT_DIRECTORY = (Resolve-Path .\ProfilersChainTest\bin\
 $env:URASANDESU_PRIG_TARGET_PROCESS_NAME = "nunit-agent"
 
 # Run tests with OpenCover.
-& .\packages\OpenCover.4.5.3723\OpenCover.Console.exe -target:runtests.bat -filter:+[ProfilersChain]*
+& (Resolve-Path .\packages\OpenCover.*\OpenCover.Console.exe).Path -target:runtests.bat -filter:+[ProfilersChain]* -register:user
 
 # Format the result by ReportGenerator.
-& .\packages\ReportGenerator.2.1.4.0\ReportGenerator.exe  -reports:results.xml -targetdir:coverage
+& (Resolve-Path .\packages\ReportGenerator.*\tools\ReportGenerator.exe).Path -reports:results.xml -targetdir:coverage
 ```
 
 Then, let's run it from the Package Manager Console: 
