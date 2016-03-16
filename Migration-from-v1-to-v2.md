@@ -37,3 +37,29 @@ Execute the normal installation steps that are in [README](https://github.com/ur
 In addition, if you use [a delegate that IndirectionDelegate is applied like this example](https://github.com/urasandesu/Prig.Samples/blob/7d9446e8f1c4b542b7055a5a6715cfbe0215b345/03.DefaultBehavior/DefaultBehaviorTest/JobManagerTest.cs#L35), add the namespace `Urasandesu.Prig.Delegates` like [this](https://github.com/urasandesu/Prig.Samples/blob/master/03.DefaultBehavior/DefaultBehaviorTest/JobManagerTest.cs#L6).
 
 **NOTE:** Once you installed V2, we recommend you don't uninstall V1. Because V1 uninstall script will also remove the information that V2 needs. If you uninstall V1 after installing V2, you have to re-install V2.
+
+**NOTE:** When choosing `PRIG` - `Register Prig (Needs Restarting)`, if you got the following error: 
+
+[[Images/MIGRAT_tilde_1/04.NOTEErrorWhenPrigRegistration.jpg]]
+
+any v1 old assemblies are probably remaining in the GAC. To remove them, please execute the following commands in Developer Command Prompt as Administrator: 
+```dos
+CMD C:\> gacutil /u "Urasandesu.NAnonym, Version=0.2.0.0, Culture=neutral, PublicKeyToken=ce9e95b04334d5fb, processorArchitecture=MSIL"
+Microsoft (R) .NET Global Assembly Cache Utility.  Version 4.0.30319.33440
+Copyright (c) Microsoft Corporation.  All rights reserved.
+
+Number of assemblies uninstalled = 1
+Number of failures = 0
+
+CMD C:\> gacutil /u "Urasandesu.Prig.Framework, Version=0.1.0.0, Culture=neutral, PublicKeyToken=acabb3ef0ebf69ce, processorArchitecture=MSIL"
+Microsoft (R) .NET Global Assembly Cache Utility.  Version 4.0.30319.33440
+Copyright (c) Microsoft Corporation.  All rights reserved.
+
+No assemblies found matching: Urasandesu.Prig.Framework, Version=0.1.0.0, Culture=neutral, PublicKeyToken=acabb3ef0ebf69ce, processorArchitecture=MSIL
+Number of assemblies uninstalled = 1
+Number of failures = 0
+
+```
+
+
+
