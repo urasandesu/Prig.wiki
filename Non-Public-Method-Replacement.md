@@ -158,6 +158,13 @@ Then, paste it to the [Stub Settings File](https://github.com/urasandesu/Prig/wi
   </configSections>
   <prig>
     <stubs>
+      <!-- 
+          PULColumns.ValidateStateULTableStatus().Body = 
+              args => 
+              {   // args[0]: UntestableLibrary.ULTableStatus status
+                  throw new NotImplementedException();
+              };
+      -->
       <add name="ValidateStateULTableStatus" alias="ValidateStateULTableStatus">
         <RuntimeMethodInfo xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns:x="http://www.w3.org/2001/XMLSchema" z:Id="1" z:FactoryType="MemberInfoSerializationHolder" z:Type="System.Reflection.MemberInfoSerializationHolder" z:Assembly="0" xmlns:z="http://schemas.microsoft.com/2003/10/Serialization/" xmlns="http://schemas.datacontract.org/2004/07/System.Reflection">
           <Name z:Id="2" z:Type="System.String" z:Assembly="0" xmlns="">ValidateState</Name>
